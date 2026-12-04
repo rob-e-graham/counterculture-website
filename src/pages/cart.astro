@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CartScript from "../components/CartScript.astro";
+import { siteSettings } from "../data/site";
+---
+
+<BaseLayout title="Cart" noindex>
+  <section class="page-title">
+    <div>
+      <p class="kicker">Merch</p>
+      <h1>Cart</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div id="cart-list" class="cart-list"></div>
+    <p id="cart-empty" class="dj-bio-pending" hidden>Your cart is empty. <a class="text-link" href="/shop">Back to the shop →</a></p>
+    <div id="cart-summary" class="system-panel cart-summary" hidden>
+      <p>Subtotal <strong id="cart-subtotal"></strong></p>
+      <p class="dj-bio-pending">Shipping A$15 within Australia, free from A$200. Added at checkout.</p>
+      <button id="cart-checkout" class="button primary" type="button">Checkout</button>
+      <p id="cart-error" class="cart-error" role="alert"></p>
+    </div>
+    <p class="dj-bio-pending">Payments are handled by Stripe. Questions? <a class="text-link" href={`mailto:${siteSettings.contactEmail}`}>Email us</a>.</p>
+  </section>
+  <CartScript />
+  <script>
+    const fmt = (c) => `A$${(c / 100).toFixed(2)}`;
+    const list = document.getElementById("cart-list");
+    const render = () => {
+      const items = window.ccCart.read();
+      document.getElementById("cart-empty").hidden = items.length > 0;
+      document.getElementById("cart-summary").hidden = items.length === 0;
+      list.replaceChildren(
+        ...items.map((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "cart-row";
+          const img = document.createElement("img");
+          img.src = item.image || "";
+          img.alt = "";
+          const text = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = item.name;
+          const meta = document.createElement("span");
+          meta.textContent = `${item.label || ""} · ${fmt(item.price)}`;
+          text.append(name, meta);
+          const qty = document.createElement("input");
+          qty.type = "number";
+          qty.min = "0";
+          qty.max = "10";
+          qty.value = String(item.qty);
+          qty.setAttribute("aria-label", `Quantity of ${item.name}`);
+          qty.addEventListener("change", () => {
+            const all = window.ccCart.read();
+            const n = Math.max(0, Math.min(10, Math.floor(Number(qty.value) || 0)));
+            if (n === 0) all.splice(idx, 1);
+            else all[idx].qty = n;
+            window.ccCart.write(all);
+          });
+          row.append(img, text, qty);
+          return row;
+        })
+      );
+      const subtotal = items.reduce((n, i) => n + i.price * i.qty, 0);
+      document.getElementById("cart-subtotal").textContent = fmt(subtotal);
+    };
+    document.addEventListener("cart:change", render);
+    render();
+
+    const btn = document.getElementById("cart-checkout");
+    const err = document.getElementById("cart-error");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      err.textContent = "";
+      try {
+        const res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ items: window.ccCart.read().map(({ variantId, qty }) => ({ variantId, qty })) })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.url) {
+          location.href = data.url;
+          return;
+        }
+        err.textContent = data.error || "Couldn't start checkout.";
+      } catch {
+        err.textContent = "Couldn't reach checkout. Check your connection and try again.";
+      }
+      btn.disabled = false;
+    });
+  </script>
+</BaseLayout>

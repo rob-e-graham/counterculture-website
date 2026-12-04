@@ -2323,3 +2323,89 @@ body:has(.cc-player.is-active) .site-footer {
     padding-top: 2rem;
   }
 }
+
+/* Cart and buy box (on-site checkout, off unless PUBLIC_CHECKOUT=stripe) */
+.buy-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0.7rem 0.7rem;
+}
+
+.buy-box select {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #050505;
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+.buy-price {
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+.cart-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 72px;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.cart-row img {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: #f5f5f2;
+  object-fit: cover;
+}
+
+.cart-row div {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cart-row span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cart-row input {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #050505;
+  color: var(--text);
+}
+
+.cart-summary {
+  max-width: 420px;
+  margin-bottom: 1rem;
+}
+
+.cart-error {
+  color: var(--pink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

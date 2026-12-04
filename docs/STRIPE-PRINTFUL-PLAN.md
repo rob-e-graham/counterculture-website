@@ -6,6 +6,41 @@ This replaces the "checkout is always Square" rule in
 `MERCH-AUTOMATION-CODEX-HANDOFF.md` once Rob signs off the steps below. Until
 then Square stays the live checkout and nothing here changes it.
 
+## Built (4 Dec 2026, branch `claude/keen-brown-56z72q`)
+
+| File | What it does |
+| --- | --- |
+| `tools/sync-printful.mjs`, `npm run sync:catalog`, `.github/workflows/sync-catalog.yml` | Pulls products, sizes and retail prices from Printful into `src/data/catalog.json` (empty until first run). |
+| `functions/api/checkout.ts` | Validates the cart against the catalog, prices it server-side, adds shipping (A$15, free from A$200, AU only), creates a Stripe Checkout Session. Same-origin only. |
+| `functions/api/stripe-webhook.ts` | Verifies the Stripe signature (5-minute window), and on a paid session creates the Printful order. `external_id` = first 32 hex of SHA-256(session ID), checked first, so retries never double-order. Draft unless `PRINTFUL_CONFIRM=true`. Fails with 500 (Stripe retries) if Printful is missing or errors. |
+| `src/pages/cart.astro`, `thanks.astro`, `components/BuyBox.astro`, `CartScript.astro`, `lib/catalog.ts` | Cart in the browser (IDs and quantities only), Add to cart on shop and artist pages for products found in the catalog (matched by name). |
+
+**Off by default.** Buy buttons stay on Square unless the build has
+`PUBLIC_CHECKOUT=stripe`. Merging changes nothing for customers.
+
+Tested with Stripe and Printful mocked: empty, unknown, sold-out and
+cross-origin carts refused; duplicate lines merged; free shipping from A$200;
+bad, stale and tampered signatures refused; first paid event makes one draft
+order, the retry makes none; missing Printful token returns 500.
+
+### Switch-on checklist (Cloudflare Pages → Settings → Variables and secrets)
+
+1. Preview environment first: `PUBLIC_CHECKOUT` = `stripe`;
+   secrets `STRIPE_SECRET_KEY` (sk_test_…), `PRINTFUL_API_TOKEN`.
+2. Run the catalog sync (GitHub secret `PRINTFUL_API_TOKEN`, then Actions →
+   Sync catalog from Printful → Run).
+3. Stripe (test mode) → Developers → Webhooks → Add endpoint
+   `https://<preview or live domain>/api/stripe-webhook`, events
+   `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
+   Copy its signing secret into the secret `STRIPE_WEBHOOK_SECRET`.
+4. Test card 4242 4242 4242 4242 → a **draft** appears in Printful. Delete it.
+5. Live: restricted live key (Checkout Sessions write), live webhook,
+   `PRINTFUL_CONFIRM=true`, `PUBLIC_CHECKOUT=stripe` on production. Then make
+   sure the Printful ↔ Square integration can't also fulfil site orders.
+
+Not built yet: order ledger and artist royalty records (D1), tracking emails
+via the Printful webhook, refunds handling.
+
 ## Today
 
 - Printful already fulfils Square orders automatically (Printful Square store

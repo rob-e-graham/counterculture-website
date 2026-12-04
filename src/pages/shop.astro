@@ -3,6 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { siteSettings } from "../data/site";
 import { shopItems } from "../data/shop";
 import { artistBySlug } from "../data/artists";
+import BuyBox from "../components/BuyBox.astro";
+import CartScript from "../components/CartScript.astro";
+import { productFor, checkoutOn } from "../lib/catalog";
 
 const house = shopItems.filter((item) => !item.artist);
 const byArtist = shopItems.filter((item) => item.artist);
@@ -22,15 +25,24 @@ const byArtist = shopItems.filter((item) => item.artist);
         <p class="eyebrow">Counterculture</p>
         <h2>House merch</h2>
       </div>
-      <a class="text-link" href={siteSettings.shopUrl}>Open store →</a>
+      {checkoutOn ? <a class="text-link" href="/cart">Cart (<span data-cart-count>0</span>) →</a> : <a class="text-link" href={siteSettings.shopUrl}>Open store →</a>}
     </div>
     <div class="shop-grid">
-      {house.map((item) => (
-        <a class="shop-card" href={item.href || siteSettings.shopUrl}>
-          <img src={item.image} alt={item.name} loading="lazy" />
-          <span>{item.name}</span>
-        </a>
-      ))}
+      {house.map((item) => {
+        const product = productFor(item.name);
+        return product ? (
+          <div class="shop-card shop-card-artist">
+            <img src={item.image} alt={item.name} loading="lazy" />
+            <span>{item.name}</span>
+            <BuyBox product={product} image={item.image} />
+          </div>
+        ) : (
+          <a class="shop-card" href={item.href || siteSettings.shopUrl}>
+            <img src={item.image} alt={item.name} loading="lazy" />
+            <span>{item.name}</span>
+          </a>
+        );
+      })}
     </div>
   </section>
 
@@ -46,10 +58,18 @@ const byArtist = shopItems.filter((item) => item.artist);
         const artist = artistBySlug(item.artist);
         return (
           <div class="shop-card shop-card-artist">
-            <a href={item.href || siteSettings.shopUrl}>
-              <img src={item.image} alt={item.name} loading="lazy" />
-              <span>{item.name}</span>
-            </a>
+            {productFor(item.name) ? (
+              <>
+                <img src={item.image} alt={item.name} loading="lazy" />
+                <span>{item.name}</span>
+                <BuyBox product={productFor(item.name)!} image={item.image} />
+              </>
+            ) : (
+              <a href={item.href || siteSettings.shopUrl}>
+                <img src={item.image} alt={item.name} loading="lazy" />
+                <span>{item.name}</span>
+              </a>
+            )}
             {artist && <a class="shop-artist" href={`/djs/${artist.slug}`}>{artist.name} →</a>}
           </div>
         );
@@ -60,8 +80,9 @@ const byArtist = shopItems.filter((item) => item.artist);
   <section class="section">
     <article class="system-panel">
       <h2>Orders</h2>
-      <p>Checkout runs on the Counterculture Square store for now. Questions about an order?</p>
+      <p>{checkoutOn ? "Secure checkout by Stripe. Printed to order and posted." : "Checkout runs on the Counterculture Square store for now."} Questions about an order?</p>
       <a class="button" href={`mailto:${siteSettings.contactEmail}`}>Merch contact</a>
     </article>
   </section>
+  {checkoutOn && <CartScript />}
 </BaseLayout>
