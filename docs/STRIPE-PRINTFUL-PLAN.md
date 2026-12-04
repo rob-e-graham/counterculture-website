@@ -25,7 +25,9 @@ order, the retry makes none; missing Printful token returns 500.
 
 ### Switch-on checklist (Cloudflare Pages → Settings → Variables and secrets)
 
-1. Preview environment first: `PUBLIC_CHECKOUT` = `stripe`;
+1. Preview environment first: `PUBLIC_CHECKOUT` = `stripe`,
+   `PUBLIC_CHECKOUT_ARTISTS` = `dj-spinfx,dj-hijack,mc-manaki` (test artists;
+   add Ophelia's slug once their page and shirt exist);
    secrets `STRIPE_SECRET_KEY` (sk_test_…), `PRINTFUL_API_TOKEN`.
 2. Run the catalog sync (GitHub secret `PRINTFUL_API_TOKEN`, then Actions →
    Sync catalog from Printful → Run).

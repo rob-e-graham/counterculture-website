@@ -7,13 +7,24 @@ export type Variant = { id: number; size: string; color: string; price: number; 
 export type Product = { id: number; slug: string; name: string; image: string; variants: Variant[] };
 
 export const checkoutOn = import.meta.env.PUBLIC_CHECKOUT === "stripe";
+
+// Optional: limit on-site checkout to some artists while testing, e.g.
+// PUBLIC_CHECKOUT_ARTISTS=dj-hijack,mc-manaki. Empty means every product.
+const onlyArtists = String(import.meta.env.PUBLIC_CHECKOUT_ARTISTS || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 export const products = catalog.products as Product[];
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const byName = new Map(products.map((p) => [norm(p.name), p]));
 
 /** The Printful product for a shop item, matched by name (Printful pushes the same names to Square). */
-export const productFor = (name: string) => (checkoutOn ? byName.get(norm(name)) : undefined);
+export const productFor = (name: string, artist?: string) => {
+  if (!checkoutOn) return undefined;
+  if (onlyArtists.length && !(artist && onlyArtists.includes(artist))) return undefined;
+  return byName.get(norm(name));
+};
 
 export const formatPrice = (cents: number) => `A$${(cents / 100).toFixed(2).replace(/\.00$/, "")}`;
 

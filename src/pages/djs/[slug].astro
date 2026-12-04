@@ -109,7 +109,7 @@ const description =
             </div>
             <div class="shop-grid">
               {merch.map((item) => {
-                const product = productFor(item.name);
+                const product = productFor(item.name, artist.slug);
                 return product ? (
                   <div class="shop-card shop-card-artist">
                     <img src={item.image} alt={item.name} loading="lazy" />

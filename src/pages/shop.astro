@@ -29,7 +29,7 @@ const byArtist = shopItems.filter((item) => item.artist);
     </div>
     <div class="shop-grid">
       {house.map((item) => {
-        const product = productFor(item.name);
+        const product = productFor(item.name, item.artist);
         return product ? (
           <div class="shop-card shop-card-artist">
             <img src={item.image} alt={item.name} loading="lazy" />
@@ -58,11 +58,11 @@ const byArtist = shopItems.filter((item) => item.artist);
         const artist = artistBySlug(item.artist);
         return (
           <div class="shop-card shop-card-artist">
-            {productFor(item.name) ? (
+            {productFor(item.name, item.artist) ? (
               <>
                 <img src={item.image} alt={item.name} loading="lazy" />
                 <span>{item.name}</span>
-                <BuyBox product={productFor(item.name)!} image={item.image} />
+                <BuyBox product={productFor(item.name, item.artist)!} image={item.image} />
               </>
             ) : (
               <a href={item.href || siteSettings.shopUrl}>
