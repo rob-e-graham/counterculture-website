@@ -13,6 +13,11 @@ then Square stays the live checkout and nothing here changes it.
 - The site is static on GitHub Pages. It can't hold secret keys or receive
   webhooks, so Stripe needs a small server part.
 
+## Decided
+
+- Stripe: Rob's personal Stripe account. Not YouGig's, and no shared
+  accounts or code with YouGig for payments.
+
 ## Target
 
 Customer buys on counterculture.vip → Stripe Checkout → paid → Printful order
@@ -46,8 +51,9 @@ GitHub Pages can't run the three server functions. Options:
 
 ## Order of work (each step gated)
 
-1. Rob: choose hosting; create Stripe account (or reuse YouGig's platform
-   account) in **test mode**; create a Printful API token for store `12876367`.
+1. Rob: choose hosting; use **Rob's personal Stripe account** in **test mode**
+   (decided 4 Dec 2026; this is not a YouGig project and shares nothing with
+   YouGig's Stripe); create a Printful API token for store `12876367`.
 2. Catalog sync from Printful → `catalog-data.ts`. Shop and artist pages show
    real prices and sizes. Buy links still go to Square. *Gate: prices match
    Square.*
@@ -63,7 +69,6 @@ GitHub Pages can't run the three server functions. Options:
 ## Open questions for Rob
 
 - Hosting: option 1 or 2?
-- Stripe: new account, or YouGig's?
 - Shipping: same as now (A$15 under A$200, free from A$200)? Countries?
 - GST: still not registered?
 - Who answers refund/returns emails?
