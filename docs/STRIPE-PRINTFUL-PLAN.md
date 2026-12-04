@@ -17,6 +17,8 @@ then Square stays the live checkout and nothing here changes it.
 
 - Stripe: Rob's personal Stripe account. Not YouGig's, and no shared
   accounts or code with YouGig for payments.
+- Hosting: Cloudflare Pages with Pages Functions (option 1 below). Move
+  steps in `docs/CLOUDFLARE-MOVE.md`.
 
 ## Target
 
@@ -68,7 +70,6 @@ GitHub Pages can't run the three server functions. Options:
 
 ## Open questions for Rob
 
-- Hosting: option 1 or 2?
 - Shipping: same as now (A$15 under A$200, free from A$200)? Countries?
 - GST: still not registered?
 - Who answers refund/returns emails?
