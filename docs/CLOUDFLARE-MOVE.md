@@ -8,7 +8,10 @@ account.
 The current site stays on GitHub Pages until step 4. Nothing goes down while
 you set this up.
 
-## 1. Create the Pages project (5 min)
+## 1. Create the Pages project (5 min) — done 4 Dec 2026
+
+Project `counterculture-website` exists and deploys `main` to
+https://counterculture-website.pages.dev. Every other branch gets a preview.
 
 1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** →
    **Connect to Git** → choose `rob-e-graham/counterculture-website`.
