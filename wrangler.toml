@@ -1,6 +1,6 @@
 # Cloudflare Pages config. Build settings live here so they are versioned with
 # the code. Secrets (Stripe, Printful) are NEVER put in this file: add them in
 # the Cloudflare dashboard → Pages project → Settings → Variables and secrets.
-name = "counterculture"
+name = "counterculture-website"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"

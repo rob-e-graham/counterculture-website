@@ -12,14 +12,14 @@ you set this up.
 
 1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** →
    **Connect to Git** → choose `rob-e-graham/counterculture-website`.
-2. Project name: `counterculture`. Production branch: `main`.
+2. Project name: `counterculture-website`. Production branch: `main`.
 3. Framework preset: **Astro**. Build command `npm run build`. Output
    directory `dist`. (These also come from `wrangler.toml`.)
 4. Environment variable: `NODE_VERSION` = `22`.
-5. Save and deploy. You get `counterculture.pages.dev` plus a preview link for
+5. Save and deploy. You get `counterculture-website.pages.dev` plus a preview link for
    every branch and pull request.
 
-Check: `https://counterculture.pages.dev/api/health` shows
+Check: `https://counterculture-website.pages.dev/api/health` shows
 `{"ok":true,...}` and the site looks the same as counterculture.vip.
 
 ## 2. Add the domain to Cloudflare (10 min, the careful bit)
