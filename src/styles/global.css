@@ -2101,3 +2101,225 @@ body:has(.cc-player.is-active) .site-footer {
   border-color: var(--line);
   color: var(--muted);
 }
+
+/* Artist pages (remodel to the platform plan). --artist is set per page. */
+.artist-page {
+  --artist: var(--acid);
+}
+
+.artist-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  padding: 3.5rem 0 2rem;
+  border-bottom: 3px solid var(--artist);
+}
+
+.artist-avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(88px, 18vw, 160px);
+  aspect-ratio: 1;
+  border: 3px solid var(--artist);
+  border-radius: 50%;
+  background: #050505;
+  color: var(--artist);
+  font-family: var(--sans);
+  font-size: clamp(1.8rem, 6vw, 3.4rem);
+  font-weight: 900;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--artist) 35%, transparent);
+}
+
+.artist-hero-text {
+  min-width: 0;
+}
+
+.artist-hero h1 {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: clamp(2.4rem, 9vw, 6rem);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-shadow: 4px 4px 0 color-mix(in srgb, var(--artist) 70%, transparent);
+}
+
+.artist-hero .kicker {
+  color: var(--artist);
+}
+
+.artist-tagline {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.artist-page .button.primary {
+  border-color: var(--artist);
+  background: var(--artist);
+  color: #050505;
+}
+
+.artist-tabs {
+  flex-wrap: nowrap !important;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 0;
+  overflow-x: auto;
+  background: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.artist-tabs a {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.artist-tabs a:hover,
+.artist-tabs a:focus-visible {
+  border-color: var(--artist);
+  color: var(--artist);
+}
+
+.artist-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: 2rem;
+  align-items: start;
+  padding-bottom: 3rem;
+}
+
+.artist-main {
+  display: grid;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
+.artist-section {
+  scroll-margin-top: 4rem;
+}
+
+.artist-section > h2,
+.artist-section .section-head h2 {
+  border-left: 6px solid var(--artist);
+  padding-left: 0.6rem;
+}
+
+.artist-section h3 {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.artist-side {
+  position: sticky;
+  top: 4rem;
+  display: grid;
+  gap: 1rem;
+  scroll-margin-top: 4rem;
+}
+
+.artist-side .system-panel {
+  border-top: 3px solid var(--artist);
+}
+
+.artist-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mix-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.mix-embed {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.mix-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.mix-embed figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--sans);
+  font-weight: 800;
+}
+
+.shop-buy {
+  padding: 0 0.7rem 0.7rem;
+  color: var(--artist, var(--acid));
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.shop-card-artist {
+  align-content: start;
+}
+
+.shop-card-artist > a:first-child {
+  display: grid;
+  gap: 0.5rem;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.shop-artist {
+  padding: 0 0.7rem 0.7rem;
+  color: var(--acid);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@media (max-width: 860px) {
+  .artist-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artist-side {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .artist-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+}

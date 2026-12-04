@@ -1,24 +1,66 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { siteSettings } from "../data/site";
+import { shopItems } from "../data/shop";
+import { artistBySlug } from "../data/artists";
+
+const house = shopItems.filter((item) => !item.artist);
+const byArtist = shopItems.filter((item) => item.artist);
 ---
 
-<BaseLayout title="Shop">
+<BaseLayout title="Shop" description="Counterculture merch and artist shirts. Tees, hoodies, sweatshirts and totes from the crew.">
   <section class="page-title">
     <div>
       <p class="kicker">Merch</p>
       <h1>Shop</h1>
     </div>
   </section>
-  <section class="section two-col">
-    <img class="content-band" src="/assets/counterculture-shirt.jpg" alt="Counterculture shirt graphic" />
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Counterculture</p>
+        <h2>House merch</h2>
+      </div>
+      <a class="text-link" href={siteSettings.shopUrl}>Open store →</a>
+    </div>
+    <div class="shop-grid">
+      {house.map((item) => (
+        <a class="shop-card" href={item.href || siteSettings.shopUrl}>
+          <img src={item.image} alt={item.name} loading="lazy" />
+          <span>{item.name}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Support the artists</p>
+        <h2>Artist merch</h2>
+      </div>
+    </div>
+    <div class="shop-grid">
+      {byArtist.map((item) => {
+        const artist = artistBySlug(item.artist);
+        return (
+          <div class="shop-card shop-card-artist">
+            <a href={item.href || siteSettings.shopUrl}>
+              <img src={item.image} alt={item.name} loading="lazy" />
+              <span>{item.name}</span>
+            </a>
+            {artist && <a class="shop-artist" href={`/djs/${artist.slug}`}>{artist.name} →</a>}
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section">
     <article class="system-panel">
-      <h2>Counterculture Store</h2>
-      <p>
-        Merch lives on the Square store for now, with the site keeping the shop
-        close to the radio show, events, and wider Counterculture identity.
-      </p>
-      <a class="button primary" href={siteSettings.shopUrl}>Open store</a>
+      <h2>Orders</h2>
+      <p>Checkout runs on the Counterculture Square store for now. Questions about an order?</p>
       <a class="button" href={`mailto:${siteSettings.contactEmail}`}>Merch contact</a>
     </article>
   </section>
