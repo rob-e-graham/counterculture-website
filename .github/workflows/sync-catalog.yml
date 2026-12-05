@@ -6,6 +6,13 @@ name: Sync catalog from Printful
 # Manual only until the Stripe checkout is switched on.
 on:
   workflow_dispatch:
+  # Runs on the test branch when the sync itself changes, so the catalog can
+  # be pulled before this is merged (manual runs need the file on main).
+  push:
+    branches: [claude/keen-brown-56z72q]
+    paths:
+      - .github/workflows/sync-catalog.yml
+      - tools/sync-printful.mjs
 
 permissions:
   contents: write
@@ -41,4 +48,4 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add src/data/catalog.json
           git commit -m "Sync catalog from Printful"
-          git push
+          git push origin "HEAD:${GITHUB_REF_NAME}"
