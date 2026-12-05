@@ -1,0 +1,52 @@
+---
+// Shared cart logic: stores the cart in this browser only (variant IDs and
+// quantities). Prices shown are display only; the server sets the real price.
+---
+<script>
+  const KEY = "cc-cart-v1";
+  const read = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch {
+      return [];
+    }
+  };
+  const write = (items) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(items));
+    } catch {}
+    document.dispatchEvent(new CustomEvent("cart:change"));
+  };
+  const count = () => read().reduce((n, i) => n + i.qty, 0);
+  const badge = () => document.querySelectorAll("[data-cart-count]").forEach((el) => (el.textContent = String(count())));
+
+  document.querySelectorAll("form[data-buy]").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const opt = form.querySelector("select").selectedOptions[0];
+      if (!opt) return;
+      const items = read();
+      const id = Number(opt.value);
+      const found = items.find((i) => i.variantId === id);
+      if (found) found.qty = Math.min(10, found.qty + 1);
+      else
+        items.push({
+          variantId: id,
+          qty: 1,
+          name: form.dataset.name,
+          label: opt.dataset.label,
+          price: Number(opt.dataset.price),
+          image: form.dataset.image
+        });
+      write(items);
+      const btn = form.querySelector("button");
+      btn.textContent = "Added ✓";
+      setTimeout(() => (btn.textContent = "Add to cart"), 1500);
+    });
+  });
+
+  window.ccCart = { read, write };
+  document.addEventListener("cart:change", badge);
+  badge();
+</script>

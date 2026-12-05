@@ -1,5 +1,8 @@
 # Counterculture.vip Deployment Notes
 
+> **Moving to Cloudflare Pages (decided 4 Dec 2026).** Follow
+> `docs/CLOUDFLARE-MOVE.md`. GitHub Pages stays live until that guide's step 4.
+
 The site currently has no custom backend. That is intentional for the first
 release: Astro builds static files that can be deployed directly to Cloudflare
 Pages.

@@ -2,49 +2,157 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ShowCard from "../../components/ShowCard.astro";
 import EpisodeCard from "../../components/EpisodeCard.astro";
-import { djs } from "../../data/djs";
+import MixEmbed from "../../components/MixEmbed.astro";
+import { artists } from "../../data/artists";
+import type { Artist } from "../../data/artists";
 import { roster } from "../../data/roster";
 import { episodes } from "../../data/episodes";
+import { shopItems } from "../../data/shop";
+import { siteSettings } from "../../data/site";
+import BuyBox from "../../components/BuyBox.astro";
+import CartScript from "../../components/CartScript.astro";
+import { productFor, checkoutOn } from "../../lib/catalog";
 
 export function getStaticPaths() {
-  return djs.map((dj) => ({
-    params: { slug: dj.slug },
-    props: { dj }
+  return artists.map((artist) => ({
+    params: { slug: artist.slug },
+    props: { artist }
   }));
 }
 
-const { dj } = Astro.props;
-const upcoming = roster.filter((show) => show.dj === dj.name);
-const djEpisodes = episodes.filter((episode) => episode.dj === dj.name);
+const { artist } = Astro.props as { artist: Artist };
+
+const merch = shopItems.filter((item) => item.artist === artist.slug);
+const upcoming = roster.filter((show) => show.dj === artist.name);
+const ownEpisodes = episodes.filter((episode) => episode.dj === artist.name);
+// Shows are credited to the whole crew, so residents get the latest ones.
+const showEpisodes = ownEpisodes.length
+  ? ownEpisodes
+  : artist.resident
+    ? episodes.slice(0, 3)
+    : [];
+
+const initials = artist.name
+  .replace(/^(DJ|MC)\s+/i, "")
+  .split(/\s+/)
+  .map((w) => w[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
+
+const kicker = [artist.role, artist.location, ...artist.genres].filter(Boolean).join(" · ");
+
+const elsewhere = [
+  artist.mixcloud && { label: "Mixcloud", href: artist.mixcloud },
+  artist.soundcloud && { label: "SoundCloud", href: artist.soundcloud },
+  artist.youtube && { label: "YouTube", href: artist.youtube },
+  artist.instagram && { label: "Instagram", href: artist.instagram }
+].filter(Boolean) as { label: string; href: string }[];
+
+const hasMusic = artist.mixes.length > 0 || showEpisodes.length > 0;
+const tabs = [
+  { id: "music", label: "Music & mixes", show: hasMusic },
+  { id: "merch", label: "Merch", show: merch.length > 0 },
+  { id: "shows", label: "Shows", show: true },
+  { id: "about", label: "About", show: true }
+].filter((t) => t.show);
+
+const description =
+  artist.bio || `${artist.name}: ${artist.role} on Counterculture, ${siteSettings.station}.`;
 ---
 
-<BaseLayout title={dj.name} description={dj.bio || `${dj.name} — ${dj.role} on Counterculture, Kiss FM Australia.`}>
-  <section class="page-title">
-    <div>
-      <p class="kicker">{dj.role}</p>
-      <h1>{dj.name}</h1>
-    </div>
-  </section>
-  <section class="section two-col">
-    <article class="system-panel">
-      <h2>Profile</h2>
-      {dj.bio ? <p>{dj.bio}</p> : <p class="dj-bio-pending">Bio to come — sent in by the artist.</p>}
-      <div class="link-row">
-        {dj.mixcloud && <a class="text-link" href={dj.mixcloud}>Mixcloud</a>}
-        {dj.instagram && <a class="text-link" href={dj.instagram}>Instagram</a>}
+<BaseLayout title={artist.name} description={description}>
+  <div class="artist-page" style={`--artist: ${artist.accent}`}>
+    <section class="artist-hero">
+      <div class="artist-avatar" aria-hidden="true">{initials}</div>
+      <div class="artist-hero-text">
+        <p class="kicker">{kicker}</p>
+        <h1>{artist.name}</h1>
+        {artist.tagline && <p class="artist-tagline">{artist.tagline}</p>}
+        <div class="button-row">
+          {merch.length > 0 && <a class="button primary" href="#merch">Shop merch</a>}
+          {hasMusic && <a class="button" href="#music">Listen</a>}
+        </div>
       </div>
-    </article>
-    <div>
-      <h2>Upcoming</h2>
-      {upcoming.length ? upcoming.map((show) => <ShowCard show={show} />) : <p>No upcoming shows listed.</p>}
+    </section>
+
+    <nav class="artist-tabs" aria-label="Sections">
+      {tabs.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+    </nav>
+
+    <div class="artist-body">
+      <div class="artist-main">
+        {hasMusic && (
+          <section id="music" class="artist-section">
+            <h2>Music & mixes</h2>
+            {artist.mixes.length > 0 && (
+              <div class="mix-list">
+                {artist.mixes.map((mix) => <MixEmbed title={mix.title} url={mix.url} accent={artist.accent} />)}
+              </div>
+            )}
+            {showEpisodes.length > 0 && (
+              <>
+                <h3>{ownEpisodes.length ? "On Counterculture" : "Latest Counterculture shows"}</h3>
+                <div class="grid">
+                  {showEpisodes.map((episode, i) => <EpisodeCard episode={episode} index={i} />)}
+                </div>
+              </>
+            )}
+          </section>
+        )}
+
+        {merch.length > 0 && (
+          <section id="merch" class="artist-section">
+            <div class="section-head">
+              <h2>Merch</h2>
+              {checkoutOn ? <a class="text-link" href="/cart">Cart (<span data-cart-count>0</span>) →</a> : <a class="text-link" href={siteSettings.shopUrl}>Full store →</a>}
+            </div>
+            <div class="shop-grid">
+              {merch.map((item) => {
+                const product = productFor(item.name, artist.slug);
+                return product ? (
+                  <div class="shop-card shop-card-artist">
+                    <img src={item.image} alt={item.name} loading="lazy" />
+                    <span>{item.name}</span>
+                    <BuyBox product={product} image={item.image} />
+                  </div>
+                ) : (
+                  <a class="shop-card" href={item.href || siteSettings.shopUrl}>
+                    <img src={item.image} alt={item.name} loading="lazy" />
+                    <span>{item.name}</span>
+                    <b class="shop-buy">Buy →</b>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        <section id="shows" class="artist-section">
+          <h2>Shows</h2>
+          {upcoming.length ? (
+            upcoming.map((show) => <ShowCard show={show} />)
+          ) : (
+            <p class="dj-bio-pending">No shows listed right now. Catch the crew live on {siteSettings.station}, {siteSettings.schedule}.</p>
+          )}
+        </section>
+      </div>
+
+      <aside id="about" class="artist-side">
+        <article class="system-panel">
+          <h2>About</h2>
+          {artist.bio ? <p>{artist.bio}</p> : <p class="dj-bio-pending">Bio to come, sent in by the artist.</p>}
+        </article>
+        {elsewhere.length > 0 && (
+          <article class="system-panel">
+            <h2>Elsewhere</h2>
+            <ul class="artist-links">
+              {elsewhere.map((l) => <li><a class="text-link" href={l.href} rel="noopener">{l.label} →</a></li>)}
+            </ul>
+          </article>
+        )}
+      </aside>
     </div>
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <h2>Episode Archive</h2>
-    </div>
-    <div class="grid">
-      {djEpisodes.length ? djEpisodes.map((episode, i) => <EpisodeCard episode={episode} index={i} />) : <p>No episodes listed yet.</p>}
-    </div>
-  </section>
+  </div>
+  {checkoutOn && <CartScript />}
 </BaseLayout>
