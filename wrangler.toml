@@ -4,3 +4,14 @@
 name = "counterculture-website"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
+
+# Plain settings only. Secrets (STRIPE_SECRET_KEY, PRINTFUL_API_TOKEN,
+# STRIPE_WEBHOOK_SECRET) are set in the dashboard, per environment.
+# Printful orders stay drafts unless PRINTFUL_CONFIRM is "true".
+[vars]
+PRINTFUL_STORE_ID = "12876367"
+PRINTFUL_CONFIRM = "false"
+
+[env.preview.vars]
+PRINTFUL_STORE_ID = "12876367"
+PRINTFUL_CONFIRM = "false"

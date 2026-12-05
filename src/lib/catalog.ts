@@ -6,11 +6,20 @@ import catalog from "../data/catalog.json";
 export type Variant = { id: number; size: string; color: string; price: number; available: boolean };
 export type Product = { id: number; slug: string; name: string; image: string; variants: Variant[] };
 
-export const checkoutOn = import.meta.env.PUBLIC_CHECKOUT === "stripe";
+// Cloudflare sets CF_PAGES_BRANCH during builds. Branch previews get on-site
+// checkout (Stripe test keys live only in the Preview environment); the
+// production build on main stays on Square unless PUBLIC_CHECKOUT=stripe.
+const branch = process.env.CF_PAGES_BRANCH || "";
+const isPreview = branch !== "" && branch !== "main";
+const flag = import.meta.env.PUBLIC_CHECKOUT || process.env.PUBLIC_CHECKOUT || (isPreview ? "stripe" : "");
+export const checkoutOn = flag === "stripe";
 
 // Optional: limit on-site checkout to some artists while testing, e.g.
 // PUBLIC_CHECKOUT_ARTISTS=dj-hijack,mc-manaki. Empty means every product.
-const onlyArtists = String(import.meta.env.PUBLIC_CHECKOUT_ARTISTS || "")
+const PREVIEW_TEST_ARTISTS = "dj-spinfx,dj-hijack,mc-manaki";
+const onlyArtists = String(
+  import.meta.env.PUBLIC_CHECKOUT_ARTISTS || process.env.PUBLIC_CHECKOUT_ARTISTS || (isPreview ? PREVIEW_TEST_ARTISTS : "")
+)
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
