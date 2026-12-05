@@ -3,13 +3,22 @@
 import { findVariant, currency, SHIPPING_FLAT, FREE_SHIPPING_FROM, ALLOWED_COUNTRIES, MAX_QTY_PER_LINE, MAX_LINES } from "../_lib/catalog";
 import { stripePost } from "../_lib/stripe";
 
-type Env = { STRIPE_SECRET_KEY?: string };
+type Env = { STRIPE_SECRET_KEY?: string; STRIPE_SECRET_KEY_2?: string };
+
+// STRIPE_SECRET_KEY_2 wins: the Preview environment holds the real test key
+// under that name (an older STRIPE_SECRET_KEY entry held the wrong value).
+const stripeKey = (env: Env) => env.STRIPE_SECRET_KEY_2 || env.STRIPE_SECRET_KEY;
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
 export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
-  if (!env.STRIPE_SECRET_KEY) return json({ error: "Checkout isn't switched on yet." }, 503);
+  const key = stripeKey(env);
+  if (!key) return json({ error: "Checkout isn't switched on yet." }, 503);
+  if (!key.startsWith("sk_test_") && !key.startsWith("sk_live_") && !key.startsWith("rk_")) {
+    console.error("Stripe key has the wrong format (not sk_/rk_). Check the Cloudflare secret.");
+    return json({ error: "Checkout isn't set up correctly yet." }, 503);
+  }
 
   // Same-origin only: stops other sites from creating sessions through us.
   const origin = new URL(request.url).origin;
@@ -68,7 +77,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   });
 
   try {
-    const session = await stripePost(env.STRIPE_SECRET_KEY, "/checkout/sessions", params);
+    const session = await stripePost(key, "/checkout/sessions", params);
     return json({ url: session.url });
   } catch (err) {
     console.error(String(err));
