@@ -81,3 +81,15 @@ straight onto the site.
 - When it comes back: copy the answers into `artists.ts` / `shop.ts`, merch
   files to Printful, tick the tracker.
 - Never collected here: bank details, tax file numbers, passwords.
+
+## Automated version (11 Dec 2026)
+
+`tools/intake/Code.gs` (Google Apps Script, FAMTEC Drive) builds the form and
+files each response into `Artists/<slug>/` or `Clients/<slug>/` in the Drive
+folder "COUNTERCULTURE · Artist & client intake": `page.json` (site data),
+`Upload here/` (shared with the artist), `Mockups/`, `Marketing & media/`
+(final mockups, social, press, video), `Payouts/stripe.json` (Stripe account
+ID + status only), `History/`, `_private/contact.json`. Setup steps are at the
+top of the file. Next: a sync that reads approved `page.json` files into
+`src/data/artists.ts`, and Stripe Connect onboarding links that update
+`stripe.json`.
