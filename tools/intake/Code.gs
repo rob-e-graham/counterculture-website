@@ -83,7 +83,29 @@ const Q = {
   updates: 'Updates',
 };
 
-const ARTIST_TYPES = ['DJ / Producer', 'MC', 'Band / Musician', 'Visual artist', 'Label / Collective'];
+// Everyone with a page on counterculture.vip (src/data/artists.ts), 16 Dec 2026.
+// [name on the site, page address, "You are…" answer]
+const SITE_ARTISTS = [
+  ['SpinFX', 'dj-spinfx', 'DJ / Producer'],
+  ['Jangala', 'jangala', 'DJ / Producer'],
+  ['Wasp', 'mc-wasp', 'MC'],
+  ['Manaki', 'mc-manaki', 'MC'],
+  ['Erney D', 'erney-d', 'DJ / Producer'],
+  ['Subz', 'subz', 'DJ / Producer'],
+  ['Zero1', 'zero1', 'DJ / Producer'],
+  ['Pacenotes', 'pacenotes', 'DJ / Producer'],
+  ['Ageusic', 'ageusic', 'DJ / Producer'],
+  ['DJ Lickweed', 'dj-lickweed', 'DJ / Producer'],
+  ['DJ Tea Money', 'dj-tea-money', 'DJ / Producer'],
+  ['DJ Hijack', 'dj-hijack', 'DJ / Producer'],
+  ['Dyzlexic', 'dyzlexic', 'DJ / Producer'],
+  ['Gutterhype', 'gutterhype', 'DJ / Producer'],
+  ['Jnr Stax', 'jnr-stax', 'DJ / Producer'],
+];
+
+const TRACKER_COLS = ['Name', 'Type', 'Page slug', 'Email', 'Form link', 'Sent', 'Received', 'Status', 'Folder', 'Notes'];
+
+const ARTIST_TYPES =['DJ / Producer', 'MC', 'Band / Musician', 'Visual artist', 'Label / Collective'];
 const CLIENT_TYPES = ['Venue / Promoter', 'Brand / Business client'];
 const LAYOUTS = ['Classic profile', 'Photo grid', 'Video first', 'Release page', 'Link in bio', 'Not sure, surprise me'];
 
@@ -448,21 +470,128 @@ function sendWelcome_(email, name, uploads, shared, isUpdate) {
   MailApp.sendEmail(email, 'COUNTERCULTURE: your upload folder', body.join('\n'));
 }
 
-function updateTracker_(slug, a, isClient, folder, isUpdate, notes) {
+function tracker_() {
   const sheet = SpreadsheetApp.openById(CONFIG.TRACKER_ID).getSheets()[0];
-  const headers = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];
-  ['Name', 'Type', 'Page slug', 'Received', 'Status', 'Folder', 'Notes'].forEach((h) => {
+  const headers = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0].map(String);
+  TRACKER_COLS.forEach((h) => {
     if (headers.indexOf(h) < 0) {
+      if (headers.length === 1 && headers[0] === '') headers.length = 0;
       headers.push(h);
       sheet.getRange(1, headers.length).setValue(h);
     }
   });
   const col = (h) => headers.indexOf(h) + 1;
-  const slugs = sheet.getLastRow() > 1
-    ? sheet.getRange(2, col('Page slug'), sheet.getLastRow() - 1, 1).getValues().map((r) => r[0])
-    : [];
-  let row = slugs.indexOf(slug) + 2;
-  if (row < 2) row = sheet.getLastRow() + 1;
+  const rowFor = (slug) => {
+    const n = sheet.getLastRow() - 1;
+    const slugs = n > 0 ? sheet.getRange(2, col('Page slug'), n, 1).getValues().map((r) => String(r[0]).trim()) : [];
+    const i = slugs.indexOf(slug);
+    return i >= 0 ? i + 2 : 0;
+  };
+  return { sheet: sheet, col: col, rowFor: rowFor };
+}
+
+// ─────────────────────────── invites ───────────────────────────
+
+/**
+ * Run after `setup`. Adds everyone on the site to the tracker and writes each
+ * a pre-filled form link (their name, type and page address already filled
+ * in, so their folder matches their page). Add rows by hand for anyone else
+ * (e.g. Ophelia) with a Page slug, and run again: they get a link too.
+ */
+function makeInviteLinks() {
+  const form = FormApp.openById(CONFIG.FORM_ID);
+  const items = {};
+  form.getItems().forEach((i) => (items[i.getTitle()] = i));
+  if (!items[Q.slug]) throw new Error('The form has no questions yet: run setup first.');
+  const t = tracker_();
+
+  SITE_ARTISTS.forEach(([name, slug, type]) => {
+    if (t.rowFor(slug)) return;
+    const row = t.sheet.getLastRow() + 1;
+    t.sheet.getRange(row, t.col('Name')).setValue(name);
+    t.sheet.getRange(row, t.col('Type')).setValue(type);
+    t.sheet.getRange(row, t.col('Page slug')).setValue(slug);
+  });
+
+  const n = t.sheet.getLastRow() - 1;
+  let made = 0;
+  for (let row = 2; row <= n + 1; row++) {
+    const slug = String(t.sheet.getRange(row, t.col('Page slug')).getValue()).trim();
+    if (!slug) continue;
+    const name = String(t.sheet.getRange(row, t.col('Name')).getValue()).trim();
+    const listed = SITE_ARTISTS.filter((x) => x[1] === slug)[0];
+    const type = listed ? listed[2] : ARTIST_TYPES.indexOf(String(t.sheet.getRange(row, t.col('Type')).getValue())) >= 0
+      ? String(t.sheet.getRange(row, t.col('Type')).getValue())
+      : 'DJ / Producer';
+    const link = form
+      .createResponse()
+      .withItemResponse(items[Q.name].asTextItem().createResponse(name))
+      .withItemResponse(items[Q.type].asMultipleChoiceItem().createResponse(type))
+      .withItemResponse(items[Q.slug].asTextItem().createResponse(slug))
+      .toPrefilledUrl();
+    t.sheet.getRange(row, t.col('Form link')).setValue(link);
+    made++;
+  }
+  Logger.log(made + ' pre-filled links written to the tracker.');
+  Logger.log('Plain link for new artists and clients: ' + form.getPublishedUrl());
+}
+
+/**
+ * Emails the form link to every tracker row that has an Email and a Form link
+ * but no Sent date, then fills in Sent. Safe to run again: nobody is emailed
+ * twice. Clear someone's Sent cell to send them a reminder.
+ */
+function sendInvites() {
+  const t = tracker_();
+  const last = t.sheet.getLastRow();
+  let sent = 0;
+  const skipped = [];
+  for (let row = 2; row <= last; row++) {
+    const get = (h) => String(t.sheet.getRange(row, t.col(h)).getValue()).trim();
+    const email = get('Email');
+    const link = get('Form link');
+    if (!email || !link || get('Sent')) continue;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      skipped.push(get('Name') + ' (email looks wrong)');
+      continue;
+    }
+    if (MailApp.getRemainingDailyQuota() < 1) {
+      skipped.push('daily email limit reached: run again tomorrow');
+      break;
+    }
+    const name = get('Name') || 'there';
+    MailApp.sendEmail(
+      email,
+      'Your COUNTERCULTURE artist page',
+      [
+        'Hi ' + name + ',',
+        '',
+        "We're rebuilding counterculture.vip with a proper page for every artist: your mixes, merch, gigs and links in one place.",
+        '',
+        'It takes about 10 minutes. Your name and page address are already filled in:',
+        link,
+        '',
+        "After you submit, you'll get a private upload folder for your photos, logo and merch artwork. " +
+          "We'll send a preview to approve before anything goes live.",
+        '',
+        "Your contact details stay private. Please don't send bank details: royalty payouts are set up separately through Stripe.",
+        '',
+        'Cheers,',
+        'COUNTERCULTURE',
+      ].join('\n')
+    );
+    t.sheet.getRange(row, t.col('Sent')).setValue(new Date());
+    sent++;
+  }
+  Logger.log(sent + ' invites sent.' + (skipped.length ? ' Skipped: ' + skipped.join('; ') : ''));
+}
+
+function updateTracker_(slug, a, isClient, folder, isUpdate, notes) {
+  const t = tracker_();
+  const sheet = t.sheet;
+  const col = t.col;
+  let row = t.rowFor(slug);
+  if (!row) row = sheet.getLastRow() + 1;
   const set = (h, v) => sheet.getRange(row, col(h)).setValue(v);
   set('Name', a[Q.name] || '');
   set('Type', isClient ? 'Client' : 'Artist');
