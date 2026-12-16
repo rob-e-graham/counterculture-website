@@ -38,6 +38,7 @@ const CONFIG = {
   SHARE_UPLOADS: true, // share each person's "Upload here" folder with their email
   SEND_EMAIL: true,    // email them the folder link + file specs
   NOTIFY_OWNER: true,  // email the script owner on each response
+  ARTIST_PDF: 'https://drive.google.com/file/d/1w9r65e0ZftzoGobg38KwZOgn4hDVifP5/view', // what the site does + fees
 };
 
 const Q = {
@@ -69,7 +70,7 @@ const Q = {
   products: 'Product names, one per line, exactly as they should show (e.g. DJ HIJACK - TEE)',
   placement: 'Print placement and shirt colours (e.g. centre chest, black tee)',
   interests: 'Also interested in',
-  payouts: 'Royalty payouts',
+  payouts: 'Fees and payouts',
   top10: 'Top 10: up to 10 artists, labels or crews, one per line',
   business: 'Business name and website',
   needs: 'What do you need?',
@@ -222,7 +223,8 @@ function buildForm_(form) {
     Q.payouts,
     'Understood',
     false,
-    "A$5 per shirt sold, paid once the sale completes and isn't refunded. Payouts go through Stripe: " +
+    'Founding artists: digital music and art 0% (just the Stripe card fee). Merch, dubplates and cassettes: ' +
+      'we take 5% of the sale; production and postage at cost. Payouts go straight to you through Stripe: ' +
       "we'll email you a secure Stripe link to set up. Don't put bank details in this form."
   );
   para(Q.top10);
@@ -324,7 +326,7 @@ function fileResponse_(response) {
         slug: slug,
         accountId: null,
         status: 'not_started', // not_started → link_sent → onboarding → active
-        royaltyPerUnitCents: 500,
+        feePercent: { digital: 0, merch: 5, dubplates: 5, cassettes: 5 }, // founding artist terms, Dec 2026
         currency: 'aud',
         updatedAt: now,
         note: 'Stripe Connect account ID and status only. Never store bank details here.',
@@ -588,7 +590,11 @@ function sendInvites() {
         "After you submit, you'll get a private upload folder for your photos, logo and merch artwork. " +
           "We'll send a preview to approve before anything goes live.",
         '',
-        "Your contact details stay private. Please don't send bank details: royalty payouts are set up separately through Stripe.",
+        'Founding artist deal: sell digital music and art with no COUNTERCULTURE fee, just the Stripe card fee. ' +
+          'Merch, dubplates and cassettes: we take 5%.',
+        'What the new site does, in two pages: ' + CONFIG.ARTIST_PDF,
+        '',
+        "Your contact details stay private. Please don't send bank details: payouts are set up separately through Stripe.",
         '',
         'Cheers,',
         'COUNTERCULTURE',

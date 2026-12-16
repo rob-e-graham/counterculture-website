@@ -112,3 +112,10 @@ GitHub Pages can't run the three server functions. Options:
 - Shipping: same as now (A$15 under A$200, free from A$200)? Countries?
 - GST: still not registered?
 - Who answers refund/returns emails?
+
+## Artist fees (decided 16 Dec 2026, founding artists)
+
+- Digital music and digital art: 0% COUNTERCULTURE fee. Artist pays only the Stripe card fee.
+- Merch, dubplates, cassettes: COUNTERCULTURE takes 5% of the sale. Production and postage at cost.
+- Payouts to artists via Stripe Connect (to build). Replaces the old A$5-per-unit royalty for artist-owned products.
+- Artist pack PDF: `docs/artist-pack/` (also in the FAMTEC Drive intake folder, link-shared).
