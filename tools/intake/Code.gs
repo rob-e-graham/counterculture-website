@@ -498,8 +498,22 @@ function tracker_() {
  * in, so their folder matches their page). Add rows by hand for anyone else
  * (e.g. Ophelia) with a Page slug, and run again: they get a link too.
  */
+/** One click after setup: opens the form to responses and writes everyone's links. */
+function finish() {
+  makeInviteLinks();
+}
+
+function openForm_(form) {
+  // Forms made through the Drive API start unpublished; publish so people can respond.
+  if (typeof form.setPublished === 'function' && typeof form.isPublished === 'function' && !form.isPublished()) {
+    form.setPublished(true);
+  }
+  form.setAcceptingResponses(true);
+}
+
 function makeInviteLinks() {
   const form = FormApp.openById(CONFIG.FORM_ID);
+  openForm_(form);
   const items = {};
   form.getItems().forEach((i) => (items[i.getTitle()] = i));
   if (!items[Q.slug]) throw new Error('The form has no questions yet: run setup first.');
