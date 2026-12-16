@@ -70,6 +70,8 @@ const Q = {
   products: 'Product names, one per line, exactly as they should show (e.g. DJ HIJACK - TEE)',
   placement: 'Print placement and shirt colours (e.g. centre chest, black tee)',
   interests: 'Also interested in',
+  forSale: 'Digital music and art to sell: one per line, "Title | track / EP / album / sample pack / artwork | price in A$"',
+  stripeReady: 'Payouts through Stripe',
   payouts: 'Fees and payouts',
   top10: 'Top 10: up to 10 artists, labels or crews, one per line',
   business: 'Business name and website',
@@ -113,7 +115,9 @@ const LAYOUTS = ['Classic profile', 'Photo grid', 'Video first', 'Release page',
 const FILE_SPECS =
   'Photos: 2–5 press shots, at least 2000 px on the long side (JPG/PNG), plus one square profile image at least 1000 px.\n' +
   'Logo: transparent PNG or SVG.\n' +
-  'Merch artwork: PNG, transparent background, 300 dpi, at least 4500 × 5400 px. Name files front / back.';
+  'Merch artwork: PNG, transparent background, 300 dpi, at least 4500 × 5400 px. Name files front / back.\n' +
+  'Music to sell: WAV or FLAC (24-bit preferred) plus a square cover at least 3000 px, in For sale / Music.\n' +
+  'Art to sell: full-resolution PNG, JPG or PDF, in For sale / Art.';
 
 // ───────────────────────────── setup ─────────────────────────────
 
@@ -219,6 +223,20 @@ function buildForm_(form) {
     .addCheckboxItem()
     .setTitle(Q.interests)
     .setChoiceValues(['Dubplates', 'Vinyl preorder', 'Cassette mixtapes', 'Digital downloads', 'VIP fan subscriptions']);
+  para(
+    Q.forSale,
+    false,
+    'Founding artists pay no COUNTERCULTURE fee on digital sales, just the Stripe card fee. ' +
+      'Upload the files to For sale in your private folder after you submit.'
+  );
+  form
+    .addMultipleChoiceItem()
+    .setTitle(Q.stripeReady)
+    .setHelpText(
+      "Sales are paid straight to you through Stripe. We'll email you a secure Stripe link to connect your payout account. " +
+        'Never put bank details in this form.'
+    )
+    .setChoiceValues(['I already have a Stripe account', "I'll set one up from your link", 'Not selling yet']);
   tick(
     Q.payouts,
     'Understood',
@@ -301,9 +319,10 @@ function fileResponse_(response) {
   const folder = child_(group, slug);
   const isUpdate = !!file_(folder, isClient ? 'brief.json' : 'page.json');
   const uploads = child_(folder, 'Upload here');
-  (isClient ? ['Brand assets', 'Other'] : ['Photos', 'Logo', 'Merch artwork', 'Other']).forEach((n) =>
+  (isClient ? ['Brand assets', 'Other'] : ['Photos', 'Logo', 'Merch artwork', 'For sale', 'Other']).forEach((n) =>
     child_(uploads, n)
   );
+  if (!isClient) ['Music', 'Art'].forEach((n) => child_(child_(uploads, 'For sale'), n));
   const history = child_(folder, 'History');
   const priv = child_(folder, '_private');
 
@@ -399,6 +418,12 @@ function pageJson_(a, slug, now, isUpdate) {
       products: lines_(a[Q.products]),
       placement: a[Q.placement] || '',
       interests: arr_(a[Q.interests]),
+      forSale: lines_(a[Q.forSale]).map((line) => {
+        const p = line.split('|').map((x) => x.trim());
+        const price = parseFloat(String(p[2] || '').replace(/[^0-9.]/g, ''));
+        return { title: p[0] || '', kind: p[1] || '', priceAud: isNaN(price) ? null : price };
+      }),
+      stripe: a[Q.stripeReady] || '',
       payoutsUnderstood: arr_(a[Q.payouts]).length > 0,
     },
     top10: lines_(a[Q.top10]).slice(0, 10),
