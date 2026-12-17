@@ -1,0 +1,29 @@
+---
+// Size/colour picker and Add to cart for one Printful product.
+import type { Product } from "../lib/catalog";
+import { priceRange, formatPrice } from "../lib/catalog";
+
+type Props = { product: Product; image?: string };
+const { product, image } = Astro.props;
+const options = product.variants.filter((v) => v.available);
+const lowest = Math.min(...product.variants.map((v) => v.price));
+---
+
+<form class="buy-box" data-buy data-name={product.name} data-image={image || product.image}>
+  <strong class="buy-price">{priceRange(product)}</strong>
+  {options.length ? (
+    <>
+      <label class="visually-hidden" for={`v-${product.id}`}>Size</label>
+      <select id={`v-${product.id}`} name="variant" required>
+        {options.map((v) => (
+          <option value={v.id} data-price={v.price} data-label={[v.color, v.size].filter(Boolean).join(" / ")}>
+            {[v.color, v.size].filter(Boolean).join(" / ") || "One size"}{v.price > lowest ? ` · ${formatPrice(v.price)}` : ""}
+          </option>
+        ))}
+      </select>
+      <button class="button primary" type="submit">Add to cart</button>
+    </>
+  ) : (
+    <span class="dj-bio-pending">Sold out</span>
+  )}
+</form>

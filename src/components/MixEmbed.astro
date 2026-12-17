@@ -1,0 +1,32 @@
+---
+import { playerFor, providerOf } from "../lib/embeds";
+
+type Props = {
+  title: string;
+  url: string;
+  accent?: string;
+};
+
+const { title, url, accent } = Astro.props;
+const player = playerFor(url, accent);
+const provider = providerOf(url);
+const label = player?.label ?? (provider ? provider : "link");
+---
+
+<figure class="mix-embed">
+  {player ? (
+    <iframe
+      src={player.src}
+      title={`${title} on ${player.label}`}
+      loading="lazy"
+      allow={player.allow}
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style={player.aspect ? `aspect-ratio: ${player.aspect}` : `height: ${player.height}px`}
+    ></iframe>
+  ) : null}
+  <figcaption>
+    <span>{title}</span>
+    <a class="text-link" href={url} rel="noopener">Open on {label} →</a>
+  </figcaption>
+</figure>

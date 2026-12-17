@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>COUNTERCULTURE for artists</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#050505; --panel:#0f110d; --line:#22281c; --text:#f5f5f2; --muted:#a9ad9f; --acid:#92ff00; --pink:#ff1688; --cyan:#33d7dd; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: Inter, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 16mm 15mm 14mm; position: relative; overflow: hidden; page-break-after: always;
+    background: radial-gradient(120% 60% at 0% 0%, rgba(146,255,0,.13), transparent 60%), radial-gradient(80% 50% at 100% 100%, rgba(255,22,136,.10), transparent 60%), var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, .big { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .5px; line-height: .95; }
+  .brand { font-family: Anton, Impact, sans-serif; font-size: 15pt; letter-spacing: 1px; }
+  .brand b { color: var(--acid); font-weight: 400; }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 5mm; }
+  .tag { font-size: 7.5pt; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--acid); }
+  h1 { font-size: 44pt; margin: 7mm 0 3mm; }
+  h1 span { color: var(--acid); }
+  .lede { font-size: 11.5pt; line-height: 1.55; color: #dcded6; max-width: 150mm; }
+  .shot { margin: 6mm 0 0; border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+  .shot img { width: 100%; height: 92mm; object-fit: cover; object-position: top; display: block; }
+  .cap { font-size: 7.5pt; color: var(--muted); margin-top: 2mm; }
+  h2 { font-size: 22pt; margin: 9mm 0 4mm; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm 4.5mm; }
+  .card h3 { font-size: 10pt; font-weight: 800; margin-bottom: 1.5mm; }
+  .card p { font-size: 8.8pt; line-height: 1.5; color: var(--muted); }
+  .card .k { color: var(--acid); font-family: Anton, Impact, sans-serif; font-size: 13pt; margin-right: 2mm; }
+  .soon { display: inline-block; font-size: 6.5pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cyan); border: 1px solid var(--cyan); border-radius: 10mm; padding: .4mm 2mm; margin-left: 1.5mm; vertical-align: 1px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+  th, td { text-align: left; padding: 3.2mm 3mm; font-size: 9.5pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 7pt; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  td.fee { font-family: Anton, Impact, sans-serif; font-size: 17pt; color: var(--acid); white-space: nowrap; }
+  td.fee.pink { color: var(--pink); }
+  td small { display: block; color: var(--muted); font-size: 8pt; margin-top: 1mm; line-height: 1.45; }
+  .founding { margin-top: 6mm; background: linear-gradient(90deg, rgba(146,255,0,.16), rgba(146,255,0,.03)); border: 1px solid rgba(146,255,0,.45); border-radius: 2.5mm; padding: 4.5mm 5mm; }
+  .founding .big { font-size: 17pt; color: var(--acid); }
+  .founding p { font-size: 9pt; line-height: 1.5; color: #dcded6; margin-top: 1.5mm; }
+  ol.steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 2mm; }
+  ol.steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm; font-size: 8.6pt; line-height: 1.45; color: var(--muted); }
+  ol.steps li::before { content: counter(s); display: block; font-family: Anton, Impact, sans-serif; font-size: 20pt; color: var(--acid); margin-bottom: 1mm; }
+  ol.steps b { color: var(--text); display: block; margin-bottom: 1mm; font-size: 9.2pt; }
+  .fine { position: absolute; left: 15mm; right: 15mm; bottom: 11mm; font-size: 7pt; line-height: 1.5; color: #7d8174; border-top: 1px solid var(--line); padding-top: 3mm; }
+  .cta { margin-top: 6mm; display: flex; justify-content: space-between; align-items: center; background: var(--acid); color: #050505; border-radius: 2.5mm; padding: 5mm 6mm; }
+  .cta .big { font-size: 19pt; }
+  .cta p { font-size: 9pt; font-weight: 600; max-width: 85mm; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="top"><div class="brand">COUNTER<b>CULTURE</b></div><div class="tag">For artists · counterculture.vip</div></div>
+  <h1>Your music.<br>Your merch.<br><span>Your page.</span></h1>
+  <p class="lede">COUNTERCULTURE is building a home for the jungle, DnB, hardcore and rave scene: one page per artist with your mixes, merch, gigs and links, and a shop where fans buy straight from you. It grows out of the Counterculture show on KISS FM Australia, Saturdays 12–1:30pm.</p>
+  <div class="shot"><img src="page.jpg" alt="An artist page on counterculture.vip"></div>
+  <p class="cap">An artist page on the new site (preview). Yours uses your colour, photos, mixes and merch.</p>
+
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="card"><h3>Your own page</h3><p>counterculture.vip/djs/your-name. Bio, photos, your colour, your Top 10, booking contact. Old-school profile feel, built to load fast on a phone.</p></div>
+    <div class="card"><h3>Mixes that play on the page</h3><p>Drop in SoundCloud, Mixcloud and YouTube links and they play right there. Counterculture radio sets sit alongside.</p></div>
+    <div class="card"><h3>Merch, printed to order</h3><p>Send your artwork and we turn it into tees and more. Printed and posted per order through Printful: no stock, no upfront cost.</p></div>
+    <div class="card"><h3>Gigs and links</h3><p>Upcoming shows with ticket links, plus Instagram, TikTok, Bandcamp, Spotify and your site, all in one place.</p></div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand">COUNTER<b>CULTURE</b></div><div class="tag">Selling on COUNTERCULTURE</div></div>
+
+  <h2 style="margin-top:8mm">What it costs you</h2>
+  <table>
+    <tr><th style="width:38%">You sell</th><th style="width:20%">Our cut</th><th>What that means</th></tr>
+    <tr><td><b>Digital music</b><span class="soon">Coming</span><small>Tracks, EPs, mixes, sample packs</small></td><td class="fee">0%</td><td>Founding artists keep everything except Stripe's card processing fee.</td></tr>
+    <tr><td><b>Digital art</b><span class="soon">Coming</span><small>Artwork, flyers, wallpapers, visuals</small></td><td class="fee">0%</td><td>Same: just the Stripe fee.</td></tr>
+    <tr><td><b>Merch</b><small>Tees, hoodies, totes, printed to order</small></td><td class="fee pink">5%</td><td>We take 5% of the sale. You keep the rest after printing and postage costs and the Stripe fee.</td></tr>
+    <tr><td><b>Dubplates</b><span class="soon">Coming</span><small>Vinyl cut to order</small></td><td class="fee pink">5%</td><td>5% of the sale, plus the cost of cutting and posting.</td></tr>
+    <tr><td><b>Cassettes</b><span class="soon">Coming</span><small>Mixtapes and releases</small></td><td class="fee pink">5%</td><td>5% of the sale, plus the cost of making and posting.</td></tr>
+  </table>
+
+  <div class="founding">
+    <div class="big">Founding artist deal</div>
+    <p>The first artists on the site sell digital music and art with no COUNTERCULTURE fee at all. You set your prices. Payments run through Stripe and are paid out to you directly; you connect your own payout account through a secure Stripe link, so we never see or hold your bank details.</p>
+  </div>
+
+  <h2>How to join</h2>
+  <ol class="steps">
+    <li><b>Fill in the form</b>Ten minutes: bio, links, mixes, merch ideas.</li>
+    <li><b>Upload your files</b>You get a private folder for photos, logo and artwork.</li>
+    <li><b>Approve your preview</b>We build your page and send it to you first.</li>
+    <li><b>Go live</b>Your page and shop open, and we push it on the show and socials.</li>
+  </ol>
+
+  <div class="cta">
+    <div class="big">Sign up via your link</div>
+    <p>Use the form link we sent you. Your name and page address are already filled in. Questions? Just reply to the email.</p>
+  </div>
+
+  <p class="fine">Preview, December 2026. Merch and artist pages are being built now; items marked "Coming" open after launch. Founding artist terms apply to artists who join before launch. Stripe charges its standard card processing fee on every payment. Printing and postage are charged at cost. Your contact details stay private and are never published. You own your music, art and designs and can ask for your page or products to be changed or removed at any time.</p>
+</section>
+
+</body>
+</html>
