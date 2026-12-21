@@ -38,7 +38,7 @@ const CONFIG = {
   SHARE_UPLOADS: true, // share each person's "Upload here" folder with their email
   SEND_EMAIL: true,    // email them the folder link + file specs
   NOTIFY_OWNER: true,  // email the script owner on each response
-  ARTIST_PDF: 'https://drive.google.com/file/d/1w9r65e0ZftzoGobg38KwZOgn4hDVifP5/view', // what the site does + fees
+  ARTIST_PDF: 'https://drive.google.com/file/d/1SGAkPHQrPmIgCJ9VRxD5PTodO65LTFH3/view', // what the site does + fees
 };
 
 const Q = {
