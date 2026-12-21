@@ -226,7 +226,7 @@ function buildForm_(form) {
   para(
     Q.forSale,
     false,
-    'Founding artists pay no COUNTERCULTURE fee on digital sales, just the Stripe card fee. ' +
+    'Founding artists pay no COUNTERCULTURE fee on digital sales (up to 5GB of files), just the Stripe card fee. ' +
       'Upload the files to For sale in your private folder after you submit.'
   );
   form
@@ -241,8 +241,9 @@ function buildForm_(form) {
     Q.payouts,
     'Understood',
     false,
-    'Founding artists: digital music and art 0% (just the Stripe card fee). Merch, dubplates and cassettes: ' +
-      'we take 5% of the sale; production and postage at cost. Payouts go straight to you through Stripe: ' +
+    'Founding artists: digital music and art 0% with 5GB of storage (just the Stripe card fee). ' +
+      'Merch: profit split 50/50 after printing and postage. Dubplates and cassettes: we take 5% of the sale. ' +
+      'Payouts go straight to you through Stripe: ' +
       "we'll email you a secure Stripe link to set up. Don't put bank details in this form."
   );
   para(Q.top10);
@@ -345,7 +346,9 @@ function fileResponse_(response) {
         slug: slug,
         accountId: null,
         status: 'not_started', // not_started → link_sent → onboarding → active
-        feePercent: { digital: 0, merch: 5, dubplates: 5, cassettes: 5 }, // founding artist terms, Dec 2026
+        feePercent: { digital: 0, dubplates: 5, cassettes: 5 }, // % of sale, founding artist terms, 21 Dec 2026
+        merchProfitSharePercent: 50, // COUNTERCULTURE share of merch profit after printing + postage
+        digitalStorageGb: 5,
         currency: 'aud',
         updatedAt: now,
         note: 'Stripe Connect account ID and status only. Never store bank details here.',
@@ -615,8 +618,8 @@ function sendInvites() {
         "After you submit, you'll get a private upload folder for your photos, logo and merch artwork. " +
           "We'll send a preview to approve before anything goes live.",
         '',
-        'Founding artist deal: sell digital music and art with no COUNTERCULTURE fee, just the Stripe card fee. ' +
-          'Merch, dubplates and cassettes: we take 5%.',
+        'Founding artist deal: sell digital music and art with no COUNTERCULTURE fee and 5GB of storage, just the Stripe card fee. ' +
+          'Merch: we split the profit 50/50 after printing and postage. Dubplates and cassettes: we take 5%.',
         'What the new site does, in two pages: ' + CONFIG.ARTIST_PDF,
         '',
         "Your contact details stay private. Please don't send bank details: payouts are set up separately through Stripe.",
