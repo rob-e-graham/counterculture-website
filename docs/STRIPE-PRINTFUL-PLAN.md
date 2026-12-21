@@ -118,7 +118,7 @@ GitHub Pages can't run the three server functions. Options:
 - Digital music and digital art: 0% COUNTERCULTURE fee, 5GB storage per artist included. Artist pays only the Stripe card fee.
 - Merch: profit split 50/50. Printing, postage and the Stripe fee come off first; the rest is split equally.
   Example: A$59 tee, about A$30 costs, about A$14.50 each.
-- Dubplates, cassettes: COUNTERCULTURE takes 5% of the sale. Production and postage at cost.
-- (16 Dec terms were 5% on merch too; changed 21 Dec by Rob.)
+- Dubplates, cassettes: profit split 50/50 too, after cutting/making, postage and the Stripe fee.
+- (16 Dec terms were 5% on merch, dubplates and cassettes; changed 21 Dec by Rob.)
 - Payouts to artists via Stripe Connect (to build). Replaces the old A$5-per-unit royalty for artist-owned products.
 - Artist pack PDF: `docs/artist-pack/` (also in the FAMTEC Drive intake folder, link-shared).

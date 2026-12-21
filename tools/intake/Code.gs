@@ -38,7 +38,7 @@ const CONFIG = {
   SHARE_UPLOADS: true, // share each person's "Upload here" folder with their email
   SEND_EMAIL: true,    // email them the folder link + file specs
   NOTIFY_OWNER: true,  // email the script owner on each response
-  ARTIST_PDF: 'https://drive.google.com/file/d/1SGAkPHQrPmIgCJ9VRxD5PTodO65LTFH3/view', // what the site does + fees
+  ARTIST_PDF: 'https://drive.google.com/file/d/13oomyRwudXVmmnYzmPlERmIl4u0FMirv/view', // what the site does + fees
 };
 
 const Q = {
@@ -242,7 +242,7 @@ function buildForm_(form) {
     'Understood',
     false,
     'Founding artists: digital music and art 0% with 5GB of storage (just the Stripe card fee). ' +
-      'Merch: profit split 50/50 after printing and postage. Dubplates and cassettes: we take 5% of the sale. ' +
+      'Merch, dubplates and cassettes: profit split 50/50 after production and postage. ' +
       'Payouts go straight to you through Stripe: ' +
       "we'll email you a secure Stripe link to set up. Don't put bank details in this form."
   );
@@ -346,8 +346,8 @@ function fileResponse_(response) {
         slug: slug,
         accountId: null,
         status: 'not_started', // not_started → link_sent → onboarding → active
-        feePercent: { digital: 0, dubplates: 5, cassettes: 5 }, // % of sale, founding artist terms, 21 Dec 2026
-        merchProfitSharePercent: 50, // COUNTERCULTURE share of merch profit after printing + postage
+        feePercent: { digital: 0 }, // % of sale, founding artist terms, 21 Dec 2026
+        profitSharePercent: { merch: 50, dubplates: 50, cassettes: 50 }, // COUNTERCULTURE share of profit after production + postage
         digitalStorageGb: 5,
         currency: 'aud',
         updatedAt: now,
@@ -619,7 +619,7 @@ function sendInvites() {
           "We'll send a preview to approve before anything goes live.",
         '',
         'Founding artist deal: sell digital music and art with no COUNTERCULTURE fee and 5GB of storage, just the Stripe card fee. ' +
-          'Merch: we split the profit 50/50 after printing and postage. Dubplates and cassettes: we take 5%.',
+          'Merch, dubplates and cassettes: we split the profit 50/50 after production and postage.',
         'What the new site does, in two pages: ' + CONFIG.ARTIST_PDF,
         '',
         "Your contact details stay private. Please don't send bank details: payouts are set up separately through Stripe.",
