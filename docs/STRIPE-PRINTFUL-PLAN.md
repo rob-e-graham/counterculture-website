@@ -115,8 +115,9 @@ GitHub Pages can't run the three server functions. Options:
 
 ## Artist fees (founding artists; updated 21 Dec 2026, replaces 16 Dec terms)
 
-- Digital music and digital art: 0% COUNTERCULTURE fee, 5GB storage per artist included. Artist pays only the Stripe card fee.
-- Merch: profit split 50/50. Printing, postage and the Stripe fee come off first; the rest is split equally.
+Two rules (Rob, 21 Dec):
+- Digital (music, art): no fee for selling until the artist hits 5GB of storage. Artist pays only the Stripe card fee.
+- Physical (merch, vinyl, dubplates, cassettes, anything physical): profit split 50/50. Printing, postage and the Stripe fee come off first; the rest is split equally.
   Example: A$59 tee, about A$30 costs, about A$14.50 each.
 - Dubplates, cassettes: profit split 50/50 too, after cutting/making, postage and the Stripe fee.
 - (16 Dec terms were 5% on merch, dubplates and cassettes; changed 21 Dec by Rob.)
