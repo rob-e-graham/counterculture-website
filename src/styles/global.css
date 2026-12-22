@@ -314,6 +314,26 @@ nav a {
   }
 }
 
+/* Shop is the one menu item that earns money: pick it out in the acid green. */
+nav a.nav-shop {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+/* On laptop and desktop widths the six pills fit on one row beside the
+   wordmark. The shared 7.75rem width pushed Shop onto a second row. */
+@media (min-width: 1100px) {
+  nav {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    min-width: 0;
+    padding: 0.72rem 0.95rem;
+  }
+}
+
 .button.primary,
 button.primary {
   border-color: var(--lime);
