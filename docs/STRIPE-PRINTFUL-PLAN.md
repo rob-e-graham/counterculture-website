@@ -113,13 +113,13 @@ GitHub Pages can't run the three server functions. Options:
 - GST: still not registered?
 - Who answers refund/returns emails?
 
-## Artist fees (founding artists; updated 21 Dec 2026, replaces 16 Dec terms)
+## Artist fees (founding artists; settled 23 Dec 2026, matches the artist onboarding pack)
 
-Two rules (Rob, 21 Dec):
-- Digital (music, art): no fee for selling until the artist hits 5GB of storage. Artist pays only the Stripe card fee.
-- Physical (merch, vinyl, dubplates, cassettes, anything physical): profit split 50/50. Printing, postage and the Stripe fee come off first; the rest is split equally.
-  Example: A$59 tee, about A$30 costs, about A$14.50 each.
-- Dubplates, cassettes: profit split 50/50 too, after cutting/making, postage and the Stripe fee.
-- (16 Dec terms were 5% on merch, dubplates and cassettes; changed 21 Dec by Rob.)
+- Digital music and art: 0% COUNTERCULTURE commission. Artist pays only the Stripe card fee.
+- Hosting: 5GB free per artist (launch offer). One optional upgrade: 50GB total for A$5/month, opt-in only. Suggest taking it from sales payouts rather than a separate card charge.
+- Physical products: 50/50 profit split. Profit = item revenue + shipping collected, less sales tax, production, actual postage and packaging, transaction fees and refunds. Costs counted once; other expenses need the artist's prior agreement.
+- Dubplates and cassettes: interest-only until production is confirmed.
+- First merch design setup free (printing and postage separate).
+- (History: 16 Dec 5% on physical; 21 Dec 50/50 and free digital to 5GB; 23 Dec storage upgrade settled.)
 - Payouts to artists via Stripe Connect (to build). Replaces the old A$5-per-unit royalty for artist-owned products.
-- Artist pack PDF: `docs/artist-pack/` (also in the FAMTEC Drive intake folder, link-shared).
+- Artist pack PDF: `docs/artist-pack/COUNTERCULTURE-artist-onboarding-pack2.pdf` (team version, replaces the green PDF; Drive copy link-shared).

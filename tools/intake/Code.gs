@@ -38,7 +38,7 @@ const CONFIG = {
   SHARE_UPLOADS: true, // share each person's "Upload here" folder with their email
   SEND_EMAIL: true,    // email them the folder link + file specs
   NOTIFY_OWNER: true,  // email the script owner on each response
-  ARTIST_PDF: 'https://drive.google.com/file/d/1INaLFcowKsKmy4K-XHi8oCYtFJ_5M-ss/view', // what the site does + fees
+  ARTIST_PDF: 'https://drive.google.com/file/d/1QMFDwRbW1WDmyaiJE17vlVYH6X_vVAuj/view', // what the site does + fees
 };
 
 const Q = {
@@ -226,7 +226,7 @@ function buildForm_(form) {
   para(
     Q.forSale,
     false,
-    'Digital sales: no COUNTERCULTURE fee until you hit 5GB of storage, just the Stripe card fee. ' +
+    'Digital sales: 0% COUNTERCULTURE commission, just the Stripe card fee. 5GB of hosting free. ' +
       'Upload the files to For sale in your private folder after you submit.'
   );
   form
@@ -241,8 +241,10 @@ function buildForm_(form) {
     Q.payouts,
     'Understood',
     false,
-    'Two simple rules. Digital: no fee for selling until you hit 5GB of storage (just the Stripe card fee). ' +
-      'Physical (merch, vinyl, dubplates, cassettes etc): profit split 50/50 after production and postage. ' +
+    'Digital music and art: 0% COUNTERCULTURE commission, just the Stripe card fee. ' +
+      'Hosting: 5GB free per artist; optional upgrade to 50GB for A$5/month, only if you opt in. ' +
+      'Physical products: we split the profit 50/50 after agreed direct costs (production, postage and packaging, transaction fees, refunds, sales tax). ' +
+      'Dubplates and cassettes: register interest for now. ' +
       'Payouts go straight to you through Stripe: ' +
       "we'll email you a secure Stripe link to set up. Don't put bank details in this form."
   );
@@ -347,8 +349,8 @@ function fileResponse_(response) {
         accountId: null,
         status: 'not_started', // not_started → link_sent → onboarding → active
         feePercent: { digital: 0 }, // % of sale, founding artist terms, 21 Dec 2026
-        profitSharePercent: { physical: 50 }, // merch, vinyl, dubplates, cassettes, anything physical; // COUNTERCULTURE share of profit after production + postage
-        digitalStorageGb: 5,
+        profitSharePercent: { physical: 50 }, // COUNTERCULTURE share of profit after agreed direct costs
+        storage: { freeGb: 5, upgradeGb: 50, upgradeAudPerMonth: 5, upgraded: false }, // opt-in only
         currency: 'aud',
         updatedAt: now,
         note: 'Stripe Connect account ID and status only. Never store bank details here.',
@@ -618,9 +620,11 @@ function sendInvites() {
         "After you submit, you'll get a private upload folder for your photos, logo and merch artwork. " +
           "We'll send a preview to approve before anything goes live.",
         '',
-        'Founding artist deal, two simple rules. Digital: no fee for selling until you hit 5GB of storage, just the Stripe card fee. ' +
-          'Physical (merch, vinyl, dubplates, cassettes etc): we split the profit 50/50 after production and postage.',
-        'What the new site does, in two pages: ' + CONFIG.ARTIST_PDF,
+        'Digital music and art: 0% COUNTERCULTURE commission, just the Stripe card fee. ' +
+          'Hosting: 5GB free per artist; optional upgrade to 50GB for A$5/month, only if you opt in. ' +
+          'Physical products: we split the profit 50/50 after agreed direct costs (production, postage and packaging, transaction fees, refunds, sales tax). ' +
+          'Dubplates and cassettes: register interest for now.',
+        'Artist pack (what to send and how it works): ' + CONFIG.ARTIST_PDF,
         '',
         "Your contact details stay private. Please don't send bank details: payouts are set up separately through Stripe.",
         '',
