@@ -2,6 +2,11 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import DjCard from "../../components/DjCard.astro";
 import { djs } from "../../data/djs";
+import { artists } from "../../data/artists";
+import { shopItems } from "../../data/shop";
+
+const guests = artists.filter((a) => !a.resident);
+const merchCount = (slug: string) => shopItems.filter((i) => i.artist === slug).length;
 ---
 
 <BaseLayout title="Residents">
@@ -14,6 +19,23 @@ import { djs } from "../../data/djs";
   <section class="section">
     <div class="grid dj-grid">
       {djs.map((dj) => <DjCard dj={dj} />)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Merch and mixes</p>
+        <h2>Artists</h2>
+      </div>
+    </div>
+    <div class="grid dj-grid">
+      {guests.map((a) => (
+        <article class="dj-card">
+          <p class="eyebrow">{a.role}{merchCount(a.slug) ? ` · ${merchCount(a.slug)} in the store` : ""}</p>
+          <h3><a href={`/djs/${a.slug}`}>{a.name}</a></h3>
+          {a.bio ? <p>{a.bio}</p> : <p class="dj-bio-pending">Bio to come.</p>}
+        </article>
+      ))}
     </div>
   </section>
 </BaseLayout>

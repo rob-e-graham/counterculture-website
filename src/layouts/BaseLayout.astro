@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/editorial.css";
 import StickyPlayer from "../components/StickyPlayer.astro";
 import DialMark from "../components/DialMark.astro";
 import { siteSettings } from "../data/site";
@@ -99,7 +100,7 @@ const ogImage = new URL("/assets/og-share.png", site).href;
         <a href="/djs">Residents</a>
         <a href="/about">About</a>
         <a href={`mailto:${siteSettings.contactEmail}`}>Contact</a>
-        <a href="/shop">Shop</a>
+        <a class="nav-shop" href="/shop">Shop</a>
       </nav>
     </header>
     <div class="ticker" aria-hidden="true">
