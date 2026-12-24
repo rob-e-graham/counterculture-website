@@ -123,9 +123,9 @@
       "title": "SYD DNB - Oversized faded t-shirt",
       "price": "69",
       "url": "https://counterculture-store.square.site/product/syd-dnb-oversized-faded-t-shirt/YG5E6KC7Z6BEDTMWMMJCBQDR",
-      "owner": "syd-dnb",
-      "ownerName": "Sydney DNB",
-      "kind": "Scene collection",
+      "owner": "counterculture",
+      "ownerName": "Counterculture",
+      "kind": "House brand",
       "verifiedPublicTitle": "SYD DNB - Oversized faded t-shirt",
       "images": [
         {
@@ -151,16 +151,18 @@
       "verifiedVisiblePrice": [
         "A$69.00",
         "A$69.00"
-      ]
+      ],
+      "collectionSlug": "syd-dnb",
+      "collectionName": "Sydney DNB"
     },
     {
       "id": "SKKAP25K3DJTDVZYVGF2N5YO",
       "title": "TAS DNB - Oversized faded t-shirt",
       "price": "69",
       "url": "https://counterculture-store.square.site/product/tas-dnb-oversized-faded-t-shirt/SKKAP25K3DJTDVZYVGF2N5YO",
-      "owner": "tas-dnb",
-      "ownerName": "Tasmania DNB",
-      "kind": "Scene collection",
+      "owner": "counterculture",
+      "ownerName": "Counterculture",
+      "kind": "House brand",
       "verifiedPublicTitle": "TAS DNB - Oversized faded t-shirt",
       "images": [
         {
@@ -186,16 +188,18 @@
       "verifiedVisiblePrice": [
         "A$69.00",
         "A$69.00"
-      ]
+      ],
+      "collectionSlug": "tas-dnb",
+      "collectionName": "Tasmania DNB"
     },
     {
       "id": "TMO4FDBOYTFL6RFYWY2FUUHP",
       "title": "MLB DNB - Oversized faded t-shirt",
       "price": "69",
       "url": "https://counterculture-store.square.site/product/mlb-dnb-oversized-faded-t-shirt/TMO4FDBOYTFL6RFYWY2FUUHP",
-      "owner": "mlb-dnb",
-      "ownerName": "Melbourne DNB",
-      "kind": "Scene collection",
+      "owner": "counterculture",
+      "ownerName": "Counterculture",
+      "kind": "House brand",
       "verifiedPublicTitle": "MLB DNB - Oversized faded t-shirt",
       "images": [
         {
@@ -221,16 +225,18 @@
       "verifiedVisiblePrice": [
         "A$69.00",
         "A$69.00"
-      ]
+      ],
+      "collectionSlug": "mlb-dnb",
+      "collectionName": "Melbourne DNB"
     },
     {
       "id": "KADYPMYOZEHZPDQU377K5AAJ",
       "title": "ADL DNB - Oversized faded t-shirt",
       "price": "69",
       "url": "https://counterculture-store.square.site/product/adl-dnb-oversized-faded-t-shirt/KADYPMYOZEHZPDQU377K5AAJ",
-      "owner": "adl-dnb",
-      "ownerName": "Adelaide DNB",
-      "kind": "Scene collection",
+      "owner": "counterculture",
+      "ownerName": "Counterculture",
+      "kind": "House brand",
       "verifiedPublicTitle": "ADL DNB - Oversized faded t-shirt",
       "images": [
         {
@@ -256,16 +262,18 @@
       "verifiedVisiblePrice": [
         "A$69.00",
         "A$69.00"
-      ]
+      ],
+      "collectionSlug": "adl-dnb",
+      "collectionName": "Adelaide DNB"
     },
     {
       "id": "CN43UKLXBLKZESYK5524NJH4",
       "title": "QLD DNB - Oversized faded t-shirt",
       "price": "69",
       "url": "https://counterculture-store.square.site/product/qld-dnb-oversized-faded-t-shirt/CN43UKLXBLKZESYK5524NJH4",
-      "owner": "qld-dnb",
-      "ownerName": "Queensland DNB",
-      "kind": "Scene collection",
+      "owner": "counterculture",
+      "ownerName": "Counterculture",
+      "kind": "House brand",
       "verifiedPublicTitle": "QLD DNB - Oversized faded t-shirt",
       "images": [
         {
@@ -291,7 +299,9 @@
       "verifiedVisiblePrice": [
         "A$69.00",
         "A$69.00"
-      ]
+      ],
+      "collectionSlug": "qld-dnb",
+      "collectionName": "Queensland DNB"
     },
     {
       "id": "NLW2IQTUXD6JAYTANEJRI4J7",
@@ -1026,9 +1036,9 @@
       "title": "MLB DNB - TEE",
       "price": "59",
       "url": "https://counterculture-store.square.site/product/mlb-dnb-tee/XJBJQHBEWX72QM274XNQWE65",
-      "owner": "mlb-dnb",
-      "ownerName": "Melbourne DNB",
-      "kind": "Scene collection",
+      "owner": "counterculture",
+      "ownerName": "Counterculture",
+      "kind": "House brand",
       "verifiedPublicTitle": "MLB DNB - TEE",
       "images": [
         {
@@ -1054,7 +1064,9 @@
       "verifiedVisiblePrice": [
         "A$59.00",
         "A$59.00"
-      ]
+      ],
+      "collectionSlug": "mlb-dnb",
+      "collectionName": "Melbourne DNB"
     },
     {
       "id": "WKQHZAS2SNK4LZJVOVL7RMVQ",
@@ -1513,16 +1525,108 @@
         "20"
       ],
       "category": "Resident · Founder",
-      "bio": "Melbourne. Founded Counterculture and runs the show on Kiss FM.",
+      "bio": "Rob Graham has been part of Australian dance music since the early Sydney rave years, discovering jungle in London before taking his record collection and turntablism across the east coast and Tasmania. In the early 2000s, his three-deck performances with Dave Norris combined scratch technique with breakbeat culture; he was already documented playing Melbourne's Broken Home in 2004. A fixture at Revolver's Late Show from 2005, he also held a rotating residency at Cubist's Wobble, powered by the Heartical Hi Fi Soundsystem. Behind the counter, he founded Gutterhype Records, which evolved into Special Request, and later co-created Footscray's Counterweight Vinyl with Sam D-Gen Hastings. SpinFX's selections move between hardcore breakbeats, jungle and bass music, with vinyl and sound-system culture at the centre. Counterculture Radio on Kiss FM is a continuation of that work: bringing selectors, MCs, record collectors and independent scenes into the same room.",
       "links": [
         {
           "label": "Mixcloud",
           "url": "https://www.mixcloud.com/KissFM/"
+        },
+        {
+          "label": "Mixcloud",
+          "url": "https://www.mixcloud.com/spinfx/"
+        },
+        {
+          "label": "SoundCloud (promoter linked; individual shows unverified)",
+          "url": "https://soundcloud.com/robspinfx"
+        },
+        {
+          "label": "Kiss FM",
+          "url": "https://kissfm.com.au/author/robgraham"
         }
       ],
       "path": "/djs/dj-spinfx/",
       "resident": true,
-      "episodes": []
+      "episodes": [
+        "counter-culture-06-jul-2024",
+        "counter-culture-06-jan-2024"
+      ],
+      "profileType": "artist",
+      "bioSources": [
+        "https://ra.co/news/5855",
+        "https://ra.co/events/4852",
+        "https://beat.com.au/qa-eden-krumins-aka-cubist-aka-dr-no/",
+        "https://www.mixcloud.com/spinfx/",
+        "https://www.broadsheet.com.au/melbourne/food-and-drink/article/vinyl-and-toasties-together-last-footscray",
+        "https://kissfm.com.au/show/counter-culture"
+      ],
+      "residentMixes": [
+        {
+          "title": "DJ SPINFX - SOUNDBWOY GONNA DIE TONIGHT MIX",
+          "url": "https://www.mixcloud.com/spinfx/dj-spinfx-soundbwoy-gonna-die-tonight-mix/",
+          "publisher": "DJ SPINFX / Mixcloud",
+          "duration": 3164,
+          "date": null,
+          "source": "https://www.mixcloud.com/spinfx/"
+        },
+        {
+          "title": "MC Spikey Tee & DJ Spinfx Live at Revolver 16.12.23",
+          "url": "https://www.mixcloud.com/spinfx/mc-spikey-tee-dj-spinfx-live-at-revolver-161223/",
+          "publisher": "DJ SPINFX / Mixcloud",
+          "duration": 3317,
+          "date": "2023-12-16",
+          "source": "https://www.mixcloud.com/spinfx/"
+        },
+        {
+          "title": "COUNTERCULTURE EPISODE 1 - DJ SPINFX - KISS FM",
+          "url": "https://www.mixcloud.com/spinfx/counterculture-episode-1-dj-spinfx-kiss-fm/",
+          "publisher": "DJ SPINFX / Mixcloud",
+          "duration": 5017,
+          "date": null,
+          "source": "https://www.mixcloud.com/spinfx/"
+        },
+        {
+          "title": "DJ SPINFX - JUNGLE VINYL MIX - THE BLEND PBS MELBOURNE - AUG 2021",
+          "url": "https://www.mixcloud.com/spinfx/dj-spinfx-vinyl-mix-pbs-melbourne-aug-2021/",
+          "publisher": "DJ SPINFX / Mixcloud",
+          "duration": 4352,
+          "date": "2021-08",
+          "source": "https://www.mixcloud.com/spinfx/"
+        },
+        {
+          "title": "DJ SPINFX - VINYL MIX @ ESOTERIC FESTIVAL 2019 - SNAKE PIT + SUB TEMPLE SOUND",
+          "url": "https://www.mixcloud.com/spinfx/dj-spinfx-esoteric-festival-2019-snake-pit-sub-temple-sound/",
+          "publisher": "DJ SPINFX / Mixcloud",
+          "duration": 4800,
+          "date": "2019",
+          "source": "https://www.mixcloud.com/spinfx/"
+        },
+        {
+          "title": "SPINFX VS PHIL K + NU BREED 2002",
+          "url": "https://www.mixcloud.com/spinfx/spinfx-vs-phil-k-nu-breed-2002/",
+          "publisher": "DJ SPINFX / Mixcloud",
+          "duration": 3557,
+          "date": "2002",
+          "source": "https://www.mixcloud.com/spinfx/"
+        },
+        {
+          "title": "Modern Hypnosis: DJ Spinfx: Oct 17",
+          "url": "https://www.mixcloud.com/spinfx/modern-hypnosis-dj-spinfx-oct-17/",
+          "publisher": "DJ SPINFX / Mixcloud",
+          "duration": 3614,
+          "date": null,
+          "source": "https://www.mixcloud.com/spinfx/"
+        }
+      ],
+      "archiveSources": [
+        {
+          "episodeSlug": "counter-culture-06-jul-2024",
+          "source": "https://kissfm.com.au/show/counter-culture"
+        },
+        {
+          "episodeSlug": "counter-culture-06-jan-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-24-06-01-24-dj-spinfx-spikey-tee-live-revs-vinyls-takeover"
+        }
+      ]
     },
     {
       "slug": "dj-ophelia",
@@ -1533,58 +1637,79 @@
         "HFPQIK5NIGSKOHQT3CPYDXQM"
       ],
       "path": "/artists/dj-ophelia/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist"
     },
     {
       "slug": "syd-dnb",
       "name": "Sydney DNB",
-      "kind": "Scene collection",
-      "products": [
+      "kind": "House design collection",
+      "products": [],
+      "path": "/collections/syd-dnb/",
+      "episodes": [],
+      "profileType": "collection",
+      "collectionProducts": [
         "YG5E6KC7Z6BEDTMWMMJCBQDR"
       ],
-      "path": "/collections/syd-dnb/",
-      "episodes": []
+      "collectionOwner": "counterculture",
+      "bio": "Counterculture house-designed state DnB merchandise. This is a collection, not an artist profile."
     },
     {
       "slug": "tas-dnb",
       "name": "Tasmania DNB",
-      "kind": "Scene collection",
-      "products": [
+      "kind": "House design collection",
+      "products": [],
+      "path": "/collections/tas-dnb/",
+      "episodes": [],
+      "profileType": "collection",
+      "collectionProducts": [
         "SKKAP25K3DJTDVZYVGF2N5YO"
       ],
-      "path": "/collections/tas-dnb/",
-      "episodes": []
+      "collectionOwner": "counterculture",
+      "bio": "Counterculture house-designed state DnB merchandise. This is a collection, not an artist profile."
     },
     {
       "slug": "mlb-dnb",
       "name": "Melbourne DNB",
-      "kind": "Scene collection",
-      "products": [
+      "kind": "House design collection",
+      "products": [],
+      "path": "/collections/mlb-dnb/",
+      "episodes": [],
+      "profileType": "collection",
+      "collectionProducts": [
         "TMO4FDBOYTFL6RFYWY2FUUHP",
         "XJBJQHBEWX72QM274XNQWE65"
       ],
-      "path": "/collections/mlb-dnb/",
-      "episodes": []
+      "collectionOwner": "counterculture",
+      "bio": "Counterculture house-designed state DnB merchandise. This is a collection, not an artist profile."
     },
     {
       "slug": "adl-dnb",
       "name": "Adelaide DNB",
-      "kind": "Scene collection",
-      "products": [
+      "kind": "House design collection",
+      "products": [],
+      "path": "/collections/adl-dnb/",
+      "episodes": [],
+      "profileType": "collection",
+      "collectionProducts": [
         "KADYPMYOZEHZPDQU377K5AAJ"
       ],
-      "path": "/collections/adl-dnb/",
-      "episodes": []
+      "collectionOwner": "counterculture",
+      "bio": "Counterculture house-designed state DnB merchandise. This is a collection, not an artist profile."
     },
     {
       "slug": "qld-dnb",
       "name": "Queensland DNB",
-      "kind": "Scene collection",
-      "products": [
+      "kind": "House design collection",
+      "products": [],
+      "path": "/collections/qld-dnb/",
+      "episodes": [],
+      "profileType": "collection",
+      "collectionProducts": [
         "CN43UKLXBLKZESYK5524NJH4"
       ],
-      "path": "/collections/qld-dnb/",
-      "episodes": []
+      "collectionOwner": "counterculture",
+      "bio": "Counterculture house-designed state DnB merchandise. This is a collection, not an artist profile."
     },
     {
       "slug": "dyzlexic",
@@ -1597,7 +1722,8 @@
         "OEX2AW5CQEXOXQLQAFQT26CY"
       ],
       "path": "/artists/dyzlexic/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist"
     },
     {
       "slug": "gutterhype",
@@ -1607,7 +1733,8 @@
         "39"
       ],
       "path": "/collections/gutterhype/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "creator"
     },
     {
       "slug": "jungle-mania",
@@ -1617,35 +1744,106 @@
         "32"
       ],
       "path": "/collections/jungle-mania/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "collection"
     },
     {
       "slug": "mc-wasp",
-      "name": "Wasp",
+      "name": "MC Wasp",
       "kind": "Artist",
       "products": [
         "DETWJA3CT77JCZEIURT753GP"
       ],
       "category": "Resident MC",
-      "bio": "",
-      "links": [],
+      "bio": "MC Wasp is a rapper, producer and microphone host from south-east Melbourne, with roots in underground boom-bap hip-hop and a catalogue which extends into electronic bass music. His debut solo album Chronicles of the Spider-Wasp was released on WaspzNest on 16 April 2015, with production credited to Wasp himself. His artist biography names influences ranging from the Beastie Boys and Ice-T to the Prodigy and Roni Size, and his collaboration with Mac Summer, Hands In Our Tills, connects his vocal work with drum and bass. As a Counterculture resident MC, Wasp was billed with Erney Dee for the Kiss FM show on 14 September 2024, and with Tea Cosy and C:1 on 13 December 2025. His history with Melbourne jungle includes Wobble, where founder Cubist named Wasp among the rotating residents in 2012, and Run It Red sessions alongside MC Manaki.",
+      "links": [
+        {
+          "label": "bandcamp",
+          "url": "https://spider-wasp.bandcamp.com/"
+        },
+        {
+          "label": "facebook",
+          "url": "https://www.facebook.com/spiderwaspmc"
+        },
+        {
+          "label": "triple j Unearthed",
+          "url": "https://www.abc.net.au/triplejunearthed/artist/mc-wasp"
+        },
+        {
+          "label": "spotify",
+          "url": "https://open.spotify.com/artist/1rqHGyuvuwCS0obGYXxd8C"
+        }
+      ],
       "path": "/djs/mc-wasp/",
       "resident": true,
-      "episodes": []
+      "episodes": [
+        "counter-culture-14-sep-2024",
+        "counter-culture-13-dec-2025"
+      ],
+      "profileType": "artist",
+      "bioSources": [
+        "https://www.abc.net.au/triplejunearthed/artist/mc-wasp",
+        "https://spider-wasp.bandcamp.com/album/chronicles-of-the-spider-wasp",
+        "https://open.spotify.com/artist/1rqHGyuvuwCS0obGYXxd8C",
+        "https://macsummermusic.com/music/hands-in-our-tills",
+        "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept",
+        "https://kissfm.com.au/this-weeks/counterculture-tea-cosy-mc-wasp-w-guest-c1-summer-sending-sat-12pm",
+        "https://ra.co/events/2292905",
+        "https://beat.com.au/qa-eden-krumins-aka-cubist-aka-dr-no/"
+      ],
+      "residentMixes": [],
+      "archiveSources": [
+        {
+          "episodeSlug": "counter-culture-14-sep-2024",
+          "source": "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept"
+        },
+        {
+          "episodeSlug": "counter-culture-13-dec-2025",
+          "source": "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept"
+        }
+      ]
     },
     {
       "slug": "mc-manaki",
-      "name": "Manaki",
+      "name": "MC Manaki",
       "kind": "Artist",
       "products": [
         "XC2EEC5HIAMIVRHHYV4PJTSR"
       ],
-      "category": "Resident MC",
-      "bio": "UK, now Melbourne based.",
-      "links": [],
+      "category": "Resident MC / DJ",
+      "bio": "A UK-origin scene veteran now based in Naarm/Melbourne, Manaki brings decades of microphone experience to bass music. Jungle was his starting point, but his presence has extended into reggae and dub sound-system sessions, breakbeats, house and garage. On the local circuit he's hosted Run It Red parties with Echo Chamber Sound, including the 2024 DJ Trace session at Howler, and appeared with fellow MC Wasp on Jungle Mania lineups. His recorded guest appearance with PaceNotes on Counterculture in November 2023 focused on the atmospheric drum and bass of the nineties. In October 2025 he returned to the DJ booth on Kiss FM, playing a liquid drum and bass segment alongside house and garage. Manaki's own artist hub also documents vocal collaborations such as Original Flex and Tactical Warfare, and the Mental Health EP. At Counterculture he brings both the history and versatility of a seasoned MC who understands when the selection needs space.",
+      "links": [
+        {
+          "label": "Artist links (Instagram, music and recordings)",
+          "url": "https://linktr.ee/mcmanaki"
+        }
+      ],
       "path": "/djs/mc-manaki/",
       "resident": true,
-      "episodes": []
+      "episodes": [
+        "counter-culture-11-nov-2023",
+        "counter-culture-18-oct-2025"
+      ],
+      "profileType": "artist",
+      "bioSources": [
+        "https://kissfm.com.au/kiss-fm-news/mc-manaki-guest-mix-counterculture-sat-12pm",
+        "https://kissfm.com.au/kiss-fm-news/dj-mc-manaki-interview-guest-mix-counterculture-show-sat-12pm",
+        "https://ra.co/events/1890660",
+        "https://ra.co/events/1570739",
+        "https://events.humanitix.com/jungle-mania",
+        "https://linktr.ee/mcmanaki"
+      ],
+      "residentMixes": [],
+      "archiveSources": [
+        {
+          "episodeSlug": "counter-culture-11-nov-2023",
+          "source": "https://kissfm.com.au/kiss-fm-news/mc-manaki-guest-mix-counterculture-sat-12pm"
+        },
+        {
+          "episodeSlug": "counter-culture-18-oct-2025",
+          "source": "https://kissfm.com.au/kiss-fm-news/dj-mc-manaki-interview-guest-mix-counterculture-show-sat-12pm"
+        }
+      ]
     },
     {
       "slug": "dj-hijack",
@@ -1655,7 +1853,8 @@
         "MBGVGUUILJL3C6LXZTB2SOPV"
       ],
       "path": "/artists/dj-hijack/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist"
     },
     {
       "slug": "ageusic",
@@ -1665,11 +1864,49 @@
         "KC3AXTKXMUPTIO666RULKVM5"
       ],
       "category": "Resident",
-      "bio": "",
-      "links": [],
+      "bio": "Ageusic approaches hardcore as a broad church: breakbeat rave, jungle, gabber and donk all belong in the same set. A member of Naarm's DONK.WORLD crew, he has helped bring its high-energy hard dance events to Miscellania and Sub Club, with bills alongside artists such as Lobsta B and DJ BAX. His production work also reaches beyond the booth: his Vengabounce remix of Spongebob Squarewave's Clap Yo Hands appeared on Sheffield label Off Me Nut's 2020 community remix compilation. In October 2024 Ageusic joined Counterculture for a Kiss FM guest session, and subsequently appeared again with Bronx and Tea Money that December. His club appearances include Revolver's VINYLS hardcore specials and the 2026 A Donk Odyssey event at Sub Club. Expect the overlap between early rave traditions and the unapologetically fast, playful corners of modern underground hard dance.",
+      "links": [
+        {
+          "label": "Resident Advisor (artist links)",
+          "url": "https://ra.co/dj/ageusic"
+        },
+        {
+          "label": "Off Me Nut release",
+          "url": "https://offmenutrecords.bandcamp.com/track/spongebob-squarewave-clap-yo-hands-ageusics-vengabounce-remix"
+        }
+      ],
       "path": "/djs/ageusic/",
       "resident": true,
-      "episodes": []
+      "episodes": [
+        "counter-culture-31-jan-2026",
+        "counter-culture-14-dec-2024",
+        "counter-culture-12-oct-2024"
+      ],
+      "profileType": "artist",
+      "bioSources": [
+        "https://ra.co/dj/ageusic",
+        "https://ra.co/events/1563923",
+        "https://ra.co/events/1987952",
+        "https://ra.co/events/2179295",
+        "https://offmenutrecords.bandcamp.com/track/spongebob-squarewave-clap-yo-hands-ageusics-vengabounce-remix",
+        "https://kissfm.com.au/kiss-fm-news/ageusic-guest-mix-counterculture-sat-12pm",
+        "https://kissfm.com.au/playlist/14-12-24-counterculture-e-p-w-guests-bronx-ageusic-tea-money"
+      ],
+      "residentMixes": [],
+      "archiveSources": [
+        {
+          "episodeSlug": "counter-culture-31-jan-2026",
+          "source": "https://kissfm.com.au/playlist/counterculture-31-1-26-aguesic-tea-cosy-c1"
+        },
+        {
+          "episodeSlug": "counter-culture-14-dec-2024",
+          "source": "https://kissfm.com.au/playlist/14-12-24-counterculture-e-p-w-guests-bronx-ageusic-tea-money"
+        },
+        {
+          "episodeSlug": "counter-culture-12-oct-2024",
+          "source": "https://kissfm.com.au/kiss-fm-news/ageusic-guest-mix-counterculture-sat-12pm"
+        }
+      ]
     },
     {
       "slug": "counterculture",
@@ -1683,10 +1920,18 @@
         "WKQHZAS2SNK4LZJVOVL7RMVQ",
         "LEVUHI4EPUOHYIJAAVZTZ5BW",
         "BPUR3ZRZVJZR2AEO6V67F4ZV",
-        "7RE7SKP7F63E52BKVDFOB3ZF"
+        "7RE7SKP7F63E52BKVDFOB3ZF",
+        "YG5E6KC7Z6BEDTMWMMJCBQDR",
+        "SKKAP25K3DJTDVZYVGF2N5YO",
+        "TMO4FDBOYTFL6RFYWY2FUUHP",
+        "KADYPMYOZEHZPDQU377K5AAJ",
+        "CN43UKLXBLKZESYK5524NJH4",
+        "XJBJQHBEWX72QM274XNQWE65"
       ],
       "path": "/collections/counterculture/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "collection",
+      "bio": "Counterculture house-designed apparel and merchandise, including the state DnB collections. House products do not belong to an individual artist."
     },
     {
       "slug": "anything-test-dead",
@@ -1697,7 +1942,8 @@
       ],
       "path": "/collections/anything-test-dead/",
       "bio": "Merchandise collection from the existing public Square listing. Artist attribution and profile details are not confirmed.",
-      "episodes": []
+      "episodes": [],
+      "profileType": "collection"
     },
     {
       "slug": "dj-tea-money",
@@ -1707,7 +1953,8 @@
         "KFIOUYO46KLGTFSWMJ3CKBQE"
       ],
       "path": "/artists/dj-tea-money/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist"
     },
     {
       "slug": "jungle-ting",
@@ -1718,7 +1965,8 @@
         "12"
       ],
       "path": "/collections/jungle-ting/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "collection"
     },
     {
       "slug": "dj-lickweed",
@@ -1741,7 +1989,8 @@
         }
       ],
       "path": "/artists/dj-lickweed/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist"
     },
     {
       "slug": "boom-boom-sound",
@@ -1759,7 +2008,8 @@
         }
       ],
       "path": "/artists/boom-boom-sound/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "creator"
     },
     {
       "slug": "stackpackers",
@@ -1806,7 +2056,8 @@
         }
       ],
       "path": "/artists/stackpackers/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist"
     },
     {
       "slug": "zero1",
@@ -1816,11 +2067,47 @@
         "7IWXRFUOX3US6CG6LQ3IT5DK"
       ],
       "category": "Resident",
-      "bio": "UK, now Melbourne based.",
-      "links": [],
+      "bio": "Originally from the UK and now based in Melbourne, Zero1 is a drum and bass and jungle selector whose recorded sets span the city's underground club, festival and radio circuit. His Wobble archive includes a 2014 set from Cubist Invites, and Oscillate's recording from Earth Festival 2015 documents his heavier tech-roller and hardstep selections. In 2017 he was billed with LoFreq at the Subterranean Zone's jungle session; a 2018 guest mix from Jay~B also credits him as host of the Lo Freq show on Kiss FM. More recently, Echo Chamber Sound's October 2024 Run It Red bill paired him back-to-back with Subz for DJ Bailey's Melbourne visit. He joined the Counterculture residents at Howler's Spring Session on 19 September 2026.",
+      "links": [
+        {
+          "label": "soundcloud",
+          "url": "https://soundcloud.com/countjigga"
+        },
+        {
+          "label": "facebook",
+          "url": "https://www.facebook.com/countjiggamusic/"
+        }
+      ],
       "path": "/djs/zero1/",
       "resident": true,
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist",
+      "bioSources": [
+        "https://counterculture.vip/djs/",
+        "https://www.infectiousuneaseradio.com/Oldsite/infectious_news_infectious_unease_radio_news_2010.html",
+        "https://www.mixcloud.com/jay_B_23/lo-freq-show-kiss-fm-drum-bass-mix-sept-2018/",
+        "https://ra.co/events/2007999",
+        "https://www.linesapp.co/event/counterculture-spring-session-2026-09-19-howler-melbourne"
+      ],
+      "residentMixes": [
+        {
+          "title": "DJ Zero 1_Wobble Presents CUBIST INVITES #03_DJ Competition_27_09_14",
+          "url": "https://www.mixcloud.com/wobbleout/dj-zero-1_wobble-presents-cubist-invites-03_dj-competition_27_09_14/",
+          "publisher": "Wobble Out",
+          "duration": 2640,
+          "date": "2014-09-27",
+          "source": "https://www.mixcloud.com/wobbleout/dj-zero-1_wobble-presents-cubist-invites-03_dj-competition_27_09_14/"
+        },
+        {
+          "title": "ZERO 1 @OscillateStage//Earth Festival2015",
+          "url": "https://www.mixcloud.com/oscillatebass/zero-1-oscillatestageearth-festival2015/",
+          "publisher": "oscillatebass",
+          "duration": 3755,
+          "date": "2015",
+          "source": "https://www.mixcloud.com/oscillatebass/zero-1-oscillatestageearth-festival2015/"
+        }
+      ],
+      "archiveSources": []
     },
     {
       "slug": "jnr-stax",
@@ -1830,7 +2117,8 @@
         "QRK4AQCUQAT27KNOPNCMTWYI"
       ],
       "path": "/artists/jnr-stax/",
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist"
     },
     {
       "slug": "jangala",
@@ -1840,11 +2128,79 @@
         "QPXW5KGACQRD2HO6VD3XRAYV"
       ],
       "category": "Resident",
-      "bio": "Melbourne based. One of the leading women in drum and bass.",
-      "links": [],
+      "bio": "Jangala is a Melbourne-based DJ and promoter whose selections move between drum and bass, jungle, deep rollers and heavier bass music. Her artist profiles also identify her as Sister Dave. Her recorded mixes document both the darker, technical end of D&B and liquid selections, including a live set from Delight's Liquid Edition at Talk to Me on 27 March 2021. Her Afterdark Mix came from the Alternative Method programme on Scientific Sound Asia, which introduced her as an active part of Melbourne's underground and event scene in October 2020. She produced a selection for Demolition Man's Frequency album launch through Australia Represent on DNB Radio in 2021. Uncomfortable Beats billed her in its Sub Club jungle and bass session in August 2022, and she joined the Counterculture crew at Howler in September 2026.",
+      "links": [
+        {
+          "label": "mixcloud",
+          "url": "https://www.mixcloud.com/djjangala/"
+        },
+        {
+          "label": "facebook",
+          "url": "https://www.facebook.com/DJjangala"
+        },
+        {
+          "label": "soundcloud",
+          "url": "https://soundcloud.com/djjangala"
+        },
+        {
+          "label": "instagram",
+          "url": "https://www.instagram.com/davefromthebin/"
+        },
+        {
+          "label": "youtube",
+          "url": "https://www.youtube.com/channel/UCQCjEiuRPzEr2I8oYnybbMQ"
+        },
+        {
+          "label": "bandcamp",
+          "url": "https://bandcamp.com/jangala"
+        }
+      ],
       "path": "/djs/jangala/",
       "resident": true,
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist",
+      "bioSources": [
+        "https://www.mixcloud.com/djjangala/",
+        "https://bandcamp.com/jangala",
+        "https://www.scientificsound.asia/news/esher-starting-alternative-method-show-this-sunday-with-guest-dj-jangala/",
+        "https://uncomfortablebeats.com/2022/07/29/sub-club-v2-jungle-bass-dnb-aug12/",
+        "https://www.linesapp.co/event/counterculture-spring-session-2026-09-19-howler-melbourne"
+      ],
+      "residentMixes": [
+        {
+          "title": "Demolition Man- The Frequency Album Mix",
+          "url": "https://www.mixcloud.com/djjangala/demolition-man-frequency-mix-by-jangala/",
+          "publisher": "Jangala / Australia Represent, DNB Radio",
+          "duration": 2431,
+          "date": "2021",
+          "source": "https://www.mixcloud.com/djjangala/demolition-man-frequency-mix-by-jangala/"
+        },
+        {
+          "title": "Jangala DnB- Live at Delight",
+          "url": "https://www.mixcloud.com/djjangala/jangala-dnb-live-at-delight/",
+          "publisher": "Jangala",
+          "duration": 3401,
+          "date": "2021-03-27",
+          "source": "https://www.mixcloud.com/djjangala/jangala-dnb-live-at-delight/"
+        },
+        {
+          "title": "Jangala DnB - Afterdark Mix",
+          "url": "https://www.mixcloud.com/djjangala/jangala-dnb-afterdark-mix/",
+          "publisher": "Jangala / Scientific Sound Asia",
+          "duration": 3576,
+          "date": null,
+          "source": "https://www.mixcloud.com/djjangala/jangala-dnb-afterdark-mix/"
+        },
+        {
+          "title": "CoviDnB Lockdown Mix - Jangala",
+          "url": "https://www.mixcloud.com/djjangala/covidnb-lockdown-mix-jangala/",
+          "publisher": "Jangala / Beyond the Bass",
+          "duration": 3966,
+          "date": null,
+          "source": "https://www.mixcloud.com/djjangala/covidnb-lockdown-mix-jangala/"
+        }
+      ],
+      "archiveSources": []
     },
     {
       "slug": "erney-d",
@@ -1852,11 +2208,64 @@
       "kind": "Resident",
       "products": [],
       "category": "Resident",
-      "bio": "Original mister nice guy (our vibes man) and keen vinyl collector. Erney D is known for his reggae style jungle, hip hop and dancehall selections. Badman selector!",
-      "links": [],
+      "bio": "Hailing from Aotearoa/New Zealand and now part of Melbourne's jungle community, Erney D (also billed as Erney Dee) is a vinyl selector and turntablist whose crates reach well beyond drum and bass. Ragga jungle, dancehall, reggae and hip-hop sit naturally beside breakbeats in his selections; his own 2013 mix archive illustrates those connections. As part of the Run It Red crew, he has been on Echo Chamber Sound lineups supporting jungle artists including DJ Trace and the Oakley Grenell and King Ru ragga-jungle session in 2022. On Counterculture, Erney featured in an April 2024 interview and guest mix and returned that September with MC Wasp. The same crew spirit carried into Counterculture's September 2026 Spring Session at Howler. He's a DJ for the record collectors, the reggae heads and the jungle crowd alike.",
+      "links": [
+        {
+          "label": "Mixcloud (Erney Dee)",
+          "url": "https://www.mixcloud.com/ernest-moore/"
+        }
+      ],
       "path": "/djs/erney-d/",
       "resident": true,
-      "episodes": []
+      "episodes": [
+        "counter-culture-14-sep-2024",
+        "counter-culture-13-apr-2024"
+      ],
+      "profileType": "artist",
+      "bioSources": [
+        "https://kissfm.com.au/kiss-fm-news/erney-dee-interview-guest-mix-counterculture-sat-12pm",
+        "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept",
+        "https://ra.co/events/1570739",
+        "https://ra.co/events/1890660",
+        "https://www.mixcloud.com/ernest-moore/",
+        "https://counterculture.vip/djs/erney-d/"
+      ],
+      "residentMixes": [
+        {
+          "title": "vinly jungle mix 2013",
+          "url": "https://www.mixcloud.com/ernest-moore/vinly-jungle-mix-2013/",
+          "publisher": "Erney Dee / Mixcloud",
+          "duration": 3264,
+          "date": "2013",
+          "source": "https://www.mixcloud.com/ernest-moore/"
+        },
+        {
+          "title": "ragga muffin ting",
+          "url": "https://www.mixcloud.com/ernest-moore/ragga-muffin-ting/",
+          "publisher": "Erney Dee / Mixcloud",
+          "duration": 3252,
+          "date": null,
+          "source": "https://www.mixcloud.com/ernest-moore/"
+        },
+        {
+          "title": "crisp south",
+          "url": "https://www.mixcloud.com/ernest-moore/crisp-south/",
+          "publisher": "Erney Dee / Mixcloud",
+          "duration": 2360,
+          "date": null,
+          "source": "https://www.mixcloud.com/ernest-moore/"
+        }
+      ],
+      "archiveSources": [
+        {
+          "episodeSlug": "counter-culture-14-sep-2024",
+          "source": "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept"
+        },
+        {
+          "episodeSlug": "counter-culture-13-apr-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-38-13-04-24-special-guest-interview-with-erney-dee-w-fuzo"
+        }
+      ]
     },
     {
       "slug": "subz",
@@ -1864,28 +2273,155 @@
       "kind": "Resident",
       "products": [],
       "category": "Resident",
-      "bio": "New Zealand, now Melbourne based.",
+      "bio": "From Aotearoa New Zealand and now based in Melbourne, Subz is a jungle and drum and bass selector deeply connected to the local sound-system community. Echo Chamber Sound's LQ names Subz and Erney D among the crew who run the rig, which brings dub, dancehall, jungle and bass together. His Run It Red appearances include the Kloke EP launch at Bar 303 in June 2023, DJ Trace and Doc Scott at Howler in 2024, and a back-to-back booking with Zero1 for Bailey that October. In 2026 the crew billed Subz alongside Ray Keith and at its 1994 jungle special. He also joined Counterculture's Spring Session at Howler on 19 September 2026.",
       "links": [],
       "path": "/djs/subz/",
       "resident": true,
-      "episodes": []
+      "episodes": [],
+      "profileType": "artist",
+      "bioSources": [
+        "https://counterculture.vip/djs/",
+        "https://elgranmono.com.au/SOUND-SYSTEMS-OF-MELBOURNE",
+        "https://ra.co/events/1705705",
+        "https://ra.co/events/1890660",
+        "https://ra.co/events/1993933",
+        "https://ra.co/events/2007999",
+        "https://ra.co/events/2331227",
+        "https://ra.co/events/2417794",
+        "https://www.linesapp.co/event/counterculture-spring-session-2026-09-19-howler-melbourne"
+      ],
+      "residentMixes": [],
+      "archiveSources": []
     },
     {
       "slug": "pacenotes",
       "name": "Pacenotes",
       "kind": "Resident",
       "products": [],
-      "category": "Resident",
-      "bio": "",
+      "category": "Resident duo",
+      "bio": "Pacenotes are a Naarm jungle duo with a strong attachment to vinyl, community radio and the physical culture of DIY sound systems. Their record-led approach spans atmospheric drum and bass and newer jungle, and both members have been part of the Counterculture radio roster since its early broadcasts. Kiss FM's archive names Jacko and Fuso as members on separate shows in late 2023 and early 2024; the station also credits Perambulator on individual sessions. The duo have appeared in Echo Chamber Sound's Run It Red sessions and joined Pez at Wax Music Lounge for Exit Speed in May 2025. In a July 2026 filmed set and interview for Exit Speed, they discussed their journey as a duo, local underground radio, turntabling and building the Redback Soundsystem stack. From the radio booth to the dancefloor, Pacenotes help connect jungle's record culture with the next generation of sound-system enthusiasts.",
       "links": [
         {
           "label": "Mixcloud",
           "url": "https://www.mixcloud.com/KissFM/"
+        },
+        {
+          "label": "Kiss FM host profile",
+          "url": "https://kissfm.com.au/author/pacenotes"
+        },
+        {
+          "label": "Jacko (Exit Speed publisher-linked)",
+          "url": "https://www.instagram.com/jacko.170/"
+        },
+        {
+          "label": "3030perambulation (Exit Speed publisher-linked)",
+          "url": "https://www.instagram.com/3030perambulation/"
+        },
+        {
+          "label": "Redback Soundsystem (Exit Speed publisher-linked)",
+          "url": "https://www.instagram.com/redback.soundsystem/"
         }
       ],
       "path": "/djs/pacenotes/",
       "resident": true,
-      "episodes": []
+      "episodes": [
+        "counter-culture-13-jul-2024",
+        "counter-culture-22-jun-2024",
+        "counter-culture-15-jun-2024",
+        "counter-culture-11-may-2024",
+        "counter-culture-13-apr-2024",
+        "counter-culture-23-mar-2024",
+        "counter-culture-02-mar-2024",
+        "counter-culture-17-feb-2024",
+        "counter-culture-03-feb-2024",
+        "counter-culture-27-jan-2024",
+        "counter-culture-13-jan-2024",
+        "counter-culture-23-dec-2023",
+        "counter-culture-09-dec-2023",
+        "counter-culture-02-dec-2023",
+        "counter-culture-11-nov-2023"
+      ],
+      "profileType": "artist",
+      "bioSources": [
+        "https://kissfm.com.au/show/counter-culture",
+        "https://kissfm.com.au/playlist/counterculture-e-p-20-09-12-23-jacko-from-pacenotes-tea-money",
+        "https://kissfm.com.au/playlist/counterculture-e-p-28-03-02-24-fuso-pacenotes-tea-money",
+        "https://ra.co/events/1769559",
+        "https://ra.co/events/2143235",
+        "https://www.youtube.com/watch?v=9xPflO1GIpY"
+      ],
+      "residentMixes": [
+        {
+          "title": "EXIT SPEED | PACENOTES Full DJ Set + Interview (JUNGLE, VINYL)",
+          "url": "https://www.youtube.com/watch?v=9xPflO1GIpY",
+          "publisher": "Exit Speed / YouTube",
+          "duration": null,
+          "date": "2026-07-22",
+          "source": "https://www.youtube.com/watch?v=9xPflO1GIpY"
+        }
+      ],
+      "archiveSources": [
+        {
+          "episodeSlug": "counter-culture-13-jul-2024",
+          "source": "https://kissfm.com.au/show/counter-culture"
+        },
+        {
+          "episodeSlug": "counter-culture-22-jun-2024",
+          "source": "https://kissfm.com.au/playlist/70597"
+        },
+        {
+          "episodeSlug": "counter-culture-15-jun-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-47-15-06-24-w-fuso"
+        },
+        {
+          "episodeSlug": "counter-culture-11-may-2024",
+          "source": "https://kissfm.com.au/show/counter-culture"
+        },
+        {
+          "episodeSlug": "counter-culture-13-apr-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-38-13-04-24-special-guest-interview-with-erney-dee-w-fuzo"
+        },
+        {
+          "episodeSlug": "counter-culture-23-mar-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-35-23-03-24-special-guest-mix-interview-tamen-w-pacenotes"
+        },
+        {
+          "episodeSlug": "counter-culture-02-mar-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-32-02-03-24-w-perambulator-tea-money"
+        },
+        {
+          "episodeSlug": "counter-culture-17-feb-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-30-17-02-24-fuso"
+        },
+        {
+          "episodeSlug": "counter-culture-03-feb-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-28-03-02-24-fuso-pacenotes-tea-money"
+        },
+        {
+          "episodeSlug": "counter-culture-27-jan-2024",
+          "source": "https://kissfm.com.au/show/counter-culture"
+        },
+        {
+          "episodeSlug": "counter-culture-13-jan-2024",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-25-13-01-24-with-special-guest-c1-w-pacenotes"
+        },
+        {
+          "episodeSlug": "counter-culture-23-dec-2023",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-22-23-12-23-jacko-tea-money"
+        },
+        {
+          "episodeSlug": "counter-culture-09-dec-2023",
+          "source": "https://kissfm.com.au/playlist/counterculture-e-p-20-09-12-23-jacko-from-pacenotes-tea-money"
+        },
+        {
+          "episodeSlug": "counter-culture-02-dec-2023",
+          "source": "https://kissfm.com.au/show/counter-culture"
+        },
+        {
+          "episodeSlug": "counter-culture-11-nov-2023",
+          "source": "https://kissfm.com.au/kiss-fm-news/mc-manaki-guest-mix-counterculture-sat-12pm"
+        }
+      ]
     }
   ],
   "episodes": [
@@ -3267,5 +3803,417 @@
       "QPXW5KGACQRD2HO6VD3XRAYV"
     ]
   },
-  "tracks": []
+  "tracks": [],
+  "gigs": [
+    {
+      "title": "HOMEBASS feat. GOOSEBUMPZ, EXELTEK, DUOS",
+      "date": "2026-12-26",
+      "startLocal": "2026-12-26T20:30:00+11:00",
+      "endLocal": "2026-12-27T01:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "8:30 pm–1:00 am next day AEDT",
+      "venue": "Bar 303 · Northcote VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "UKG",
+        "140",
+        "Bass"
+      ],
+      "promoter": "Whomp Events",
+      "lineup": [
+        "Goosebumpz",
+        "Exeltek",
+        "Duos"
+      ],
+      "url": "https://bar303.squarespace.com/gigs-events/2026/12/26/homebass",
+      "sourceName": "bar303.squarespace.com",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://www.eventbrite.com.au/e/homebass-feat-goosebumpz-exeltek-duos-tickets-2006111935803",
+      "calendarUrl": "https://www.instagram.com/mlb.dnb/p/DgO6dKZIxFL/"
+    },
+    {
+      "title": "BREAK [UK]",
+      "date": "2026-12-27",
+      "startLocal": "2026-12-27T15:00:00+11:00",
+      "endLocal": "2026-12-27T22:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "3:00 pm–10:00 pm AEDT",
+      "venue": "Howler · Brunswick VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Jungle"
+      ],
+      "promoter": "Twisted Audio;Midnight Request",
+      "lineup": [
+        "Break",
+        "Sistym",
+        "Domain",
+        "Hallox",
+        "Lickweed",
+        "Monkee",
+        "Nattynat",
+        "Skinni"
+      ],
+      "url": "https://ra.co/events/2593470",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://www.eventbrite.com.au/e/break-uk-melbourne-tickets-2005244580520",
+      "calendarUrl": "https://www.instagram.com/mlb.dnb/p/DgO6dKZIxFL/"
+    },
+    {
+      "title": "N.O.B.U. NYD Festival",
+      "date": "2027-01-01",
+      "startLocal": "2027-01-01T14:00:00+08:00",
+      "endLocal": "2027-01-01T23:00:00+08:00",
+      "timezone": "Australia/Perth",
+      "time": "2:00 pm–11:00 pm AWST",
+      "venue": "Langley Park · Perth WA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Bass",
+        "UK rap"
+      ],
+      "promoter": "N.O.B.U.",
+      "lineup": [
+        "Andy C",
+        "Friction",
+        "JME",
+        "Shy FX",
+        "4AM Kru",
+        "Break",
+        "DJ Zinc",
+        "Kara",
+        "Ivy Lab"
+      ],
+      "url": "https://www.no-one-but-us.com.au/",
+      "sourceName": "no-one-but-us.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://megatix.com.au/events/nobu-nyd-2027"
+    },
+    {
+      "title": "Our Sound: Festival of Bass",
+      "date": "2027-01-02",
+      "startLocal": "2027-01-02T13:30:00+10:30",
+      "endLocal": "2027-01-02T23:00:00+10:30",
+      "timezone": "Australia/Adelaide",
+      "time": "1:30 pm–11:00 pm ACDT",
+      "venue": "Elder Park · Adelaide SA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Bass"
+      ],
+      "promoter": "Our Sound;Groove Events",
+      "lineup": [
+        "Andy C",
+        "Example",
+        "JME",
+        "4am Kru",
+        "Break",
+        "DJ Zinc",
+        "[IVY]",
+        "Songer",
+        "V O E"
+      ],
+      "url": "https://www.oursoundadelaide.com/",
+      "sourceName": "oursoundadelaide.com",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://www.ticketfairy.com/event/oursound2027"
+    },
+    {
+      "title": "SHMEERE FEST",
+      "date": "2027-01-08",
+      "startLocal": "2027-01-08T20:00:00+11:00",
+      "endLocal": null,
+      "timezone": "Australia/Sydney",
+      "time": "8:00 pm AEDT",
+      "venue": "Burdekin Hotel · Darlinghurst NSW",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Dubstep",
+        "Jungle",
+        "140"
+      ],
+      "promoter": "SHOOK",
+      "lineup": [
+        "Mefjus",
+        "Truth",
+        "Bensley",
+        "Suune",
+        "Riddo",
+        "Streetflicker",
+        "Exemplr"
+      ],
+      "url": "https://tickets.oztix.com.au/outlet/event/b7040ab4-e1da-4e68-a051-c5269ebc4959",
+      "sourceName": "tickets.oztix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "title": "THE DOT X",
+      "date": "2027-01-09",
+      "startLocal": "2027-01-09T13:00:00+11:00",
+      "endLocal": "2027-01-09T21:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "1:00 pm–9:00 pm AEDT",
+      "venue": "Yarraville Gardens · Yarraville VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Bass"
+      ],
+      "promoter": "The DOT",
+      "lineup": [],
+      "url": "https://www.thedot.com.au/events",
+      "sourceName": "thedot.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://dotx.eventbrite.com.au/"
+    },
+    {
+      "title": "RINSE FM - SYD - SAYWELL ST BLOCK PARTY",
+      "date": "2027-01-09",
+      "startLocal": "2027-01-09T14:00:00+11:00",
+      "endLocal": "2027-01-09T22:00:00+11:00",
+      "timezone": "Australia/Sydney",
+      "time": "2:00 pm–10:00 pm AEDT",
+      "venue": "Saywell Street Block Party · Marrickville NSW",
+      "region": "Australia",
+      "genres": [
+        "UKG",
+        "Grime",
+        "Dubstep",
+        "Jungle"
+      ],
+      "promoter": "Astral People;Rinse FM",
+      "lineup": [
+        "JME",
+        "Yung Singh",
+        "Mia Koden",
+        "Prozak",
+        "Surusinghe",
+        "Caucasian Opportunities",
+        "Jane Decks",
+        "Max Cherry"
+      ],
+      "url": "https://ra.co/events/2510075",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "title": "Rising Sun Festival",
+      "date": "2027-01-15",
+      "startLocal": "2027-01-15T12:00:00+11:00",
+      "endLocal": "2027-01-17T18:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "15 Jan 12:00 pm–17 Jan 6:00 pm AEDT",
+      "venue": "Phoenix Park · Ballan VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "Doof",
+        "Camping",
+        "Electronic"
+      ],
+      "promoter": "Rising Sun Festival",
+      "lineup": [],
+      "url": "https://events.humanitix.com/rising-sun-festival-2027",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "title": "Tender 001",
+      "date": "2027-01-16",
+      "startLocal": "2027-01-16T15:00:00+11:00",
+      "endLocal": "2027-01-16T22:00:00+11:00",
+      "timezone": "Australia/Sydney",
+      "time": "3:00 pm–10:00 pm AEDT",
+      "venue": "Abercrombie Hotel · Ultimo NSW",
+      "region": "Australia",
+      "genres": [
+        "UKG",
+        "DnB",
+        "Jungle",
+        "Breakbeat"
+      ],
+      "promoter": "Whitepark Presents;Tender",
+      "lineup": [
+        "Secret headliner TBA",
+        "Tender Residents"
+      ],
+      "url": "https://ra.co/events/2603706",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "title": "Overtake x Blackout Frequency present: KARA [UK]",
+      "date": "2027-01-16",
+      "startLocal": "2027-01-16T19:00:00+11:00",
+      "endLocal": "2027-01-17T01:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "7:00 pm–1:00 am next day AEDT",
+      "venue": "Howler · Brunswick VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Jungle"
+      ],
+      "promoter": "Overtake Events;Blackout Frequency",
+      "lineup": [
+        "Kara",
+        "YazminC",
+        "MELTA",
+        "Neyani",
+        "Meggy"
+      ],
+      "url": "https://ra.co/events/2563829",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://www.moshtix.com.au/v2/event/kara-foundations-records-uk/201883"
+    },
+    {
+      "title": "Ghost Dice presents AVE INFERNUM",
+      "date": "2027-01-22",
+      "startLocal": "2027-01-22T23:00:00+11:00",
+      "endLocal": null,
+      "timezone": "Australia/Melbourne",
+      "time": "11:00 pm AEDT",
+      "venue": "Bad Decisions Bar · Melbourne VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Darkside Jungle"
+      ],
+      "promoter": "Ghost Dice",
+      "lineup": [
+        "Sharanya",
+        "Zero1",
+        "WARPA!NT",
+        "sc:ssors",
+        "Latency Err_r",
+        "Panda Vador"
+      ],
+      "url": "https://www.moshtix.com.au/v2/event/ghost-dice-presents-ave-infernum/203990",
+      "sourceName": "moshtix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "title": "The World of Drum & Bass",
+      "date": "2027-01-25",
+      "startLocal": "2027-01-25T18:00:00+11:00",
+      "endLocal": null,
+      "timezone": "Australia/Melbourne",
+      "time": "6:00 pm AEDT",
+      "venue": "Howler · Brunswick VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB"
+      ],
+      "promoter": "Howler",
+      "lineup": [
+        "DJ SS",
+        "Sub Zero",
+        "Klumsy Khemist",
+        "Prototypes",
+        "Glitch City",
+        "MC Tali"
+      ],
+      "url": "https://www.moshtix.com.au/v2/event/the-world-of-drum-bass/203971",
+      "sourceName": "moshtix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "title": "Electrosyrup Sequence 001",
+      "date": "2027-01-30",
+      "startLocal": "2027-01-30T18:00:00+11:00",
+      "endLocal": "2027-01-31T00:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "6:00 pm–12:00 am next day AEDT",
+      "venue": "Next D'Or Tapas & Bar · Hawthorn VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Dubstep",
+        "Bass house",
+        "Techno"
+      ],
+      "promoter": "Electrosyrup",
+      "lineup": [
+        "Mike Bello",
+        "Feed Hydra",
+        "SPE3D",
+        "Astralure"
+      ],
+      "url": "https://events.humanitix.com/electrosyrup-sequence-001",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "title": "Wizard of Kingston Summer Campout",
+      "date": "2027-02-12",
+      "startLocal": "2027-02-12T12:00:00+10:00",
+      "endLocal": "2027-02-15T10:00:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "12 Feb 12:00 pm–15 Feb 10:00 am AEST",
+      "venue": "Gootchie Creek Escape · Gympie Coast Region QLD",
+      "region": "Australia",
+      "genres": [
+        "Doof",
+        "Camping",
+        "DnB",
+        "UKG",
+        "Psytrance"
+      ],
+      "promoter": "Wizard of Kingston",
+      "lineup": [],
+      "url": "https://www.wizardsofkingston.com/",
+      "sourceName": "wizardsofkingston.com",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://events.humanitix.com/summer-campout/tickets"
+    },
+    {
+      "title": "Skepsis (UK) - Good Friday Bassed In & NOCTURNE",
+      "date": "2027-03-26",
+      "startLocal": "2027-03-26T23:00:00+11:00",
+      "endLocal": "2027-03-27T05:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "11:00 pm–5:00 am next day AEDT",
+      "venue": "Sub Club Melbourne · Melbourne VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Bass"
+      ],
+      "promoter": "Bassed In;Nocturne Ravers",
+      "lineup": [
+        "Skepsis",
+        "Big Boss",
+        "Spe3d",
+        "Stackpackers",
+        "Rex the Bard",
+        "M/emery",
+        "Feed Hydra"
+      ],
+      "url": "https://ra.co/events/2603617",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://skepsis-melbourne-march-2027.eventbrite.com.au/"
+    }
+  ]
 }

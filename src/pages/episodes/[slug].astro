@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import MixcloudPlayer from "../../components/MixcloudPlayer.astro";
 import { episodes } from "../../data/episodes";
 
 export function getStaticPaths() {
@@ -30,11 +29,11 @@ const duration = episode.audioLength
     </div>
   </section>
   <section class="section two-col">
-    <img class="content-band" src={episode.artwork} alt="" />
+    <img class="content-band" src="/assets/counterweight-centre.png" alt="Counterculture dial" />
     <article class="system-panel">
       <p class="eyebrow">KISS FM Mixcloud replay</p>
       <h2>Listen</h2>
-      <MixcloudPlayer mixcloudKey={episode.mixcloudKey} title={episode.title} />
+      <p>Listen to the original show on the official Mixcloud page. No playback starts automatically.</p>
       <dl class="episode-meta">
         <div>
           <dt>Date</dt>
@@ -52,7 +51,7 @@ const duration = episode.audioLength
         )}
       </dl>
       <div class="link-row">
-        <a class="button primary" href={episode.mixcloudUrl}>Open on Mixcloud</a>
+        <a class="button primary" href={episode.mixcloudUrl} target="_blank" rel="noopener">Open on Mixcloud</a>
         {episode.facebookVideoUrl && <a class="button" href={episode.facebookVideoUrl}>Facebook video</a>}
       </div>
       {episode.tracklist.length > 0 && (
