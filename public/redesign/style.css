@@ -128,3 +128,9 @@ img[data-merch-alpha="true"]{filter:drop-shadow(0 0 12px rgba(var(--merch-halo,1
 .gallery-nav:disabled{opacity:.34}.gallery-prev{left:8px}.gallery-next{right:8px}.gallery-info{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}.gallery-info p{margin:9px 0 2px}.gallery-available{font-size:12px;margin:2px 0 7px}.thumb{overflow:hidden}.thumb img[data-merch-alpha=true],.discover-thumb img[data-merch-alpha=true]{filter:drop-shadow(0 0 4px rgba(var(--merch-halo,185,185,185),.22))}
 @media(max-width:760px){img[data-merch-alpha="true"]{filter:drop-shadow(0 0 7px rgba(var(--merch-halo,185,185,185),.22));}.gallery-nav{width:42px;height:44px;}}
 @media(max-width:360px){.card h3{font-size:14px;letter-spacing:-.03em;overflow-wrap:break-word}}
+/* Music-first artist policy: prominent, compact, and honest about checkout status. */
+.music-proceeds{margin:0 0 16px;padding:12px 0;border-top:1px solid #3e4243;border-bottom:1px solid #3e4243;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.music-proceeds h2{font-size:clamp(18px,2.15vw,27px);font-weight:720;line-height:1.12;letter-spacing:-.035em;color:#f1f2f0;margin:0;flex:0 1 auto}
+.music-proceeds p{margin:0;font-size:13px;line-height:1.4;color:#bfc4c5;max-width:390px}
+@media(max-width:760px){.music-proceeds{display:block;padding:9px 0;margin:0 0 11px}.music-proceeds h2{font-size:21px;line-height:1.14}.music-proceeds p{font-size:12px;margin-top:4px;line-height:1.35}}
+@media(max-width:360px){.music-proceeds h2{font-size:19px}.music-proceeds p{font-size:11.5px}}
