@@ -1990,7 +1990,13 @@
       ],
       "path": "/artists/dj-lickweed/",
       "episodes": [],
-      "profileType": "artist"
+      "profileType": "artist",
+      "eventLineupAliases": [
+        {
+          "name": "Lickweed",
+          "source": "https://ra.co/events/109225"
+        }
+      ]
     },
     {
       "slug": "boom-boom-sound",
@@ -4213,7 +4219,38 @@
       "sourceName": "ra.co",
       "verified": true,
       "checkedAt": "2026-12-24",
-      "ticketUrl": "https://skepsis-melbourne-march-2027.eventbrite.com.au/"
+      "ticketUrl": "https://www.eventbrite.com.au/e/skepsis-uk-good-friday-pres-by-bassed-in-nocturne-tickets-2004742510816",
+      "lineupNote": "Stackpackers B2B Big Boss and Spe3d"
+    },
+    {
+      "title": "Kelvin 373 - Nocturne x Inhibit",
+      "date": "2027-02-05",
+      "startLocal": "2027-02-05T23:00:00+11:00",
+      "endLocal": "2027-02-06T05:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "11:00 pm–5:00 am next day AEDT",
+      "venue": "Sub Club Melbourne · Flinders Court, Melbourne VIC 3000",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Bass"
+      ],
+      "promoter": "Nocturne Ravers; Inhibit",
+      "lineup": [
+        "Kelvin 373",
+        "Stackpackers",
+        "Asylum",
+        "Strafe",
+        "Phoenix",
+        "Mr Bruno Jones"
+      ],
+      "lineupNote": "Stackpackers support · Strafe b2b Phoenix · 18+",
+      "url": "https://ra.co/events/2611487",
+      "sourceName": "RA / Nocturne Ravers",
+      "promoterUrl": "https://nocturneravers.com/",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://megatix.com.au/events/kelvin373-melbourne"
     }
   ]
 }
