@@ -2,18 +2,19 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { djs } from "../data/djs";
 import { episodes } from "../data/episodes";
-import { upcomingSlots } from "../data/roster";
+import { roster } from "../data/roster";
+
 import { siteSettings } from "../data/site";
 ---
 
 <BaseLayout title="Crew Tools" noindex={true}>
   <section class="page-title tools-title">
     <div>
-      <p class="kicker">Hidden crew page</p>
+      <p class="kicker">DJ &amp; crew tools</p>
       <h1>Roster <span>Tools</span></h1>
     </div>
     <p>
-      Plan the Saturday slot, keep guest details in one place, and make a flyer
+      Local drafts stay on this browser. Export or ask the owner to publish. Plan the Saturday slot, keep guest details in one place, and make a flyer
       from the same show info.
     </p>
   </section>
@@ -26,8 +27,7 @@ import { siteSettings } from "../data/site";
           <h2>Upcoming Shows</h2>
         </div>
         <div class="button-row">
-          <button class="button primary" type="button" id="gh-publish">Update website</button>
-          <button class="button" type="button" id="publish-site">Publish file</button>
+          <button class="button" type="button" id="publish-site">Export roster for owner</button>
           <button class="button" type="button" id="new-slot">New slot</button>
           <button class="button" type="button" id="export-csv">CSV</button>
           <button class="button" type="button" id="export-calendar">Calendar</button>
@@ -43,30 +43,11 @@ import { siteSettings } from "../data/site";
           <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
         </div>
         <div class="cal-grid" id="cal-grid"></div>
-        <p class="cal-hint">Saturdays are show days. Click one to load it into the form below.</p>
+        <p class="cal-hint">Saturdays are regular show days. Click a Saturday or a saved date to edit it.</p>
       </div>
       <div id="roster-board" class="roster-board" aria-live="polite"></div>
       <p id="publish-status" class="publish-status" role="status"></p>
-      <details class="gh-setup">
-        <summary>Website access (set once per device)</summary>
-        <p>
-          Paste a fine-grained personal access token scoped to
-          <code>counterculture-website</code> with <strong>Contents: read and write</strong>,
-          and nothing else. It is stored in this browser only and never leaves it
-          except to talk to GitHub. Anyone who can use this browser can publish
-          with it, so do not set this up on a shared machine.
-        </p>
-        <div class="form-pair">
-          <label>
-            Token
-            <input type="password" id="gh-token" placeholder="github_pat_…" autocomplete="off" />
-          </label>
-          <div class="button-row">
-            <button class="button" type="button" id="gh-save">Save token</button>
-            <button class="button" type="button" id="gh-forget">Forget</button>
-          </div>
-        </div>
-      </details>
+      <p>Publishing is owner-controlled. Export the roster file for review; this public page has no website write access.</p>
     </article>
 
     <div class="tool-grid">
@@ -136,7 +117,7 @@ import { siteSettings } from "../data/site";
           </div>
           <label>
             Ticket / event link
-            <input name="ticketUrl" value="https://yougig.events/event/e6384b8b-3dbb-4b52-9e80-98bfdf751d09?action=created" />
+            <input name="ticketUrl" placeholder="https://" />
           </label>
           <label>
             Plain show copy
@@ -144,7 +125,7 @@ import { siteSettings } from "../data/site";
           </label>
           <div class="form-pair">
             <label>
-              Flyer image
+              Flyer image (for this preview; download before switching slots)
               <input id="flyer-image" name="flyerImage" type="file" accept="image/*" />
             </label>
             <label>
@@ -216,7 +197,7 @@ import { siteSettings } from "../data/site";
         </label>
         <div class="button-row">
           <button class="button primary" type="submit">Save bio</button>
-          <button class="button primary" type="button" id="publish-bios">Publish bios</button>
+          <button class="button primary" type="button" id="publish-bios">Export bios for owner</button>
           <button class="button" type="button" id="export-bios">Export bios</button>
           <button class="button" type="button" id="email-bio">Email bio</button>
         </div>
@@ -319,7 +300,7 @@ import { siteSettings } from "../data/site";
     </div>
   </section>
 
-  <script define:vars={{ contactEmail: siteSettings.contactEmail, seedRoster: upcomingSlots(8), residentNames: djs.filter((d) => d.active).map((d) => d.name), siteDjs: djs, episodeCount: Math.floor(episodes.length / 10) * 10 }}>
+  <script define:vars={{ contactEmail: siteSettings.contactEmail, seedRoster: roster, residentNames: djs.filter((d) => d.active).map((d) => d.name), siteDjs: djs, episodeCount: Math.floor(episodes.length / 10) * 10 }}>
     const showForm = document.querySelector("#show-form");
     const bioForm = document.querySelector("#bio-form");
     const flyerCanvas = document.querySelector("#flyer-canvas");
@@ -333,6 +314,32 @@ import { siteSettings } from "../data/site";
 
     const rosterKey = "cc-roster-slots";
     const biosKey = "cc-bios";
+    const storageWarnings = [];
+    const readArray = (key) => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!Array.isArray(raw)) throw new Error("invalid draft data");
+        return raw.filter(item => item && typeof item === "object");
+      } catch (_) {
+        storageWarnings.push("Could not read " + key + ". Existing browser data was not overwritten.");
+        return [];
+      }
+    };
+    const invalidStorage = new Set();
+    const writeArray = (key, data) => {
+      if (invalidStorage.has(key)) return false;
+      try { localStorage.setItem(key, JSON.stringify(data)); return true; }
+      catch (_) { return false; }
+    };
+    const readDrafts = (key) => {
+      const before = storageWarnings.length;
+      const data = readArray(key);
+      if (storageWarnings.length !== before) invalidStorage.add(key);
+      return data;
+    };
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[c]);
     const seedSlots = seedRoster.map((item) => ({
       id: `seed-${item.date}-${item.dj}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       title: "Counterculture Radio",
@@ -349,64 +356,49 @@ import { siteSettings } from "../data/site";
 
     // Upcoming Saturdays worked out in the browser, not at build time, so the
     // board never shows last week once the date rolls over.
+    const melbourneToday = () => new Intl.DateTimeFormat("en-CA", {timeZone:"Australia/Melbourne",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     const nextSaturdays = (count) => {
       const out = [];
-      const d = new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+      const d = new Date(melbourneToday() + "T12:00:00Z");
+      d.setUTCDate(d.getUTCDate() + ((6 - d.getUTCDay() + 7) % 7));
       for (let i = 0; i < count; i++) {
         out.push(
-          d.getFullYear() + "-" +
-          String(d.getMonth() + 1).padStart(2, "0") + "-" +
-          String(d.getDate()).padStart(2, "0")
+          d.toISOString().slice(0,10)
         );
-        d.setDate(d.getDate() + 7);
+        d.setUTCDate(d.getUTCDate() + 7);
       }
       return out;
     };
 
     const state = {
+      eventImage: null,
       flyerImage: null,
       bioImage: null,
       counterweightLogo: null,
       kissLogo: null,
       slots: (() => {
-        const saved = JSON.parse(localStorage.getItem(rosterKey) || "null") || [];
+        const saved = readDrafts(rosterKey);
         const dates = nextSaturdays(8);
-        const today = dates[0];
-
-        // Drop anything already aired: a board full of last week's shows is
-        // what made the flyer and blurb come out with the wrong date.
-        const future = saved.filter((s) => s.date && s.date >= today);
-
-        // Whatever is published on the site wins for a given date, so a booking
-        // that reached the front page shows up here too.
-        const published = new Map(seedSlots.filter((s) => s.residents).map((s) => [s.date, s]));
-
-        return dates.map((date) => {
-          const mine = future.find((s) => s.date === date);
-          const live = published.get(date);
-          if (live && (!mine || !mine.residents)) return { ...live, id: live.id || `slot-${date}` };
-          if (mine) return mine;
-          return {
-            id: `slot-${date}`,
-            title: "Counterculture Radio",
-            date,
-            time: "12:00-1:30PM",
-            residents: "",
-            mcs: "",
-            guests: "",
-            status: "Draft",
-            venue: "KISS FM Australia",
-            ticketUrl: "",
-            notes: SHOW_COPY
-          };
+        // Keep every draft and every published booking, not just eight Saturdays.
+        // A deliberate local edit takes precedence, including later repeats.
+        const all = new Map(seedSlots.filter(s => s.date).map(s => [s.date, s]));
+        for (const item of saved) {
+          if (typeof item.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(item.date)) continue;
+          // Previously seeded empty placeholders must not hide actual bookings.
+          if (!item.residents && all.get(item.date)?.residents) continue;
+          all.set(item.date, item);
+        }
+        for (const date of dates) if (!all.has(date)) all.set(date, {
+          id: `slot-${date}`, title: "Counterculture Radio", date,
+          time: "12:00-1:30PM", residents: "", mcs: "", guests: "", status: "Draft",
+          venue: "KISS FM Australia", ticketUrl: "", notes: SHOW_COPY
         });
+        return [...all.values()].sort((a,b) => a.date.localeCompare(b.date));
       })(),
       // Dedupe on load: earlier versions appended on every save, so existing
       // storage can hold the same artist several times. Newest entry wins.
       bios: (() => {
-        const raw = JSON.parse(localStorage.getItem(biosKey) || "[]");
+        const raw = readDrafts(biosKey);
         const seen = new Set();
         return raw.filter((b) => {
           const k = String(b.artist || "").trim().toLowerCase();
@@ -424,7 +416,7 @@ import { siteSettings } from "../data/site";
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "") || "counterculture";
 
-    const saveSlots = () => localStorage.setItem(rosterKey, JSON.stringify(state.slots));
+    const saveSlots = () => writeArray(rosterKey, state.slots);
 
     const downloadText = (filename, text, type = "text/plain") => {
       const blob = new Blob([text], { type });
@@ -432,8 +424,9 @@ import { siteSettings } from "../data/site";
       const link = document.createElement("a");
       link.href = url;
       link.download = filename;
-      link.click();
-      URL.revokeObjectURL(url);
+      document.body.appendChild(link);
+      link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
     };
 
     const formatDate = (value) => {
@@ -447,6 +440,9 @@ import { siteSettings } from "../data/site";
     };
 
     const setForm = (slot) => {
+      state.flyerImage = null; flyerImageInput.value = "";
+      showForm.elements.namedItem("repeat").value = "once";
+      showForm.elements.namedItem("repeatCount").value = "6";
       Object.entries(slot).forEach(([key, value]) => {
         const field = showForm.elements.namedItem(key);
         if (field) field.value = value || "";
@@ -706,22 +702,23 @@ import { siteSettings } from "../data/site";
       ctx.fillText(right, W - M - ctx.measureText(right).width, 1312);
     };
 
+    const localToday = melbourneToday;
     const renderRoster = () => {
-      const sorted = [...state.slots].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      const sorted = state.slots.filter(slot => slot.date >= nextSaturdays(1)[0] || slot.date >= localToday()).sort((a, b) => String(a.date).localeCompare(String(b.date)));
       rosterBoard.innerHTML = sorted
         .map(
           (slot) => `
             <article class="roster-row">
-              <button type="button" data-edit="${slot.id}" aria-label="Edit ${slot.title} on ${slot.date || "date TBA"}">
+              <button type="button" data-edit="${escapeHtml(slot.id)}" aria-label="Edit ${escapeHtml(slot.title)} on ${escapeHtml(slot.date || "date TBA")}">
                 <strong>${formatDate(slot.date)}</strong>
-                <span>${slot.time || "Time TBA"}</span>
+                <span>${escapeHtml(slot.time || "Time TBA")}</span>
               </button>
               <div>
-                <p class="eyebrow">${slot.status || "Draft"}</p>
-                <h3>${slot.residents || "Residents TBA"}</h3>
-                <p>${[slot.mcs, slot.guests].filter(Boolean).join(" + ") || "No MC or guest listed"}</p>
+                <p class="eyebrow">${escapeHtml(slot.status || "Draft")}</p>
+                <h3>${escapeHtml(slot.residents || "Residents TBA")}</h3>
+                <p>${escapeHtml([slot.mcs, slot.guests].filter(Boolean).join(" + ") || "No MC or guest listed")}</p>
               </div>
-              <button class="button" type="button" data-flyer="${slot.id}">Flyer</button>
+              <button class="button" type="button" data-flyer="${escapeHtml(slot.id)}">Flyer</button>
             </article>
           `
         )
@@ -731,11 +728,11 @@ import { siteSettings } from "../data/site";
     const refreshDrafts = () => {
       document.querySelector("#show-drafts").innerHTML = state.slots.length
         ? state.slots
-            .map((item) => `<p><strong>${formatDate(item.date)}</strong><br>${item.residents || "Residents TBA"} · ${item.status || "Draft"}</p>`)
+            .map((item) => `<p><strong>${formatDate(item.date)}</strong><br>${escapeHtml(item.residents || "Residents TBA")} · ${escapeHtml(item.status || "Draft")}</p>`)
             .join("")
         : "<p>No show drafts saved yet.</p>";
       document.querySelector("#bio-drafts").innerHTML = state.bios.length
-        ? state.bios.map((item) => `<p><strong>${item.artist}</strong><br>${item.role || "Role TBA"}</p>`).join("")
+        ? state.bios.map((item) => `<p><strong>${escapeHtml(item.artist)}</strong><br>${escapeHtml(item.role || "Role TBA")}</p>`).join("")
         : "<p>No bio drafts saved yet.</p>";
     };
 
@@ -746,9 +743,10 @@ import { siteSettings } from "../data/site";
       document.querySelector("#bio-preview-copy").textContent = data.bio || "Short bio preview will appear here.";
     };
 
+    const escapeIcs = value => String(value ?? "").replaceAll("\\","\\\\").replaceAll("\r","").replaceAll("\n","\\n").replaceAll(";","\\;").replaceAll(",","\\,");
     const slotToCsv = (slot) =>
       ["date", "time", "title", "residents", "mcs", "guests", "status", "venue", "ticketUrl", "notes"]
-        .map((key) => `"${String(slot[key] || "").replaceAll('"', '""')}"`)
+        .map((key) => `"${String(slot[key] || "").replace(/^[=+@-]/, c => "'" + c).replaceAll('"', '""')}"`)
         .join(",");
 
     const exportCalendar = () => {
@@ -757,14 +755,14 @@ import { siteSettings } from "../data/site";
         .map((slot) => {
           const date = slot.date.replaceAll("-", "");
           const summary = `${slot.title || "Counterculture Radio"} - ${slot.residents || "Residents TBA"}`;
-          const description = [slot.mcs, slot.guests, slot.notes, slot.ticketUrl].filter(Boolean).join("\\n");
+          const description = [slot.mcs, slot.guests, slot.notes, slot.ticketUrl].filter(Boolean).join("\n");
           return [
             "BEGIN:VEVENT",
-            `UID:${slot.id}@counterculture.vip`,
+            `UID:${escapeIcs(slot.id)}@counterculture.vip`,
             `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
             `DTSTART;VALUE=DATE:${date}`,
-            `SUMMARY:${summary}`,
-            `DESCRIPTION:${description.replace(/\n/g, "\\n")}`,
+            `SUMMARY:${escapeIcs(summary)}`,
+            `DESCRIPTION:${escapeIcs(description)}`,
             "END:VEVENT"
           ].join("\r\n");
         })
@@ -821,13 +819,17 @@ import { siteSettings } from "../data/site";
 
     flyerImageInput.addEventListener("change", () => {
       const file = flyerImageInput.files?.[0];
-      if (!file) return;
+      if (!file) { state.flyerImage = null; drawFlyer(); return; }
       const image = new Image();
+      const url = URL.createObjectURL(file);
       image.onload = () => {
+        URL.revokeObjectURL(url);
+        if (flyerImageInput.files?.[0] !== file) return;
         state.flyerImage = image;
         drawFlyer();
       };
-      image.src = URL.createObjectURL(file);
+      image.onerror = () => { URL.revokeObjectURL(url); publishStatus.textContent = "Image could not be opened."; };
+      image.src = url;
     });
 
     bioImageInput.addEventListener("change", () => {
@@ -859,6 +861,9 @@ import { siteSettings } from "../data/site";
       const every = REPEAT_WEEKS[form.repeat] || 0;
       const times = every ? Math.max(1, Math.min(26, Number(form.repeatCount) || 1)) : 1;
 
+      const targetDates = Array.from({length:times}, (_,i) => i===0 ? form.date : addWeeks(form.date,every*i));
+      const conflicts = state.slots.filter(slot => targetDates.includes(slot.date) && slot.id !== form.id && slot.residents);
+      if (conflicts.length && !confirm("Replace " + conflicts.length + " existing booked slot(s)? " + conflicts.map(x=>x.date).join(", "))) return;
       let added = 0;
       for (let i = 0; i < times; i++) {
         const date = i === 0 ? form.date : addWeeks(form.date, every * i);
@@ -874,26 +879,26 @@ import { siteSettings } from "../data/site";
         };
         delete data.repeat;
         delete data.repeatCount;
+        delete data.flyerImage;
 
         // One booking per date: a repeat replaces whatever sat on that date.
         const sameDate = state.slots.findIndex((slot) => slot.date === date);
         const byId = state.slots.findIndex((slot) => slot.id === data.id);
-        if (byId >= 0) state.slots[byId] = data;
-        else if (sameDate >= 0) state.slots[sameDate] = data;
-        else state.slots.push(data);
+        state.slots = state.slots.filter(slot => slot.id !== data.id && slot.date !== date);
+        state.slots.push(data);
         added++;
       }
 
       state.slots.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      saveSlots();
+      const persisted = saveSlots();
       renderRoster();
       renderCalendar();
       refreshDrafts();
       drawFlyer();
       publishStatus.textContent =
-        added > 1
-          ? `Saved ${added} dates. Hit "Publish file" when the roster looks right.`
-          : `Saved. Hit "Publish file" when the roster looks right.`;
+        !persisted ? "Drafts are in this tab only: browser storage unavailable. Export before closing." : added > 1
+          ? `Saved ${added} dates. Use "Export roster for owner" when the roster looks right.`
+          : `Saved. Use "Export roster for owner" when the roster looks right.`;
     });
 
     bioForm.addEventListener("submit", (event) => {
@@ -908,9 +913,9 @@ import { siteSettings } from "../data/site";
         (b) => String(b.artist || "").toLowerCase() !== artist.toLowerCase()
       );
       state.bios.unshift(data);
-      localStorage.setItem(biosKey, JSON.stringify(state.bios));
-    saveSlots();
+      const persisted = writeArray(biosKey, state.bios);
       refreshDrafts();
+      publishStatus.textContent = persisted ? "Bio saved on this browser." : "Bio is in this tab only. Export before closing.";
     });
 
     // Social blurb built from the same slot as the flyer, so the post and the
@@ -970,7 +975,7 @@ import { siteSettings } from "../data/site";
 
     document.querySelector("#export-calendar").addEventListener("click", exportCalendar);
 
-    // Bios publish the same way bookings do: generate the data file the site
+    // Bios export the same way bookings do: generate the data file the site
     // renders. Saved bios are matched to the residents already on the site by
     // name, so editing an existing one updates it rather than adding a double.
     // Picking an existing resident loads their current bio so it is edited
@@ -979,8 +984,11 @@ import { siteSettings } from "../data/site";
     const newNameWrap = document.querySelector("#bio-newname-wrap");
 
     bioArtist.addEventListener("change", () => {
+      state.bioImage = null; bioImageInput.value = "";
+      document.querySelector("#bio-preview-image").src = "/assets/counterculture-poster.png";
       const val = bioArtist.value;
       newNameWrap.hidden = val !== "__new";
+      bioForm.elements.namedItem("newArtist").required = val === "__new";
       if (!val || val === "__new") {
         refreshBioPreview();
         return;
@@ -991,6 +999,7 @@ import { siteSettings } from "../data/site";
       );
       const src = draft || existing;
       if (!src) return;
+      if (/^data:image\/(png|jpeg|webp|gif);base64,/i.test(String(draft?.image || ""))) { state.bioImage = draft.image; document.querySelector("#bio-preview-image").src = draft.image; }
       bioForm.elements.namedItem("role").value = src.role || "";
       bioForm.elements.namedItem("bio").value = draft ? draft.bio || "" : src.bio || "";
       bioForm.elements.namedItem("instagram").value = src.instagram || "";
@@ -1052,27 +1061,14 @@ ${merged.map(entry).join(",\n")}
 ];
 `;
 
-      if (ghToken()) {
-        publishStatus.textContent = "Publishing bios to GitHub…";
-        try {
-          await ghPutFile("src/data/djs-data.ts", text, `Update bios from the crew tool (${merged.length} residents)`);
-          publishStatus.innerHTML =
-            `Published bios for ${merged.length} residents. The site rebuilds automatically — ` +
-            `give it about a minute, then check <a class="text-inline" href="http://counterculture.vip/djs/">the residents page</a>.`;
-          return;
-        } catch (e) {
-          publishStatus.textContent = `Publish failed: ${e.message}. Saving the file instead.`;
-        }
-      }
-
       downloadText("djs-data.ts", text, "text/plain");
       try {
         await navigator.clipboard.writeText(text);
         publishStatus.innerHTML =
           `Saved bios for ${merged.length} residents as djs-data.ts and copied to your clipboard. ` +
-          `Add a GitHub token below to publish these directly instead.`;
+          `Send this file to the owner for review and publishing.`;
       } catch (e) {
-        publishStatus.textContent = `Saved djs-data.ts for ${merged.length} residents.`;
+        publishStatus.textContent = `Exported djs-data.ts for ${merged.length} residents.`;
       }
     });
 
@@ -1097,13 +1093,8 @@ ${merged.map(entry).join(",\n")}
 
     document.querySelector("#clear-drafts").addEventListener("click", () => {
       if (!confirm("Clear saved local drafts on this device?")) return;
-      state.slots = seedSlots;
-      state.bios = [];
-      localStorage.removeItem(rosterKey);
-      localStorage.removeItem(biosKey);
-      renderRoster();
-      refreshDrafts();
-      setForm(state.slots.find((s) => s.residents) || state.slots[0] || blankSlot());
+      try { localStorage.removeItem(rosterKey); localStorage.removeItem(biosKey); } catch (_) { publishStatus.textContent = "Browser storage unavailable."; return; }
+      location.reload();
     });
 
     const loadCanvasLogo = (key, src) => {
@@ -1116,16 +1107,11 @@ ${merged.map(entry).join(",\n")}
     };
 
     // ---- Publish to the live site ----
-    // The site renders src/data/roster.ts at build time, so publishing means
-    // producing that file. Slots saved here live in this browser only until
-    // they are published.
+    // The site renders src/data/roster-data.ts at build time, so export means
+    // producing that file. Slots saved here live in this browser; the owner reviews and publishes.
     const publishStatus = document.querySelector("#publish-status");
 
-    // One place to set status, so every path gets the same visible treatment.
-    const setStatus = (msg, kind) => {
-      publishStatus.className = "publish-status" + (kind ? " is-" + kind : "");
-      publishStatus.innerHTML = msg;
-    };
+
 
     const rosterFileFromSlots = () => {
       const mapStatus = (v) => {
@@ -1180,7 +1166,7 @@ ${entries}
       const { count, text } = rosterFileFromSlots();
       if (!count) {
         publishStatus.textContent =
-          "Nothing to publish — a slot needs a date and at least one resident.";
+          "Nothing to export — a slot needs a date and at least one resident.";
         return;
       }
       downloadText("roster-data.ts", text, "text/plain");
@@ -1190,114 +1176,16 @@ ${entries}
         copied = true;
       } catch (e) {}
       publishStatus.innerHTML =
-        `Published file for ${count} booking${count === 1 ? "" : "s"}. ` +
-        (copied ? "Copied to your clipboard and downloaded as roster.ts. " : "Downloaded as roster.ts. ") +
-        `Drop it into <code>src/data/roster-data.ts</code> and commit, or paste it to Rob. ` +
-        `The site rebuilds and the front page updates within about a minute.`;
+        `Exported file for ${count} booking${count === 1 ? "" : "s"}. ` +
+        (copied ? "Copied to your clipboard and downloaded as roster-data.ts. " : "Downloaded as roster-data.ts. ") +
+        `Send it to Rob for review and an authorized commit. ` +
+        `The site rebuilds only after an authorized commit.`;
     });
 
-    // ---- Publish straight to GitHub ----
-    // A commit to main triggers the deploy, so this is the whole publish step:
-    // no file to download, no one to send it to. The token lives in this
-    // browser only; see the note in the markup about why that is acceptable
-    // here and where it is not.
-    const GH_REPO = "rob-e-graham/counterculture-website";
-    const GH_TOKEN_KEY = "cc-gh-token";
-
-    const ghToken = () => localStorage.getItem(GH_TOKEN_KEY) || "";
-
-    // btoa only handles latin1, and the copy contains em dashes and emoji, so
-    // encode to UTF-8 bytes first.
-    const b64 = (str) => {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    };
-
-    const ghHeaders = () => ({
-      Authorization: `Bearer ${ghToken()}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
-    });
-
-    const ghPutFile = async (path, contents, message) => {
-      const url = `https://api.github.com/repos/${GH_REPO}/contents/${path}`;
-
-      // A file that already exists needs its current sha or the API refuses.
-      let sha;
-      const head = await fetch(`${url}?ref=main`, { headers: ghHeaders() });
-      if (head.ok) sha = (await head.json()).sha;
-      else if (head.status !== 404) {
-        const err = await head.json().catch(() => ({}));
-        throw new Error(`${head.status} ${err.message || "could not read the file"}`);
-      }
-
-      const res = await fetch(url, {
-        method: "PUT",
-        headers: ghHeaders(),
-        body: JSON.stringify({ message, content: b64(contents), sha, branch: "main" })
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(`${res.status} ${err.message || "publish failed"}`);
-      }
-      return res.json();
-    };
-
-    document.querySelector("#gh-save").addEventListener("click", () => {
-      const v = document.querySelector("#gh-token").value.trim();
-      if (!v) return;
-      localStorage.setItem(GH_TOKEN_KEY, v);
-      document.querySelector("#gh-token").value = "";
-      publishStatus.textContent = "Token saved to this browser. Update website will publish directly now.";
-    });
-
-    document.querySelector("#gh-forget").addEventListener("click", () => {
-      localStorage.removeItem(GH_TOKEN_KEY);
-      publishStatus.textContent = "Token removed from this browser.";
-    });
-
-    document.querySelector("#gh-publish").addEventListener("click", async () => {
-      if (!ghToken()) {
-        // Open the setup panel and put the cursor in the field rather than
-        // leaving a note the user has to go looking for.
-        const panel = document.querySelector(".gh-setup");
-        if (panel) {
-          panel.open = true;
-          panel.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        setStatus(
-          "This device has not been set up to publish yet. Add an access token below, then hit Update website again.",
-          "warn"
-        );
-        const field = document.querySelector("#gh-token");
-        if (field) setTimeout(() => field.focus(), 400);
-        return;
-      }
-
-      const { count, text } = rosterFileFromSlots();
-      if (!count) {
-        setStatus("Nothing to publish — a slot needs a date and someone on the controls.", "warn");
-        return;
-      }
-
-      setStatus("Publishing…", "busy");
-      try {
-        await ghPutFile(
-          "src/data/roster-data.ts",
-          text,
-          `Update roster from the crew tool (${count} booking${count === 1 ? "" : "s"})`
-        );
-        setStatus(
-          `Published ${count} booking${count === 1 ? "" : "s"}. The site rebuilds automatically — ` +
-          `give it about a minute, then check <a class="text-inline" href="http://counterculture.vip/">the front page</a>.`,
-          "ok"
-        );
-      } catch (e) {
-        setStatus(`Publish failed: ${e.message}. Check the token has Contents write on this repo and has not expired.`, "bad");
-      }
-    });
+    // Legacy versions held a write token in browser storage. Never read or
+    // display it; the public page cannot publish. Owner must revoke/rotate any
+    // old token separately if one was configured.
+    try { localStorage.removeItem("cc-gh-token"); } catch (_) {}
 
     // ---- Calendar ----
     // A month grid is how people actually picture a roster. Saturdays are the
@@ -1322,7 +1210,7 @@ ${entries}
       // Monday-first grid, so shift Sunday from 0 to 6.
       const lead = (first.getDay() + 6) % 7;
       const today = new Date();
-      const todayIso = isoOf(today.getFullYear(), today.getMonth(), today.getDate());
+      const todayIso = melbourneToday();
 
       let html = "";
       for (let i = 0; i < lead; i++) html += '<span class="cal-cell cal-empty"></span>';
@@ -1330,8 +1218,8 @@ ${entries}
       for (let d = 1; d <= daysInMonth; d++) {
         const date = new Date(calYear, calMonth, d);
         const iso = isoOf(calYear, calMonth, d);
-        const isShowDay = date.getDay() === 6;
         const slot = state.slots.find((x) => x.date === iso);
+        const isShowDay = date.getDay() === 6 || !!slot;
         const who = slot && slot.residents ? slot.residents : "";
         const past = iso < todayIso;
 
@@ -1344,9 +1232,9 @@ ${entries}
         ].filter(Boolean).join(" ");
 
         html += isShowDay
-          ? `<button type="button" class="${cls}" data-cal-date="${iso}" title="${who || "Open slot"}">
+          ? `<button type="button" class="${cls}" data-cal-date="${iso}" title="${escapeHtml(who || "Open slot")}" aria-label="${formatDate(iso)}: ${escapeHtml(who || "Open slot")}">
                <span class="cal-num">${d}</span>
-               ${who ? `<span class="cal-who">${who}</span>` : '<span class="cal-open">open</span>'}
+               ${who ? `<span class="cal-who">${escapeHtml(who)}</span>` : '<span class="cal-open">open</span>'}
              </button>`
           : `<span class="${cls}"><span class="cal-num">${d}</span></span>`;
       }
@@ -1373,7 +1261,6 @@ ${entries}
         slot = { ...blankSlot(), date, notes: SHOW_COPY };
         state.slots.push(slot);
         state.slots.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-        saveSlots();
         renderRoster();
       }
       setForm(slot);
@@ -1384,7 +1271,7 @@ ${entries}
     const eventForm = document.querySelector("#event-form");
     const eventImageInput = document.querySelector("#event-image");
     const eventsKey = "cc-events";
-    state.events = JSON.parse(localStorage.getItem(eventsKey) || "[]");
+    state.events = readDrafts(eventsKey);
 
     const renderEvents = () => {
       const list = document.querySelector("#event-list");
@@ -1393,7 +1280,7 @@ ${entries}
         ? sorted
             .map(
               (item) =>
-                `<p><strong>${formatDate(item.date)}</strong><br>${item.name || "Untitled event"}<br>${[item.venue, item.city].filter(Boolean).join(", ")}${item.lineup ? `<br>${item.lineup}` : ""}</p>`
+                `<p><strong>${formatDate(item.date)}</strong><br>${escapeHtml(item.name || "Untitled event")}<br>${escapeHtml([item.venue, item.city].filter(Boolean).join(", "))}${item.lineup ? `<br>${escapeHtml(item.lineup)}` : ""}</p>`
             )
             .join("")
         : "<p>No events saved yet.</p>";
@@ -1419,9 +1306,12 @@ ${entries}
         savedAt: new Date().toISOString()
       };
       state.events.unshift(data);
-      localStorage.setItem(eventsKey, JSON.stringify(state.events));
+      const persisted = writeArray(eventsKey, state.events);
+      publishStatus.textContent = persisted ? "Event saved on this browser." : "Event is in this tab only. Export before closing.";
       renderEvents();
       eventForm.reset();
+      state.eventImage = null;
+      document.querySelector("#event-preview-image").src = "/assets/spring-session-2026.png";
     });
 
     document.querySelector("#email-event").addEventListener("click", () => {
@@ -1445,12 +1335,12 @@ ${entries}
           const description = [item.lineup, item.entry, item.notes, item.ticketUrl].filter(Boolean).join("\n");
           return [
             "BEGIN:VEVENT",
-            `UID:${item.id}@counterculture.vip`,
+            `UID:${escapeIcs(item.id)}@counterculture.vip`,
             `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
             `DTSTART;VALUE=DATE:${date}`,
-            `SUMMARY:${item.name || "Counterculture event"}`,
-            `LOCATION:${[item.venue, item.city].filter(Boolean).join(", ")}`,
-            `DESCRIPTION:${description.replace(/\n/g, "\\n")}`,
+            `SUMMARY:${escapeIcs(item.name || "Counterculture event")}`,
+            `LOCATION:${escapeIcs([item.venue, item.city].filter(Boolean).join(", "))}`,
+            `DESCRIPTION:${escapeIcs(description)}`,
             "END:VEVENT"
           ].join("\r\n");
         })
@@ -1466,13 +1356,27 @@ ${entries}
 
     loadCanvasLogo("counterweightLogo", "/assets/counterweight-logo-orange.png");
     loadCanvasLogo("kissLogo", "/assets/kiss-logo-black.png");
-    localStorage.setItem(biosKey, JSON.stringify(state.bios));
-    saveSlots();
-    (() => { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); })();
+    // Do not overwrite stored drafts on page load. Only explicit saves write.
+    if (storageWarnings.length) publishStatus.textContent = storageWarnings.join(" ");
+    (() => { const [y,m] = melbourneToday().split("-").map(Number); calYear = y; calMonth = m-1; })();
     renderCalendar();
     renderRoster();
     refreshBioPreview();
     refreshDrafts();
-    setForm(state.slots.find((s) => s.residents) || state.slots[0] || blankSlot());
+    setForm(state.slots.find((s) => s.date >= localToday() && s.residents) || state.slots.find(s => s.date >= localToday()) || blankSlot());
   </script>
+  <style is:global>
+    #bio-newname-wrap[hidden] { display: none; }
+    .tools-shell, .tools-shell > *, .tool-grid > *, .drafts-grid > * { min-width: 0; }
+    .tool-grid label, .tool-grid input, .tool-grid select, .tools-shell label { min-width: 0; max-width: 100%; }
+    .tools-shell .roster-row { grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) auto; }
+    .tools-shell .roster-row > * { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      .tools-shell .roster-row { grid-template-columns: minmax(0, 1fr) auto; gap:.55rem; }
+      .tools-shell .roster-row > div { grid-column: 1 / -1; grid-row: 2; }
+      .tools-shell .roster-row > button:last-child { grid-column: 2; grid-row: 1; }
+      .tool-grid, .drafts-grid, .tools-shell { grid-template-columns: minmax(0, 1fr); }
+      .tools-shell .section-head { flex-wrap: wrap; }
+    }
+  </style>
 </BaseLayout>
