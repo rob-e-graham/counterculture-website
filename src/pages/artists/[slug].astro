@@ -1,11 +1,7 @@
 ---
-import CommerceProfile from "../../components/CommerceProfile.astro";
-import { isResidentProfile, profiles } from "../../data/commerce";
-
-export function getStaticPaths() {
-  return profiles.filter((profile) => profile.kind === "artist" && !isResidentProfile(profile.slug))
-    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
-}
-const { profile } = Astro.props;
+import RedesignShell from "../../components/RedesignShell.astro";
+import D from "../../data/redesign-public.json";
+export function getStaticPaths(){return D.artists.filter(a=>a.path.startsWith('/artists/')).map(artist=>({params:{slug:artist.slug},props:{artist,pageTitle:artist.name,route:'artist/'+artist.slug}}));}
+const {item,artist,pageTitle,route}=Astro.props;
 ---
-<CommerceProfile profile={profile} />
+<RedesignShell {route} {pageTitle} {item} {artist} />

@@ -1,26 +1,4 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import CuratedMerch from "../components/CuratedMerch.astro";
-import { siteSettings } from "../data/site";
+import RedesignShell from "../components/RedesignShell.astro";
 ---
-<BaseLayout title="Shop" description="Selected merch from the artists, crews and sounds behind Counterculture.">
-  <section class="page-title">
-    <div>
-      <p class="kicker">MUSIC · MERCH · EVENTS · COMMUNITY</p>
-      <h1>Shop</h1>
-      <p>Browse artist merch, front and back views, and available colours and sizes. Purchases are completed on the existing Square store.</p>
-    </div>
-  </section>
-  <section class="section" aria-labelledby="featured-merch">
-    <div class="section-head"><h2 id="featured-merch">Featured merch</h2></div>
-    <CuratedMerch />
-  </section>
-  <section class="section" aria-label="More merch">
-    <article class="system-panel">
-      <h2>Looking for another piece?</h2>
-      <p>The full Counterculture back catalogue is still on Square.</p>
-      <a class="button" href={siteSettings.shopUrl}>Browse the Square back catalogue</a>
-      <a class="button" href={`mailto:${siteSettings.contactEmail}`}>Merch contact</a>
-    </article>
-  </section>
-</BaseLayout>
+<RedesignShell route="shop" pageTitle="Shop the collection" />
