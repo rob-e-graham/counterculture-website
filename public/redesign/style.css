@@ -57,3 +57,10 @@ footer{color:#b5b7b7;background:var(--bg)}
 .logo:before{animation:cd-reflection 15s ease-in-out infinite,cog-turn 32s linear infinite,optical-glitch 19s linear infinite}
 .logo>div{animation:cd-reflection 18s ease-in-out infinite,optical-glitch 23s linear infinite}
 @media(prefers-reduced-motion:reduce){.logo:before,.logo>div{animation:none!important;transform:none;filter:none}}
+/* Brighter optical diffraction: narrow jewel-like pastel bands in a predominantly silver reflection. */
+:root{--cd-silver:linear-gradient(113deg,#f4f5f5 0%,#b5c3d0 10%,#f8faf6 19%,#edd7a9 26%,#b9e4c7 32%,#9bdde0 37%,#afc9f4 42%,#e4bee4 47%,#f8f8f3 54%,#a9b4c2 64%,#eef0e9 75%,#cad9ed 86%,#f4f3ee 100%);--cd-rule:linear-gradient(95deg,#525a60 0%,#9aa8b2 22%,#dccdaa 41%,#8accc9 53%,#a5b9df 61%,#b19bbc 69%,#525a60 100%)}
+/* 10-second each-way drift, continuous rather than pulsing; separate slow record rotation and occasional optical offset. */
+.logo:before{background-size:210% 100%;animation:cd-reflection 20s linear infinite,cog-turn 32s linear infinite,optical-glitch 19s linear infinite}
+.logo>div,.feature-copy h1,.section-head h2,.page-title h1,.profilehero h1,.personal-banner h3,.button.primary,.button.dark,.player .button{background-size:205% 100%;animation-timing-function:linear;animation-duration:20s}
+.logo>div{animation:cd-reflection 20s linear infinite,optical-glitch 23s linear infinite}
+@media(prefers-reduced-motion:reduce){.logo:before,.logo>div,.feature-copy h1,.section-head h2,.page-title h1,.profilehero h1,.personal-banner h3,.button.primary,.button.dark,.player .button{animation:none!important;background-position:34% 50%}}
