@@ -8,3 +8,52 @@
 .profile-tabs a{border-bottom:1px solid transparent}.profile-tabs a:hover{border-color:#151515;text-decoration:none}
 .profile-preview{border:1px solid #c9c9c6;align-self:start;background:#fbfbfa}.personal-banner{min-height:160px;padding:22px;background:#151515;color:#f8f8f6;position:relative;overflow:hidden}.personal-banner:after{content:"";position:absolute;right:0;top:0;height:100%;width:37%;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0,transparent 17px,#ffffff12 18px,#ffffff12 19px)}.personal-banner .eyebrow{color:#bcbcbc;font-size:10px;letter-spacing:.13em}.personal-banner h3{font-size:36px;line-height:1.04;letter-spacing:-.055em;margin:10px 0;overflow-wrap:anywhere}.personal-banner p{margin:5px 0 0;color:inherit;max-width:75%;overflow-wrap:anywhere}.personal-modules{display:grid;grid-template-columns:1fr;gap:0}.personal-modules section{padding:16px 18px;border-top:1px solid var(--line);min-width:0}.personal-modules h3{font-size:17px;font-weight:630;letter-spacing:-.02em;margin:0 0 10px}.personal-modules p{font-size:14px;color:#555;margin:0 0 10px}.personal-modules .saves a{font-size:14px}.profile-preview[data-theme="paper"] .personal-banner{background:#ecece8;color:#151515}.profile-preview[data-theme="paper"] .personal-banner .eyebrow{color:#646464}.profile-preview[data-theme="paper"] .personal-banner:after{background:repeating-linear-gradient(135deg,transparent 0,transparent 17px,#0000000c 18px,#0000000c 19px)}.profile-preview[data-theme="rust"] .personal-banner{background:#783e2f;color:#fff}.profile-preview[data-theme="rust"] .personal-banner .eyebrow{color:#f1cbb9}.profile-preview[data-layout="gallery"] .personal-modules{grid-template-columns:1fr 1fr}.profile-preview[data-layout="gallery"] .personal-modules section+section{border-left:1px solid var(--line)}
 @media(max-width:760px){.profile-banner{grid-row:1}.profile-banner img{aspect-ratio:2.05;max-height:210px;padding:6px 14px}.profile-banner figcaption{font-size:10px}.profilehero h1{font-size:41px}.profilehero p{margin:8px 0}.personal-banner h3{font-size:31px}}
+/* Night editorial — approved artwork remains unaltered. */
+:root{--bg:#111212;--white:#f4f3ef;--black:#f4f3ef;--panel:#1b1c1d;--paper:#242526;--muted:#b2b4b4;--line:#353738;--accent:#f4f3ef;color:var(--white);background:var(--bg)}
+body,header{background:var(--bg)}
+.logo,.logo span,footer .logo{color:var(--white)}
+.logo img{filter:invert(1)}
+nav a{color:#b6b8b8}nav a.active{color:var(--white)}.nav-mixtape span{color:#a8aaaa}
+#menu,.mobile-merch{color:var(--white)}
+.previewnote{background:#1d1f1f;color:#b9bbbb}
+.feature-photo,.card-img,.artist .card-img,.profilehero .profilepic,.profile-banner,.gallery-view,.thumb{background:#292b2b}
+.feature-caption,.feature-copy .eyebrow,.eyebrow,.tag,.profile-banner figcaption{color:#b9bbbb}
+.feature-copy p,.editorial-story p,.minimal-join p,.page-title p,.profilehero p,.callout p,.feature p,.event p,.empty,.notice,.personal-modules p,.artist-line small,.artist-line span{color:#c1c3c3}
+.feature-actions a{border-bottom-color:#f4f3ef;color:#f4f3ef}.feature-actions a.secondary{color:#b9bbbb}
+.card .price,.edit-card .edit-title{color:#d0d1d1}
+.button{border-color:#4b4d4d;color:#f4f3ef;background:transparent}.button.primary,.button.dark{background:#f3f2ed;color:#101111;border-color:#f3f2ed}.button.light{background:#202222;color:#f4f3ef;border-color:#494b4b}.button:hover{border-color:#f4f3ef}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#f4f3ef}
+.tools input,.tools select,input,select,textarea{color:#f4f3ef;background:#1b1d1e;border-color:#565858;color-scheme:dark}
+.thumb[aria-pressed=true]{border-color:#f4f3ef}
+.profile-tabs a:hover{border-color:#f4f3ef}.profile-banner figcaption{border-color:#424444}
+.radio-row .date,.player-info span{color:#afb1b1}
+.sidebar{background:#454747}.sidebar span{background:#e5e6e3}.sidebar.over span{background:#f47970}
+.player{background:#1c1e1e}.player-mark{background:#f3f2ed}.player .button{background:#f4f3ef;color:#151515;border-color:#f4f3ef}
+footer{color:#b5b7b7;background:var(--bg)}
+#toast{background:#f4f3ef;color:#151515}
+.profile-preview{border-color:#4b4d4d;background:#171919}.personal-banner{background:#202323;border-bottom:1px solid #4b4d4d}
+.profile-preview[data-theme="paper"] .personal-banner{background:#eeefec;color:#151515}.profile-preview[data-theme="paper"] .personal-banner .eyebrow{color:#545454}
+.profile-preview[data-theme="rust"] .personal-banner{background:#783e2f;color:#fff}
+/* CD diffraction: restrained polished silver, soft pastel spectral refraction and slow motion. Actual product/artist images remain untouched. */
+:root{--cd-silver:linear-gradient(113deg,#f3f4f3 0%,#b9c2cf 13%,#f5f6f3 24%,#e8d9c8 30%,#c8dfd8 35%,#c6d3ed 39%,#e9d8e8 44%,#f6f7f4 51%,#acb5c0 61%,#e8ebe7 73%,#d6dfec 85%,#f4f2ef 100%);--cd-rule:linear-gradient(95deg,#51595d 0%,#8d979f 22%,#d0d1cc 45%,#8fa8b6 57%,#9e92aa 65%,#51595d 100%)}
+@keyframes cd-reflection{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.logo img{display:none}.logo:before{content:"";display:block;width:40px;height:40px;flex:none;background-image:var(--cd-silver);background-size:240% 100%;-webkit-mask:url('/assets/counterweight-centre.png') center/contain no-repeat;mask:url('/assets/counterweight-centre.png') center/contain no-repeat;animation:cd-reflection 15s ease-in-out infinite}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ .logo>div,.feature-copy h1,.section-head h2,.page-title h1,.profilehero h1,.personal-banner h3{background-image:var(--cd-silver);background-size:230% 100%;background-position:18% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f3f4f3;animation:cd-reflection 18s ease-in-out infinite}
+ /* Normal text stays high-contrast; only the largest heads and the identity carry diffraction. */
+ .logo>div span{-webkit-text-fill-color:inherit}
+ .profile-preview[data-theme="paper"] .personal-banner h3{background:none;color:#151515;-webkit-text-fill-color:#151515;animation:none}
+}
+.button.primary,.button.dark,.player .button{background-image:var(--cd-silver);background-size:250% 100%;background-position:24% 50%;color:#141616;border-color:#b7c1c5;animation:cd-reflection 18s ease-in-out infinite}
+.section-head{border-image:var(--cd-rule) 1;border-width:0 0 1px}
+.feature-actions a:not(.secondary){border-image:var(--cd-rule) 1}
+.profile-tabs{border-image:var(--cd-rule) 1;border-width:0 0 1px}
+@media(max-width:760px){.logo:before{width:32px;height:32px}}
+@media(max-width:360px){.logo:before{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.logo:before,.logo>div,.feature-copy h1,.section-head h2,.page-title h1,.profilehero h1,.personal-banner h3,.button.primary,.button.dark,.player .button{animation:none!important;background-position:34% 50%}}
+/* Actual Counterweight centre-only transparent dial, rotating like a record. Brief, low-amplitude diffraction glitch. */
+@keyframes cog-turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes optical-glitch{0%,88%,93%,100%{filter:none}89%{filter:drop-shadow(.55px 0 #b9dce3) drop-shadow(-.55px 0 #dcc1d9)}90%{filter:none}91%{filter:drop-shadow(.4px 0 #dce4ec)}}
+.logo:before{animation:cd-reflection 15s ease-in-out infinite,cog-turn 32s linear infinite,optical-glitch 19s linear infinite}
+.logo>div{animation:cd-reflection 18s ease-in-out infinite,optical-glitch 23s linear infinite}
+@media(prefers-reduced-motion:reduce){.logo:before,.logo>div{animation:none!important;transform:none;filter:none}}
