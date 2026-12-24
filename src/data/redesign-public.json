@@ -12,8 +12,17 @@
       "verifiedPublicTitle": "DJ SPINFX -  TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-443b0e09ba24.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-443b0e09ba24.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/20-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/20-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "228,228,228"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -59,7 +68,9 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-205f25743f57.png"
+          "path": "/assets/catalogue/square-205f25743f57.png",
+          "displayAlpha": true,
+          "displayHalo": "186,186,186"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -94,8 +105,17 @@
       "verifiedPublicTitle": "DJ OPHELIA - INTERGALACTIC DNB Unisex oversized hoodie",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-e17dbd883a96.jpeg"
+          "label": "Carolina Blue / Front",
+          "path": "/assets/catalogue/square-e17dbd883a96.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/hfpqik5nigskohqt3cpydxqm-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "166,108,63"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/hfpqik5nigskohqt3cpydxqm-reverse.png",
+          "label": "Carolina Blue / Back",
+          "displayAlpha": true,
+          "displayHalo": "166,109,63"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -129,8 +149,17 @@
       "verifiedPublicTitle": "SYD DNB - Oversized faded t-shirt",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-eb00be9d3afd.jpeg"
+          "label": "Faded Black / Front",
+          "path": "/assets/catalogue/square-eb00be9d3afd.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/yg5e6kc7z6bedtmwmmjcbqdr-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/yg5e6kc7z6bedtmwmmjcbqdr-reverse.png",
+          "label": "Faded Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "190,190,190"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -166,8 +195,17 @@
       "verifiedPublicTitle": "TAS DNB - Oversized faded t-shirt",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-be2ec2e756a1.jpeg"
+          "label": "Faded Black / Front",
+          "path": "/assets/catalogue/square-be2ec2e756a1.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/skkap25k3djtdvzyvgf2n5yo-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/skkap25k3djtdvzyvgf2n5yo-reverse.png",
+          "label": "Faded Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "190,190,190"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -203,8 +241,11 @@
       "verifiedPublicTitle": "MLB DNB - Oversized faded t-shirt",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-e05f3d8ba0a6.jpeg"
+          "label": "Faded Black / Front",
+          "path": "/assets/catalogue/square-e05f3d8ba0a6.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/tmo4fdboytfl6rfywy2fuuhp-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "188,188,188"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -240,8 +281,17 @@
       "verifiedPublicTitle": "ADL DNB - Oversized faded t-shirt",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-6917cc00200a.jpeg"
+          "label": "Faded Black / Front",
+          "path": "/assets/catalogue/square-6917cc00200a.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/kadypmyozehzpdqu377k5aaj-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/kadypmyozehzpdqu377k5aaj-reverse.png",
+          "label": "Faded Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "190,190,190"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -278,7 +328,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-9f7414f87594.jpeg"
+          "path": "/assets/catalogue/square-9f7414f87594.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/cn43uklxblkzesyk5524njh4-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -314,8 +367,17 @@
       "verifiedPublicTitle": "DYZLEXIC - TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-e3b146a0e10c.jpeg"
+          "label": "Athletic Heather / Front",
+          "path": "/assets/catalogue/square-e3b146a0e10c.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/nlw2iqtuxd6jaytanejri4j7-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "71,71,71"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/nlw2iqtuxd6jaytanejri4j7-reverse.png",
+          "label": "Athletic Heather / Back",
+          "displayAlpha": true,
+          "displayHalo": "75,75,75"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -349,8 +411,17 @@
       "verifiedPublicTitle": "GUTTERHYPE - CAMO TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-b1a3d72f3d5f.jpeg"
+          "label": "Heather Grey / Front",
+          "path": "/assets/catalogue/square-b1a3d72f3d5f.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/39-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "131,131,131"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/39-reverse.png",
+          "label": "Heather Grey / Back",
+          "displayAlpha": true,
+          "displayHalo": "126,126,126"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -385,8 +456,17 @@
       "verifiedPublicTitle": "JUNGLE MANIA - MASH DEM DOWN TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-0e9cf427bd13.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-0e9cf427bd13.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/32-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/32-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "228,228,228"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -421,8 +501,17 @@
       "verifiedPublicTitle": "MC WASP - TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-00f9004d8794.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-00f9004d8794.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/detwja3ct77jczeiurt753gp-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/detwja3ct77jczeiurt753gp-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "228,228,228"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -458,7 +547,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-2ca56545e741.jpeg"
+          "path": "/assets/catalogue/square-2ca56545e741.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/xc2eec5hiamivrhhyv4pjtsr-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -494,7 +586,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-dd6f16f63288.jpeg"
+          "path": "/assets/catalogue/square-dd6f16f63288.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/mbgvguuiljl3c6lxztb2sopv-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "131,131,131"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -530,7 +625,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-d4167e9857b9.jpeg"
+          "path": "/assets/catalogue/square-d4167e9857b9.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/kc3axtkxmuptio666rulkvm5-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -565,8 +663,17 @@
       "verifiedPublicTitle": "COUNTERCULTURE - HIFI TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-eab42d24cfc3.jpeg"
+          "label": "Heather Grey / Front",
+          "path": "/assets/catalogue/square-eab42d24cfc3.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/31-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "130,130,130"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/31-reverse.png",
+          "label": "Heather Grey / Back",
+          "displayAlpha": true,
+          "displayHalo": "128,128,128"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -602,7 +709,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-5fa167dfe0d1.jpeg"
+          "path": "/assets/catalogue/square-5fa167dfe0d1.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/2peuwwpdvgcox6q2gu2wuhl3-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "231,231,231"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -636,8 +746,17 @@
       "verifiedPublicTitle": "COUNTERCULTURE - HARDCORE JUNGLIST TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-ca2fc89661f7.jpeg"
+          "label": "Heather Grey / Front",
+          "path": "/assets/catalogue/square-ca2fc89661f7.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/27-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "130,130,130"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/27-reverse.png",
+          "label": "Heather Grey / Back",
+          "displayAlpha": true,
+          "displayHalo": "131,131,131"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -672,8 +791,17 @@
       "verifiedPublicTitle": "COUNTERCULTURE - SPRING SESSION TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-4d487dee9a5d.jpeg"
+          "label": "Pale Pink / Front",
+          "path": "/assets/catalogue/square-4d487dee9a5d.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/oay6rctyvqjl772a4f6gwjf6-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "39,133,190"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/oay6rctyvqjl772a4f6gwjf6-reverse.png",
+          "label": "Pale Pink / Back",
+          "displayAlpha": true,
+          "displayHalo": "43,131,187"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -707,7 +835,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-c4c160e952fb.jpeg"
+          "path": "/assets/catalogue/square-c4c160e952fb.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/kfiouyo46klgtfswmj3ckbqe-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -775,8 +906,17 @@
       "verifiedPublicTitle": "JUNGLE TING - TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-56006e68385b.jpeg"
+          "label": "White / Front",
+          "path": "/assets/catalogue/square-56006e68385b.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/12-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "60,60,60"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/12-reverse.png",
+          "label": "White / Back",
+          "displayAlpha": true,
+          "displayHalo": "60,60,60"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -811,8 +951,17 @@
       "verifiedPublicTitle": "DYZLEXIC X COUNTERCULTURE - Drop Arm Tank",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-ea3b810d976f.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-ea3b810d976f.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/n5zyucscgiim6gngdahcjbgy-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "226,226,226"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/n5zyucscgiim6gngdahcjbgy-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "226,226,226"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -846,19 +995,27 @@
       "images": [
         {
           "label": "Black / Front",
-          "path": "/assets/shop/lickweed/mens-staple-t-shirt-black-front-6b2cbbc557cc3.png"
-        },
-        {
-          "label": "Army / Front",
-          "path": "/assets/shop/lickweed/mens-staple-t-shirt-army-front-6b2cbbc557b8e.png"
+          "path": "/assets/shop/lickweed/mens-staple-t-shirt-black-front-6b2cbbc557cc3.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         },
         {
           "label": "Black / Back",
-          "path": "/assets/shop/lickweed/mens-staple-t-shirt-black-back-6b2cbbc558071.png"
+          "path": "/assets/shop/lickweed/mens-staple-t-shirt-black-back-6b2cbbc558071.png",
+          "displayAlpha": true,
+          "displayHalo": "230,230,230"
+        },
+        {
+          "label": "Army / Front",
+          "path": "/assets/shop/lickweed/mens-staple-t-shirt-army-front-6b2cbbc557b8e.png",
+          "displayAlpha": true,
+          "displayHalo": "140,154,212"
         },
         {
           "label": "Army / Back",
-          "path": "/assets/shop/lickweed/mens-staple-t-shirt-army-back-6b2cbbc558038.png"
+          "path": "/assets/shop/lickweed/mens-staple-t-shirt-army-back-6b2cbbc558038.png",
+          "displayAlpha": true,
+          "displayHalo": "143,156,213"
         }
       ],
       "colourways": [
@@ -916,8 +1073,17 @@
       "verifiedPublicTitle": "DYZLEXIC X COUNTERCULTURE - Limited Press Tee",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-2faf9c945e59.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-2faf9c945e59.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/bxlcdl47es6ia7fidvvmka5t-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/bxlcdl47es6ia7fidvvmka5t-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "231,231,231"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -952,7 +1118,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-36cda9bb7f1f.jpeg"
+          "path": "/assets/catalogue/square-36cda9bb7f1f.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/5j5gypof6llbzssjcujpy4b5-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "154,154,154"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -990,11 +1159,15 @@
       "images": [
         {
           "label": "Black / Front",
-          "path": "/assets/shop/lickweed/unisex-relax-hoodie-black-front-6b2cbbd2093c5.png"
+          "path": "/assets/shop/lickweed/unisex-relax-hoodie-black-front-6b2cbbd2093c5.png",
+          "displayAlpha": true,
+          "displayHalo": "228,228,228"
         },
         {
           "label": "Black / Back",
-          "path": "/assets/shop/lickweed/unisex-relax-hoodie-black-back-6b2cbbd209848.png"
+          "path": "/assets/shop/lickweed/unisex-relax-hoodie-black-back-6b2cbbd209848.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         }
       ],
       "colourways": [
@@ -1043,7 +1216,10 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-2cea3005b0b7.jpeg"
+          "path": "/assets/catalogue/square-2cea3005b0b7.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/xjbjqhbewx72qm274xnqwe65-cover-cutout.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -1080,7 +1256,9 @@
       "images": [
         {
           "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-0fc22623bf47.png"
+          "path": "/assets/catalogue/square-0fc22623bf47.png",
+          "displayAlpha": true,
+          "displayHalo": "234,234,234"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -1114,27 +1292,39 @@
       "images": [
         {
           "label": "Black / Front",
-          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-black-front-6b2ccafed6f84.png"
-        },
-        {
-          "label": "Army / Front",
-          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-army-front-6b2ccafed6e83.png"
-        },
-        {
-          "label": "Charcoal / Front",
-          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-charcoal-front-6b2ccafed6fb6.png"
+          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-black-front-6b2ccafed6f84.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         },
         {
           "label": "Black / Back",
-          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-black-back-6b2ccafed70f5.png"
+          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-black-back-6b2ccafed70f5.png",
+          "displayAlpha": true,
+          "displayHalo": "231,231,231"
+        },
+        {
+          "label": "Army / Front",
+          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-army-front-6b2ccafed6e83.png",
+          "displayAlpha": true,
+          "displayHalo": "141,154,212"
         },
         {
           "label": "Army / Back",
-          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-army-back-6b2ccafed70c3.png"
+          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-army-back-6b2ccafed70c3.png",
+          "displayAlpha": true,
+          "displayHalo": "144,157,213"
+        },
+        {
+          "label": "Charcoal / Front",
+          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-charcoal-front-6b2ccafed6fb6.png",
+          "displayAlpha": true,
+          "displayHalo": "162,162,162"
         },
         {
           "label": "Charcoal / Back",
-          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-charcoal-back-6b2ccafed7119.png"
+          "path": "/assets/shop/boom-boom/mens-staple-t-shirt-charcoal-back-6b2ccafed7119.png",
+          "displayAlpha": true,
+          "displayHalo": "165,165,165"
         }
       ],
       "colourways": [
@@ -1204,19 +1394,27 @@
       "images": [
         {
           "label": "Navy / Front",
-          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-navy-front-6b2cca8b41805.png"
-        },
-        {
-          "label": "Charcoal / Front",
-          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-charcoal-front-6b2cca8b416db.png"
+          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-navy-front-6b2cca8b41805.png",
+          "displayAlpha": true,
+          "displayHalo": "223,223,223"
         },
         {
           "label": "Navy / Back",
-          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-navy-back-6b2cca8b4199e.png"
+          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-navy-back-6b2cca8b4199e.png",
+          "displayAlpha": true,
+          "displayHalo": "224,224,224"
+        },
+        {
+          "label": "Charcoal / Front",
+          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-charcoal-front-6b2cca8b416db.png",
+          "displayAlpha": true,
+          "displayHalo": "162,162,162"
         },
         {
           "label": "Charcoal / Back",
-          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-charcoal-back-6b2cca8b4196a.png"
+          "path": "/assets/shop/stackpackers/mens-staple-t-shirt-charcoal-back-6b2cca8b4196a.png",
+          "displayAlpha": true,
+          "displayHalo": "165,165,165"
         }
       ],
       "colourways": [
@@ -1275,8 +1473,11 @@
       "verifiedPublicTitle": "DJ ZERO1 - OG D&B SOULJAH TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-539d96de4dfd.jpeg"
+          "label": "Army / Front",
+          "path": "/assets/catalogue/square-539d96de4dfd.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/7iwxrfuox3us6cg6lq3it5dk-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "142,153,212"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -1310,8 +1511,17 @@
       "verifiedPublicTitle": "JNR STAX - TOTE BAG",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-03be605a390f.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-03be605a390f.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/qrk4aqcuqat27knopncmtwyi-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/qrk4aqcuqat27knopncmtwyi-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -1334,11 +1544,15 @@
       "images": [
         {
           "label": "Faded Black / Front",
-          "path": "/assets/shop/jangala/mens-oversized-faded-t-shirt-faded-black-front-6b2cca26a439c.png"
+          "path": "/assets/shop/jangala/mens-oversized-faded-t-shirt-faded-black-front-6b2cca26a439c.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
         },
         {
           "label": "Faded Black / Back",
-          "path": "/assets/shop/jangala/mens-oversized-faded-t-shirt-faded-black-back-6b2cca26a4876.png"
+          "path": "/assets/shop/jangala/mens-oversized-faded-t-shirt-faded-black-back-6b2cca26a4876.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
         }
       ],
       "colourways": [
@@ -1386,8 +1600,17 @@
       "verifiedPublicTitle": "DYZLEXIC - DROP ARM TANK",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-07dc76a2370a.jpeg"
+          "label": "Navy / Front",
+          "path": "/assets/catalogue/square-07dc76a2370a.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/oex2aw5cqexoxqlqafqt26cy-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "213,190,144"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/oex2aw5cqexoxqlqafqt26cy-reverse.png",
+          "label": "Navy / Back",
+          "displayAlpha": true,
+          "displayHalo": "213,188,144"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -1420,8 +1643,17 @@
       "verifiedPublicTitle": "ORIGINAL PIRATE MATERIAL - TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-9c0acbb5cbae.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-9c0acbb5cbae.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/levuhi4epuohyijaavztz5bw-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/levuhi4epuohyijaavztz5bw-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "231,231,231"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -1455,8 +1687,17 @@
       "verifiedPublicTitle": "COUNTERCULTURE - FUCKING BLUDCLART JUNGLE TEKNO! TEE",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-1143d9b8a4fb.jpeg"
+          "label": "Black / Front",
+          "path": "/assets/catalogue/square-1143d9b8a4fb.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/bpur3zrzvjzr2aeo6v67f4zv-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "227,227,227"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/bpur3zrzvjzr2aeo6v67f4zv-reverse.png",
+          "label": "Black / Back",
+          "displayAlpha": true,
+          "displayHalo": "230,230,230"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",
@@ -1491,8 +1732,17 @@
       "verifiedPublicTitle": "COUNTERCULTURE - DUBPLATE STYLE SWEATSHIRT",
       "images": [
         {
-          "label": "Current Square listing image",
-          "path": "/assets/catalogue/square-b5b1c8d13baa.jpeg"
+          "label": "Forest Green / Front",
+          "path": "/assets/catalogue/square-b5b1c8d13baa.jpeg",
+          "displayPath": "/assets/shop/native-2026-12-25/7re7skp7f63e52bkvdfob3zf-cover.png",
+          "displayAlpha": true,
+          "displayHalo": "197,144,213"
+        },
+        {
+          "path": "/assets/shop/native-2026-12-25/7re7skp7f63e52bkvdfob3zf-reverse.png",
+          "label": "Forest Green / Back",
+          "displayAlpha": true,
+          "displayHalo": "198,144,213"
         }
       ],
       "verifiedPhotoSource": "Current public Square product listing",

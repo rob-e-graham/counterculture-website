@@ -118,3 +118,13 @@ footer{color:#b5b7b7;background:var(--bg)}
 @media(prefers-reduced-motion:reduce){.home-merch h1{animation:none}.home-collection-image img{transition:none}}
 @media(max-width:760px){.home-card-title{min-height:2.5em}}
 @media(max-width:360px){.home-card-name{min-height:2.24em}}
+
+/* Catalogue studio: one restrained charcoal surface, silhouette-only opposite-contrast halo. */
+.card-img,.artist .card-img,.home-collection-image,.feature-photo,.merch-stage,.profile-banner,.thumb,.discover-thumb{background:radial-gradient(ellipse at 50% 46%,#323438 0%,#2a2c2f 56%,#242629 100%);}
+img[data-merch-alpha="true"]{filter:drop-shadow(0 0 12px rgba(var(--merch-halo,185,185,185),.22));}
+.merch-stage{position:relative;overflow:hidden;touch-action:pan-y;isolation:isolate}
+.merch-stage .gallery-view{background:transparent;user-select:none;-webkit-user-drag:none}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #707276;background:#1c1d20d9;color:#f4f3ef;width:42px;height:46px;font-size:30px;line-height:1;display:grid;place-items:center;z-index:1;}
+.gallery-nav:disabled{opacity:.34}.gallery-prev{left:8px}.gallery-next{right:8px}.gallery-info{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}.gallery-info p{margin:9px 0 2px}.gallery-available{font-size:12px;margin:2px 0 7px}.thumb{overflow:hidden}.thumb img[data-merch-alpha=true],.discover-thumb img[data-merch-alpha=true]{filter:drop-shadow(0 0 4px rgba(var(--merch-halo,185,185,185),.22))}
+@media(max-width:760px){img[data-merch-alpha="true"]{filter:drop-shadow(0 0 7px rgba(var(--merch-halo,185,185,185),.22));}.gallery-nav{width:42px;height:44px;}}
+@media(max-width:360px){.card h3{font-size:14px;letter-spacing:-.03em;overflow-wrap:break-word}}
