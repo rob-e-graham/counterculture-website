@@ -104,3 +104,8 @@ footer{color:#b5b7b7;background:var(--bg)}
 @media(max-width:760px){.home-masthead{padding:8px 0 10px}.home-masthead .masthead-logo{flex-direction:row;font-size:clamp(20px,7.1vw,40px);gap:8px;letter-spacing:-.07em}.masthead-logo:before{width:56px;height:56px}.masthead-location{display:none}.masthead-links{margin-top:8px}.masthead-links a{min-height:39px;font-size:11px;padding:5px 4px}.home-feature.hero{margin-top:14px;margin-bottom:20px}.home-feature+.section{margin-top:22px}}
 @media(max-width:360px){.home-masthead .masthead-logo{font-size:clamp(20px,6.85vw,27px);gap:7px}.masthead-logo:before{width:50px;height:50px}.masthead-links a{font-size:10.5px;padding:5px 2px}}
 @media(prefers-reduced-motion:reduce){.masthead-links a{transition:none}}
+/* V8 review: smaller spinning dial, side by side with the lead wordmark. */
+.masthead-logo:before{width:clamp(44px,5.3vw,76px);height:clamp(44px,5.3vw,76px)}
+.home-masthead .masthead-logo{gap:clamp(9px,1.4vw,18px)}
+@media(max-width:760px){.masthead-logo:before{width:44px;height:44px}.home-masthead .masthead-logo{gap:8px}}
+@media(max-width:360px){.masthead-logo:before{width:38px;height:38px}.home-masthead .masthead-logo{gap:7px}}
