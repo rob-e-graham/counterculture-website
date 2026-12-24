@@ -1,0 +1,33 @@
+[
+  {
+    "schema": "counterculture.profile/1",
+    "status": "approved",
+    "kind": "artist",
+    "slug": "boom-boom-sound",
+    "title": "Boom Boom Sound",
+    "category": "Sound system",
+    "tagline": "Deep roots. Heavy bass. One love.",
+    "about": "Ben Potma, aka DJ Stomp, represents Boom Boom Sound. This Counterculture collaboration celebrates Jamaican roots, reggae, dub and the crews keeping sound system culture alive.",
+    "links": [{"label": "SoundCloud", "url": "https://soundcloud.com/ben-pot-385190729"}]
+  },
+  {
+    "schema": "counterculture.profile/1",
+    "status": "approved",
+    "kind": "artist",
+    "slug": "stackpackers",
+    "title": "Stackpackers",
+    "category": "Drum & bass duo",
+    "location": "Melbourne",
+    "about": "UK-born and Melbourne-based, Stackpackers move between jump-up, darker drum & bass and liquid. They’re behind Nocturne Ravers and Electropolis Records.",
+    "links": [
+      {"label":"Website","url":"https://stackpackers.com/"},
+      {"label":"SoundCloud","url":"https://soundcloud.com/stackpackers"},
+      {"label":"Instagram","url":"https://instagram.com/stackpackers"},
+      {"label":"Facebook","url":"https://facebook.com/stackpackers"},
+      {"label":"YouTube","url":"https://www.youtube.com/channel/UCDLU5AEO7qqnQXJPHlA9sPQ"},
+      {"label":"TikTok","url":"https://www.tiktok.com/@stackpackers"},
+      {"label":"Spotify","url":"https://open.spotify.com/artist/6oPMjcVt82VYpcntvL2JqZ"},
+      {"label":"Bandcamp","url":"https://stackpackers.bandcamp.com/"}
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+---
+import { type CatalogueEntry } from "../data/catalogue";
+const { entry } = Astro.props as { entry: CatalogueEntry };
+const initial = entry.colours[0];
+---
+<div class="product-gallery" data-gallery data-colours={JSON.stringify(entry.colours)}>
+  <div class="product-image">
+    <img data-product-image src={initial.mockups.front.path} alt={entry.title + " · " + initial.colour + " · front"} width="2000" height="2000" loading="eager" />
+    <span data-view-label class="view-label">{initial.colour} · Front</span>
+  </div>
+  <div class="gallery-views" role="group" aria-label="Product view">
+    <button type="button" data-side="front" aria-pressed="true">Front</button>
+    <button type="button" data-side="back" aria-pressed="false">Back</button>
+  </div>
+  <div class="gallery-variants">
+    <fieldset><legend>Colour</legend>
+      {entry.colours.map((c,i)=><button type="button" data-colour={i} aria-pressed={i===0}>{c.colour}</button>)}
+    </fieldset>
+    <fieldset><legend>Preview size · choose again at Square</legend>
+      <div data-sizes>{initial.sizes.map(s=><button type="button" class="size-pill" data-size={s} aria-pressed="false">{s}</button>)}</div>
+    </fieldset>
+    <p class="variant-note" data-variant-summary role="status" aria-live="polite">{initial.colour}: {initial.sizes.join(", ")}.</p>
+  </div>
+  <noscript><details><summary>View all official product images and listed sizes</summary>{entry.colours.map(c=><figure><figcaption>{c.colour} · {c.sizes.join(", ")}</figcaption><img src={c.mockups.front.path} alt={entry.title+" "+c.colour+" front"} loading="lazy" /><img src={c.mockups.back.path} alt={entry.title+" "+c.colour+" back"} loading="lazy" /></figure>)}</details></noscript>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-gallery]")) {
+    if (root.dataset.ready) continue;
+    root.dataset.ready="1";
+    const colours=JSON.parse(root.dataset.colours!);
+    let index=0; let side:"front"|"back"="front"; let pickedSize="";
+    const img=root.querySelector<HTMLImageElement>("[data-product-image]")!;
+    const base=img.alt.split(" · ")[0];
+    const label=root.querySelector<HTMLElement>("[data-view-label]")!;
+    const sizes=root.querySelector<HTMLElement>("[data-sizes]")!;
+    const summary=root.querySelector<HTMLElement>("[data-variant-summary]")!;
+    const render=()=>{
+      const colour=colours[index]; img.src=colour.mockups[side].path;
+      img.alt=base+" · "+colour.colour+" · "+side;
+      label.textContent=colour.colour+" · "+(side==="front"?"Front":"Back");
+      if(!colour.sizes.includes(pickedSize))pickedSize="";
+      sizes.replaceChildren(...colour.sizes.map((s:string)=>{const p=document.createElement("button");p.type="button";p.className="size-pill";p.dataset.size=s;p.setAttribute("aria-pressed",String(pickedSize===s));p.textContent=s;return p}));
+      summary.textContent=colour.colour+(pickedSize?" · "+pickedSize+" preview selected.":": "+colour.sizes.join(", ")+".")+" Choose size and colour again on Square; final availability is confirmed there.";
+      for(const b of root.querySelectorAll<HTMLButtonElement>("[data-side]"))b.setAttribute("aria-pressed",String(b.dataset.side===side));
+      for(const b of root.querySelectorAll<HTMLButtonElement>("[data-colour]"))b.setAttribute("aria-pressed",String(Number(b.dataset.colour)===index));
+    };
+    sizes.addEventListener("click",e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>("button[data-size]");if(b){pickedSize=b.dataset.size||"";render();sizes.querySelector<HTMLButtonElement>('button[data-size="'+pickedSize+'"]')?.focus()}});
+    for(const b of root.querySelectorAll<HTMLButtonElement>("[data-side]"))b.addEventListener("click",()=>{side=b.dataset.side==="back"?"back":"front";render()});
+    for(const b of root.querySelectorAll<HTMLButtonElement>("[data-colour]"))b.addEventListener("click",()=>{index=Number(b.dataset.colour);render()});
+  }
+</script>
+<style>
+.product-gallery{min-width:0;display:grid;gap:.75rem}
+.product-image{position:relative;overflow:hidden;border-radius:7px;background:#363638;border:1px solid #535358}
+.product-image img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.view-label{position:absolute;bottom:.5rem;left:.5rem;padding:.3rem .6rem;background:#171719;color:#eee;font-size:.75rem;border-radius:3px}
+.gallery-views,.gallery-variants{display:flex;flex-wrap:wrap;gap:.5rem}
+.gallery-views button,.gallery-variants button{min-height:44px;min-width:74px;font-size:.8rem;padding:.4rem .8rem}
+button[aria-pressed="true"]{border-color:var(--acid);color:var(--acid);background:#222}
+.gallery-variants fieldset{border:0;min-width:0;margin:0;padding:0;flex-basis:100%}
+.gallery-variants legend{font-size:.8rem;color:var(--muted);margin:0 0 .4rem}
+[data-sizes]{display:flex;flex-wrap:wrap;gap:.35rem}
+[data-sizes] :global(.size-pill){display:inline-block;padding:.2rem .55rem;border:1px solid var(--line);border-radius:3px;font-size:.8rem;min-width:42px;min-height:44px}
+[data-sizes] :global(.size-pill[aria-pressed="true"]){border-color:var(--acid);color:var(--acid);background:#222}
+.variant-note{font-size:.8rem;color:var(--muted);margin:0;flex-basis:100%}
+</style>

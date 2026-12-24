@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProfileMerch from "./ProfileMerch.astro";
+import { type Profile, productsFor } from "../data/commerce";
+const { profile, preview = false } = Astro.props as { profile: Omit<Profile, "status">; preview?: boolean };
+const items = preview ? [] : productsFor(profile.kind, profile.slug);
+---
+<BaseLayout title={profile.title} description={profile.about || profile.tagline || profile.title}>
+  {preview && <aside class="section" aria-label="Draft status"><strong>Private preview. Not published.</strong></aside>}
+  <section class="page-title">
+    <div>
+      <p class="kicker">{[profile.category || (profile.kind === "client" ? "Client" : "Artist"), profile.location].filter(Boolean).join(" · ")}</p>
+      <h1>{profile.title}</h1>
+      {profile.tagline && <p>{profile.tagline}</p>}
+    </div>
+  </section>
+  {(profile.about || profile.links?.length) && (
+    <section class="section">
+      <article class="system-panel">
+        <h2>About</h2>
+        {profile.about && <p>{profile.about}</p>}
+        {!!profile.links?.length && <div class="link-row">
+          {profile.links.map(({ label, url }) => <a class="text-link profile-link" href={url}>{label}</a>)}
+        </div>}
+      </article>
+    </section>
+  )}
+  <ProfileMerch items={items} />
+</BaseLayout>
+<style>
+  .profile-link { text-transform: capitalize; }
+</style>

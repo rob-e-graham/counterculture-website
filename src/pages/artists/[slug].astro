@@ -1,0 +1,11 @@
+---
+import CommerceProfile from "../../components/CommerceProfile.astro";
+import { isResidentProfile, profiles } from "../../data/commerce";
+
+export function getStaticPaths() {
+  return profiles.filter((profile) => profile.kind === "artist" && !isResidentProfile(profile.slug))
+    .map((profile) => ({ params: { slug: profile.slug }, props: { profile } }));
+}
+const { profile } = Astro.props;
+---
+<CommerceProfile profile={profile} />

@@ -1,0 +1,14 @@
+---
+import { products, productPath, price } from "../data/commerce";
+const { limit = products.length } = Astro.props;
+---
+<div class="shop-grid">
+  {products.slice(0, limit).map((item) => (
+    <a class:list={["shop-card", item.catalogue && "verified-catalogue-card"]} href={productPath(item)}>
+      <img src={item.image} alt="" width="900" height="900" loading="lazy" />
+      <span>{item.title}<br />{price(item.priceAud)} · View on profile →</span>
+    </a>
+  ))}
+</div>
+
+<style>.shop-card img {height:auto;aspect-ratio:1;object-fit:contain}.verified-catalogue-card img {background:#363638}</style>

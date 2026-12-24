@@ -5,6 +5,8 @@ import EpisodeCard from "../../components/EpisodeCard.astro";
 import { djs } from "../../data/djs";
 import { roster } from "../../data/roster";
 import { episodes } from "../../data/episodes";
+import { productsFor } from "../../data/commerce";
+import ProfileMerch from "../../components/ProfileMerch.astro";
 
 export function getStaticPaths() {
   return djs.map((dj) => ({
@@ -39,6 +41,7 @@ const djEpisodes = episodes.filter((episode) => episode.dj === dj.name);
       {upcoming.length ? upcoming.map((show) => <ShowCard show={show} />) : <p>No upcoming shows listed.</p>}
     </div>
   </section>
+  <ProfileMerch items={productsFor("resident", dj.slug)} />
   <section class="section">
     <div class="section-head">
       <h2>Episode Archive</h2>

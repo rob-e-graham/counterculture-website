@@ -1,3 +1,4 @@
+import { catalogueProducts } from "./catalogue";
 export type ShopItem = {
   name: string;
   image: string;
@@ -7,6 +8,7 @@ export type ShopItem = {
 // Artwork pulled from the Counterculture Square store. Images are served
 // locally rather than hotlinked from the store CDN.
 export const shopItems: ShopItem[] = [
+  ...catalogueProducts.map(p => ({ name:p.title, image:p.colours[0].mockups.front.path, href:p.squareUrl })),
   {
     name: "COUNTERCULTURE - MLB DNB TEE",
     image: "/assets/shop/mlb-dnb-tee.jpg",
@@ -46,16 +48,6 @@ export const shopItems: ShopItem[] = [
     name: "DYZLEXIC - DROP ARM TANK",
     image: "/assets/shop/dyzlexic-tank.jpg",
     href: "https://counterculture-store.square.site/product/dyzlexic-drop-arm-tank/OEX2AW5CQEXOXQLQAFQT26CY"
-  },
-  {
-    name: "DJ LICKWEED - HEAVY METAL BASS HEAD VOL.1 TEE",
-    image: "/assets/shop/dj-lickweed-tee.jpg",
-    href: "https://counterculture-store.square.site/product/dj-lickweed-heavy-metal-bass-head-vol-1-tee/54YOOV7WW6O4CTVJSKOSP324"
-  },
-  {
-    name: "DJ LICKWEED - HEAVY METAL BASS HEAD HOODIE",
-    image: "/assets/shop/dj-lickweed-hoodie.jpg",
-    href: "https://counterculture-store.square.site/product/dj-lickweed-heavy-metal-bass-head-hoodie/TKUFYCSLFRTHLFMPKR627QSP"
   },
   {
     name: "DJ TEA MONEY - TEE",

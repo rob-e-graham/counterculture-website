@@ -1,0 +1,19 @@
+{
+  "schema": "counterculture.profile/1",
+  "status": "approved",
+  "kind": "artist",
+  "slug": "dj-lickweed",
+  "title": "DJ Lickweed",
+  "category": "DJ \u00b7 Scratch & bass",
+  "about": "Lickweed: scratch and bass DJ, one of the originals of the Twisted sound.",
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/djlickweed"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://facebook.com/DJLickweed"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+[
+  {
+    "id": "lickweed-heavy-metal-bass-head-tee",
+    "artistSlug": "dj-lickweed",
+    "artistKind": "artist",
+    "title": "LICKWEED - HEAVY METAL BASS HEAD VOL.1 TEE",
+    "description": "Lickweed x Counterculture. Heavy Metal Bass Head Vol.1, with front and back prints on an AS Colour Staple Tee (5001).",
+    "priceAud": 59,
+    "currency": "AUD",
+    "squareItemId": "JGI3DV5J5P6NDZT5DAX4ADRQ",
+    "squareUrl": "https://counterculture-store.square.site/product/lickweed-x-counterculture-heavy-metal-bass-head-vol-1/JGI3DV5J5P6NDZT5DAX4ADRQ",
+    "availability": "listed-on-square",
+    "checkoutProvider": "square",
+    "verifiedAt": "2026-12-24",
+    "garment": "AS Colour 5001",
+    "schema": "counterculture.public-catalogue/1",
+    "colours": [
+      {
+        "colour": "Black",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/lickweed/mens-staple-t-shirt-black-front-6b2cbbc557cc3.png"
+          },
+          "back": {
+            "path": "/assets/shop/lickweed/mens-staple-t-shirt-black-back-6b2cbbc558071.png"
+          }
+        }
+      },
+      {
+        "colour": "Army",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/lickweed/mens-staple-t-shirt-army-front-6b2cbbc557b8e.png"
+          },
+          "back": {
+            "path": "/assets/shop/lickweed/mens-staple-t-shirt-army-back-6b2cbbc558038.png"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lickweed-heavy-metal-bass-head-hoodie",
+    "artistSlug": "dj-lickweed",
+    "artistKind": "artist",
+    "title": "LICKWEED - HEAVY METAL BASS HEAD OVERSIZED HOODIE",
+    "description": "Lickweed x Counterculture. Heavy Metal Bass Head, with front and back prints on an AS Colour Relax Hoodie (5161).",
+    "priceAud": 99,
+    "currency": "AUD",
+    "squareItemId": "33T5YEVJ6P7LDA7CHXBJOM6N",
+    "squareUrl": "https://counterculture-store.square.site/product/lickweed-x-counterculture-oversized-hoodie/33T5YEVJ6P7LDA7CHXBJOM6N",
+    "availability": "listed-on-square",
+    "checkoutProvider": "square",
+    "verifiedAt": "2026-12-24",
+    "garment": "AS Colour 5161",
+    "schema": "counterculture.public-catalogue/1",
+    "colours": [
+      {
+        "colour": "Black",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/lickweed/unisex-relax-hoodie-black-front-6b2cbbd2093c5.png"
+          },
+          "back": {
+            "path": "/assets/shop/lickweed/unisex-relax-hoodie-black-back-6b2cbbd209848.png"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "jangala-faded-tee",
+    "artistSlug": "jangala",
+    "artistKind": "resident",
+    "title": "JANGALA - OVERSIZED FADED TEE",
+    "description": "Jangala x Counterculture. Red and orange flame lettering with leopard spots on the front, and the full record design on the back, printed on an AS Colour Oversized Faded Tee (5082).",
+    "priceAud": 69,
+    "currency": "AUD",
+    "squareItemId": "QPXW5KGACQRD2HO6VD3XRAYV",
+    "squareUrl": "https://counterculture-store.square.site/product/jangala-x-counterculture/QPXW5KGACQRD2HO6VD3XRAYV",
+    "availability": "listed-on-square",
+    "checkoutProvider": "square",
+    "verifiedAt": "2026-12-24",
+    "garment": "AS Colour 5082",
+    "schema": "counterculture.public-catalogue/1",
+    "colours": [
+      {
+        "colour": "Faded Black",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/jangala/mens-oversized-faded-t-shirt-faded-black-front-6b2cca26a439c.png"
+          },
+          "back": {
+            "path": "/assets/shop/jangala/mens-oversized-faded-t-shirt-faded-black-back-6b2cca26a4876.png"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "stackpackers-tee",
+    "artistSlug": "stackpackers",
+    "artistKind": "artist",
+    "title": "Stackpackers \u00d7 Counterculture Tee",
+    "description": "Stackpackers chest logo and full metallic Counterculture dial back print on an AS Colour Staple Tee (5001).",
+    "priceAud": 59,
+    "currency": "AUD",
+    "squareItemId": "KW4BUZXI6MHT23HFGAFB4N72",
+    "squareUrl": "https://counterculture-store.square.site/product/stackpackers-x-counterculture/KW4BUZXI6MHT23HFGAFB4N72",
+    "availability": "listed-on-square",
+    "checkoutProvider": "square",
+    "verifiedAt": "2026-12-24",
+    "garment": "AS Colour 5001",
+    "schema": "counterculture.public-catalogue/1",
+    "colours": [
+      {
+        "colour": "Navy",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/stackpackers/mens-staple-t-shirt-navy-front-6b2cca8b41805.png"
+          },
+          "back": {
+            "path": "/assets/shop/stackpackers/mens-staple-t-shirt-navy-back-6b2cca8b4199e.png"
+          }
+        }
+      },
+      {
+        "colour": "Charcoal",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/stackpackers/mens-staple-t-shirt-charcoal-front-6b2cca8b416db.png"
+          },
+          "back": {
+            "path": "/assets/shop/stackpackers/mens-staple-t-shirt-charcoal-back-6b2cca8b4196a.png"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "boom-boom-sound-tee",
+    "artistSlug": "boom-boom-sound",
+    "artistKind": "artist",
+    "title": "Boom Boom Sound \u00d7 Counterculture Tee",
+    "description": "A Boom Boom Sound chest logo and a full-colour sound system back print, inspired by vintage Jamaican record labels. Printed on an AS Colour Staple Tee (5001).",
+    "priceAud": 59,
+    "currency": "AUD",
+    "squareItemId": "SV6FLAQS62URLJXM4N2XTMOU",
+    "squareUrl": "https://counterculture-store.square.site/product/boom-boom-sound-x-counterculture/SV6FLAQS62URLJXM4N2XTMOU",
+    "availability": "listed-on-square",
+    "checkoutProvider": "square",
+    "verifiedAt": "2026-12-24",
+    "garment": "AS Colour 5001",
+    "schema": "counterculture.public-catalogue/1",
+    "colours": [
+      {
+        "colour": "Black",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/boom-boom/mens-staple-t-shirt-black-front-6b2ccafed6f84.png"
+          },
+          "back": {
+            "path": "/assets/shop/boom-boom/mens-staple-t-shirt-black-back-6b2ccafed70f5.png"
+          }
+        }
+      },
+      {
+        "colour": "Army",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/boom-boom/mens-staple-t-shirt-army-front-6b2ccafed6e83.png"
+          },
+          "back": {
+            "path": "/assets/shop/boom-boom/mens-staple-t-shirt-army-back-6b2ccafed70c3.png"
+          }
+        }
+      },
+      {
+        "colour": "Charcoal",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "mockups": {
+          "front": {
+            "path": "/assets/shop/boom-boom/mens-staple-t-shirt-charcoal-front-6b2ccafed6fb6.png"
+          },
+          "back": {
+            "path": "/assets/shop/boom-boom/mens-staple-t-shirt-charcoal-back-6b2ccafed7119.png"
+          }
+        }
+      }
+    ]
+  }
+]
