@@ -36,7 +36,7 @@
     const img=picture(f,p.title,index,home);
     if(!back)return '<a class="'+klass+'" href="'+href+'">'+img+'</a>';
     const b=descriptor(back,home),data=esc(JSON.stringify({front:f,back:b,title:p.title}));
-    return '<div class="merch-card-stage"  '+(p.conceptOnly?'data-concept-photo="true"':'')+' data-merch-card data-card-views="'+data+'" data-card-side="front" data-card-manual="front"><a class="'+klass+' merch-card-link" data-card-image href="'+href+'" aria-label="'+esc("View product: "+p.title)+'">'+img+'</a><button type="button" class="merch-side-toggle" data-card-toggle aria-label="'+esc("Show back of "+p.title)+'" aria-pressed="false"><span aria-hidden="true">↔</span> Back</button></div>';
+    return '<div class="merch-card-stage"  '+(p.conceptOnly&&!p.images[0]?.displayAlpha?'data-concept-photo="true"':'')+' data-merch-card data-card-views="'+data+'" data-card-side="front" data-card-manual="front"><a class="'+klass+' merch-card-link" data-card-image href="'+href+'" aria-label="'+esc("View product: "+p.title)+'">'+img+'</a><button type="button" class="merch-side-toggle" data-card-toggle aria-label="'+esc("Show back of "+p.title)+'" aria-pressed="false"><span aria-hidden="true">↔</span> Back</button></div>';
   }
   const main=document.getElementById("main");
   if(!main)return;

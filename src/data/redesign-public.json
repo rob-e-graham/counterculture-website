@@ -1803,16 +1803,20 @@
       "images": [
         {
           "label": "Black / Front",
-          "path": "/assets/shop/nocturne-concept-f-2026-12-26/front.png"
+          "path": "/assets/shop/nocturne-concept-g-flat-2026-12-26/front.png",
+          "displayAlpha": true,
+          "displayHalo": "226,226,226"
         },
         {
           "label": "Black / Back",
-          "path": "/assets/shop/nocturne-concept-f-2026-12-26/back.png"
+          "path": "/assets/shop/nocturne-concept-g-flat-2026-12-26/back.png",
+          "displayAlpha": true,
+          "displayHalo": "226,226,226"
         }
       ],
       "garment": "AS Colour 5001 concept",
       "description": "Proposed monochrome collaboration on a black regular-fit tee. The front carries the Nocturne emblem; the back combines the recovered bat artwork with a centrally placed crescent and shaded Counterculture dial. Final creator approval and print-ready artwork are pending.",
-      "verifiedPhotoSource": "Design concept on a manufacturer garment photograph; not a Printful production proof.",
+      "verifiedPhotoSource": "Design concept on official AS Colour 5001 flat garment photography; not a Printful production proof.",
       "optionsNote": "Design concept only. Garment production, final artwork approval, availability, retail price and delivery are not yet confirmed."
     }
   ],
