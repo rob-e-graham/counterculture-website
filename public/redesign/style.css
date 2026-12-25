@@ -154,3 +154,18 @@ img[data-merch-alpha="true"]{filter:drop-shadow(0 0 12px rgba(var(--merch-halo,1
 /* Gradient text must include descenders: preserve the exact font and sheen. */
 .profilehero h1{line-height:1.14;padding-block:0 .065em}
 main[data-route^="artist/"] .section-head h2,main[data-route^="artist/"] .personal-banner h3{line-height:1.14;padding-block:0 .065em}
+
+/* One radio destination, two compact views; all deep links remain usable. */
+.masthead-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.masthead-links a{min-height:44px;font-size:13px;white-space:nowrap}
+.radio-hub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #4a5051;background:#161919;margin:14px 0 0;max-width:680px}
+.radio-hub-tabs button{display:flex;min-height:64px;min-width:0;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:3px;padding:10px 14px;color:#bec6c7;background:transparent;border:0;border-bottom:2px solid transparent}
+.radio-hub-tabs button:first-child{border-right:1px solid #4a5051}
+.radio-hub-tabs button[aria-pressed=true]{background:#282d2e;color:#f3f5f4;border-bottom-color:#b6d1ce}
+.radio-hub-tabs strong{font-size:clamp(13px,1.7vw,17px);line-height:1.16}
+.radio-hub-tabs small{font-size:11px;line-height:1.25;color:#aebcbb}
+.radio-hub-tabs button:focus-visible{outline:2px solid #c7e0df;outline-offset:-4px}
+.radio-hub-panel[hidden]{display:none!important}
+.radio-hub-directory{margin-top:8px}
+.radio-hub-directory .directory-tabs .button{min-height:44px}
+@media(max-width:360px){.radio-hub-tabs button{padding:8px 10px}.radio-hub-tabs strong{font-size:13px}.radio-hub-tabs small{font-size:10px}}
