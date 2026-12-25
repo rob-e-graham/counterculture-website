@@ -5,6 +5,9 @@ import { episodes } from "../data/episodes";
 import { roster } from "../data/roster";
 
 import { siteSettings } from "../data/site";
+
+// Roster-only suggestions for confirmed residents whose profile pages are not published.
+const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", "Switchstate"])];
 ---
 
 <BaseLayout title="Crew Tools" noindex={true}>
@@ -136,7 +139,7 @@ import { siteSettings } from "../data/site";
             </label>
           </div>
           <datalist id="resident-list">
-            {djs.map((dj) => <option value={dj.name} />)}
+            {rosterResidentNames.map((name) => <option value={name} />)}
           </datalist>
           <div class="button-row">
             <button class="button primary" type="submit">Save slot</button>
