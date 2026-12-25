@@ -1,0 +1,31 @@
+---
+// Retired shared URL: static-client redirect works on both existing static hosts.
+// No former product listing, price, images, or checkout controls remain.
+const path = "/products/resolution-in-music-black-staple-tee/";
+const canonical = "https://counterculture.vip" + path;
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resolution in Music tee | Counterculture</title>
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content="noindex,follow" />
+  <meta http-equiv="refresh" content={`0;url=${path}`} />
+  <link rel="icon" href="/favicon.svg" />
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #151717; color: #f1f2f1; font-family: system-ui,sans-serif; padding: 24px; }
+    main { max-width: 32rem; margin: 15vh auto 0; }
+    a { color: #d9e1e0; text-underline-offset: .25em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Resolution in Music</h1>
+  <p>This merchandise page has moved.</p>
+  <a href={path}>View the black Resolution tee</a>
+</main>
+</body>
+</html>
