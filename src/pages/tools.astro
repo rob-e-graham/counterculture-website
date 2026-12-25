@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { djs } from "../data/djs";
+import { djs, legacyDjNames } from "../data/djs";
 import { episodes } from "../data/episodes";
 import { roster } from "../data/roster";
 
 import { siteSettings } from "../data/site";
 
 // Roster-only suggestions for confirmed residents whose profile pages are not published.
-const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", "Switchstate"])];
+const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyDjNames, "CTOAFN", "Switchstate"])];
 ---
 
 <BaseLayout title="Crew Tools" noindex={true}>
@@ -180,8 +180,8 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", 
           </label>
         </div>
         <label>
-          Short bio
-          <textarea name="bio" rows="5" maxlength="420" required placeholder="Simple, honest, 2-4 sentences."></textarea>
+          Biography
+          <textarea name="bio" rows="8" maxlength="2500" required placeholder="Accurate, source-backed artist biography."></textarea>
         </label>
         <div class="form-pair">
           <label>
@@ -211,7 +211,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", 
       <img id="bio-preview-image" src="/assets/counterculture-poster.png" alt="" />
       <h2 id="bio-preview-name">Artist Name</h2>
       <p id="bio-preview-role">Role</p>
-      <p id="bio-preview-copy">Short bio preview will appear here.</p>
+      <p id="bio-preview-copy">Biography preview will appear here.</p>
     </article>
   </section>
 
@@ -742,7 +742,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", 
       const data = getFormData(bioForm);
       document.querySelector("#bio-preview-name").textContent = data.artist || "Artist Name";
       document.querySelector("#bio-preview-role").textContent = data.role || "Role";
-      document.querySelector("#bio-preview-copy").textContent = data.bio || "Short bio preview will appear here.";
+      document.querySelector("#bio-preview-copy").textContent = data.bio || "Biography preview will appear here.";
     };
 
     const escapeIcs = value => String(value ?? "").replaceAll("\\","\\\\").replaceAll("\r","").replaceAll("\n","\\n").replaceAll(";","\\;").replaceAll(",","\\,");
@@ -912,7 +912,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", 
       delete data.newArtist;
       // One bio per artist: saving again replaces rather than stacking.
       state.bios = state.bios.filter(
-        (b) => String(b.artist || "").toLowerCase() !== artist.toLowerCase()
+        (b) => canonicalBioName(b.artist) !== canonicalBioName(artist)
       );
       state.bios.unshift(data);
       const persisted = writeArray(biosKey, state.bios);
@@ -983,6 +983,10 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", 
     // Picking an existing resident loads their current bio so it is edited
     // rather than replaced blind, and guarantees the name matches on publish.
     const bioArtist = document.querySelector("#bio-artist");
+    const canonicalBioName = (value) => {
+      const name = String(value || "").trim().toLowerCase();
+      return name === "wasp" ? "mc wasp" : name === "manaki" ? "mc manaki" : name;
+    };
     const newNameWrap = document.querySelector("#bio-newname-wrap");
 
     bioArtist.addEventListener("change", () => {
@@ -997,7 +1001,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", 
       }
       const existing = (Array.isArray(siteDjs) ? siteDjs : []).find((d) => d.name === val);
       const draft = state.bios.find(
-        (b) => String(b.artist || "").toLowerCase() === val.toLowerCase()
+        (b) => canonicalBioName(b.artist) === canonicalBioName(val)
       );
       const src = draft || existing;
       if (!src) return;
@@ -1010,7 +1014,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), "CTOAFN", 
     });
 
     document.querySelector("#publish-bios").addEventListener("click", async () => {
-      const norm = (v) => String(v || "").trim().toLowerCase();
+      const norm = canonicalBioName;
       const merged = (Array.isArray(siteDjs) ? siteDjs : []).map((d) => {
         const edit = state.bios.find((b) => norm(b.artist) === norm(d.name));
         if (!edit) return d;
@@ -1068,9 +1072,9 @@ ${merged.map(entry).join(",\n")}
         await navigator.clipboard.writeText(text);
         publishStatus.innerHTML =
           `Saved bios for ${merged.length} residents as djs-data.ts and copied to your clipboard. ` +
-          `Send this file to the owner for review and publishing.`;
+          `Send this draft to the owner to review against the canonical artist registry before publishing.`;
       } catch (e) {
-        publishStatus.textContent = `Exported djs-data.ts for ${merged.length} residents.`;
+        publishStatus.textContent = `Exported djs-data.ts for owner review against the canonical artist registry (${merged.length} residents).`;
       }
     });
 
