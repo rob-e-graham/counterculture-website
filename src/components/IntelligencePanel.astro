@@ -1,0 +1,51 @@
+<section class="intel" aria-labelledby="intel-heading">
+  <div class="intro"><p class="eyebrow">DEVICE-LOCAL · CATALOGUE HELP</p><h2 id="intel-heading">Find artists, music, merch & events.</h2><p>Ask about artists, radio, merch, gigs, creator access or delivery. Answers come from the site's current public catalogue and verified links. No model call, account, saved history or personal details needed.</p></div>
+  <form id="intel-form" autocomplete="off">
+    <label for="intel-q">What are you looking for?</label>
+    <div class="inputrow"><input id="intel-q" type="search" maxlength="240" placeholder="Try Lickweed hoodie or jungle radio in Melbourne" required /><button class="button primary" type="submit">Find answers <span aria-hidden="true">↗</span></button></div>
+    <div class="chips" aria-label="Example questions"><button type="button" data-query="Lickweed black hoodie">Lickweed hoodie</button><button type="button" data-query="Jungle radio in Melbourne">Jungle radio</button><button type="button" data-query="Upcoming DNB events in Melbourne">Melbourne gigs</button><button type="button" data-query="How much does postage cost?">Postage</button><button type="button" data-query="How do I sell my music?">Artist access</button><button type="button" data-query="Where can I donate?">Donate</button></div>
+  </form>
+  <p class="privacy-note">Your question stays in this tab. This is local catalogue search and guidance, not a live LLM or a shipping calculator.</p>
+  <div id="intel-status" role="status" aria-live="polite"></div>
+  <section id="intel-results" tabindex="-1" aria-labelledby="results-heading"><h3 id="results-heading">Start with a question</h3><p>Explore what is actually on Counterculture today, rather than a generic answer from the web.</p><p class="source-line">Answers are based on the currently published catalogue snapshot.</p></section>
+  <noscript><p>JavaScript is needed for local search. You can still open <a href="/discover/">Discover</a>, <a href="/shop/">Merch</a> or <a href="/events/">Events</a>.</p></noscript>
+</section>
+<style>
+.intel{max-width:960px;margin:0 auto 40px}
+.intro h2{font-size:clamp(27px,4vw,44px);letter-spacing:-.045em;line-height:1.08;margin:0 0 10px;color:#f2f4f3}
+.intro p{max-width:790px;line-height:1.55;color:#c3c8c7}
+#intel-form{border:1px solid #4b5050;background:#202424;padding:clamp(15px,3vw,26px);margin-top:22px}
+#intel-form label{display:block;color:#ecf0ee;font-size:14px;font-weight:650;margin:0 0 9px}
+.inputrow{display:flex;gap:9px}
+.inputrow input{min-width:0;flex:1;background:#101414;border:1px solid #697071;color:#f5f5f3;padding:12px;font-size:16px}
+.inputrow .button{min-height:49px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
+.chips button{font-size:13px;background:#292e2e;color:#dbe1df;border:1px solid #585e5e;min-height:40px;padding:7px 12px;text-align:left}
+.chips button:hover{background:#414849}
+.privacy-note,.source-line{color:#bfc8c6;font-size:12px;line-height:1.45}
+#intel-results{border-top:1px solid #505555;margin-top:20px;padding-top:20px;outline:none}
+#intel-results h3{font-size:clamp(24px,3vw,33px);letter-spacing:-.04em;margin:0 0 10px}
+#intel-results p{max-width:780px;color:#d1d5d4;line-height:1.55}
+:global(.intel-links){display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+:global(.intel-links a){border:1px solid #687171;padding:10px 13px;min-height:44px;color:#eff2ef;font-size:14px;max-width:100%;overflow-wrap:anywhere}
+:global(.intel-item){border-bottom:1px solid #454b4b;padding:14px 0;display:grid;gap:4px}
+:global(.intel-item a){text-decoration:underline;text-underline-offset:3px;color:#e3eeed;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+:global(.intel-item small){color:#b9c2c0;overflow-wrap:anywhere}
+:global(.intel-tag){font-size:11px;letter-spacing:.10em;font-weight:650;color:#cbd5d2;text-transform:uppercase}
+:global(.intel-source){font-size:12px!important;font-weight:400!important}
+:global(.intel-note){padding:12px 15px;border-left:2px solid #aabbb9;background:#202424;color:#d4dfdc!important}
+#intel-form :focus-visible,:global(.intel-links a:focus-visible),:global(.intel-item a:focus-visible){outline:2px solid #b7e0d5;outline-offset:3px}
+@media(max-width:520px){.inputrow{display:grid;grid-template-columns:1fr}.inputrow .button{justify-content:center;width:100%}.chips button{max-width:100%}.intel{margin-bottom:22px}}
+</style>
+<script>
+import {answer} from "../lib/intelligence.mjs";
+const form=document.querySelector("#intel-form") as HTMLFormElement|null;
+const input=document.querySelector("#intel-q") as HTMLInputElement|null;
+const section=document.querySelector("#intel-results") as HTMLElement|null;
+const status=document.querySelector("#intel-status") as HTMLElement|null;
+function el(tag:string,txt:string,cls?:string){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
+function link(row:any,css=""){const a=document.createElement("a");a.textContent=row.label||row.title;a.href=row.url;if(row.external){a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",a.textContent+" (opens external site in a new tab)")}if(css)a.className=css;return a}
+function run(){if(!input||!section||!status)return;const d=(window as any).CC,dir=(window as any).CCDirectory;if(!d||!dir){status.textContent="Catalogue not ready. Refresh this local preview, or use Discover.";return}const a=answer(input.value,d,dir);const h=el("h3",a.title);h.id="results-heading";section.replaceChildren(h,el("p",a.text));if(a.links.length){const nav=el("div","","intel-links");a.links.forEach((r:any)=>nav.append(link(r)));section.append(nav)}a.matches.forEach((r:any)=>{const card=el("article","","intel-item");card.append(el("span",r.type,"intel-tag"),link(r),el("small",r.subtitle||""),el("small",r.reason+" · "+r.provenance));if(r.source&&/^https:\/\//i.test(r.source)&&r.source!==r.url)card.append(link({label:"Source / provenance",url:r.source,external:true},"intel-source"));section.append(card)});if(a.note)section.append(el("p",a.note,"intel-note"));status.textContent=(a.matches.length===1?"1 matching entry. ":a.matches.length+" matching entries. ")+a.title;section.focus({preventScroll:true});section.scrollIntoView({block:"nearest",behavior:"instant"})}
+form?.addEventListener("submit",e=>{e.preventDefault();run()});
+form?.querySelectorAll<HTMLButtonElement>("[data-query]").forEach(b=>b.addEventListener("click",()=>{if(input){input.value=b.dataset.query||"";run()}}));
+</script>
