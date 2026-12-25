@@ -12,3 +12,7 @@
 .merch-side-toggle[aria-pressed=true]::before{background:rgba(51,54,56,.87)}
 @media(min-width:761px){.merch-side-toggle{right:5px;bottom:5px}}
 @media(prefers-reduced-motion:reduce){.merch-side-toggle::before{transition:none}}
+
+/* Unaltered model-worn concept photographs in the existing dark gallery frame. */
+[data-concept-photo="true"] .merch-card-link,[data-concept-photo="true"].merch-stage,[data-concept-photo="true"].profile-banner{background:radial-gradient(ellipse at center,#424448,#222529);box-shadow:inset 0 0 0 1px #44484b;padding:clamp(5px,1.1vw,13px)}
+[data-concept-photo="true"] .merch-card-link img,[data-concept-photo="true"].merch-stage .gallery-view,[data-concept-photo="true"].profile-banner img{object-fit:contain;max-width:100%;background:#303236;border-radius:2px}

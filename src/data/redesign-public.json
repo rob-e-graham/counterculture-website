@@ -1791,6 +1791,29 @@
       "verifiedPhotoSource": "Official Printful garment mockups; artist design approved",
       "optionsNote": "Black. Template sizes S, M, L, XL, 2XL, 3XL. Australian supplier stock confirmed at last check; intended AU/NZ delivery only. Final variant stock, actual postage and delivery estimate will be confirmed before checkout.",
       "price": "59"
+    },
+    {
+      "id": "nocturne-ravers-moon-dial-tee-concept",
+      "title": "NOCTURNE RAVERS X COUNTERCULTURE - Moon Dial Tee Concept",
+      "availability": "coming-soon",
+      "conceptOnly": true,
+      "owner": "nocturne-ravers",
+      "ownerName": "Nocturne Ravers",
+      "kind": "Event crew",
+      "images": [
+        {
+          "label": "Black / Front",
+          "path": "/assets/shop/nocturne-concept-f-2026-12-26/front.png"
+        },
+        {
+          "label": "Black / Back",
+          "path": "/assets/shop/nocturne-concept-f-2026-12-26/back.png"
+        }
+      ],
+      "garment": "AS Colour 5001 concept",
+      "description": "Proposed monochrome collaboration on a black regular-fit tee. The front carries the Nocturne emblem; the back combines the recovered bat artwork with a centrally placed crescent and shaded Counterculture dial. Final creator approval and print-ready artwork are pending.",
+      "verifiedPhotoSource": "Design concept on a manufacturer garment photograph; not a Printful production proof.",
+      "optionsNote": "Design concept only. Garment production, final artwork approval, availability, retail price and delivery are not yet confirmed."
     }
   ],
   "artists": [
@@ -2741,6 +2764,35 @@
       "profileType": "artist",
       "bioSources": [
         "https://www.instagram.com/resolution.in.music/"
+      ]
+    },
+    {
+      "slug": "nocturne-ravers",
+      "name": "Nocturne Ravers",
+      "kind": "Event crew",
+      "products": [
+        "nocturne-ravers-moon-dial-tee-concept"
+      ],
+      "category": "Melbourne drum & bass event crew",
+      "location": "Melbourne / Naarm",
+      "bio": "Nocturne Ravers is a Melbourne drum & bass event brand founded by Stackpackers. It began with heavier D&B club nights and developed into themed parties, boat events and shows with visiting international and interstate headliners. Electropolis began as a themed Nocturne event series before becoming a separate label. The merchandise shown is a design concept; final artwork approval and production are pending.",
+      "links": [
+        {
+          "label": "Official website",
+          "url": "https://nocturneravers.com/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/nocturneravers/"
+        }
+      ],
+      "path": "/artists/nocturne-ravers/",
+      "resident": false,
+      "episodes": [],
+      "profileType": "creator",
+      "bioSources": [
+        "https://stackpackers.com/",
+        "https://electropolisrecords.com/"
       ]
     }
   ],
