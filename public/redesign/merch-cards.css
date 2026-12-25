@@ -1,11 +1,14 @@
-/* Existing product art is unchanged. A front/back card adds only a compact control. */
+/* Verified front/back art and gestures unchanged; restrained corner pill within a 44px target. */
 .merch-card-stage{position:relative;min-width:0}
 .merch-card-stage .merch-card-link{touch-action:pan-y pinch-zoom;user-select:none}
 .merch-card-stage .merch-card-link picture{display:block;width:100%;height:100%}
 .merch-card-stage img{pointer-events:none}
-.merch-side-toggle{position:absolute;right:4px;bottom:4px;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 8px;border:1px solid #74777a;border-radius:4px;color:#f3f4f3;background:rgba(28,30,31,.9);font-size:11px;font-weight:650;line-height:1;z-index:2}
-.merch-side-toggle:hover,.merch-side-toggle:focus-visible{background:#404346;border-color:#e1e3e2}
-.merch-side-toggle:focus-visible{outline:2px solid #f4f5f5;outline-offset:2px}
-.merch-side-toggle[aria-pressed=true]{color:#fff;border-color:#bdc3c2}
-.merch-side-toggle span{font-size:15px}
-@media(min-width:761px){.merch-side-toggle{min-height:32px;min-width:56px;right:6px;bottom:6px;font-size:12px}}
+.merch-side-toggle{position:absolute;right:2px;bottom:2px;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:58px;height:44px;min-width:44px;min-height:44px;padding:0 4px;border:0;border-radius:12px;color:#e2e4e4;background:transparent;font-size:10px;font-weight:600;line-height:1;z-index:2;isolation:isolate;cursor:pointer;box-shadow:none}
+.merch-side-toggle::before{content:"";position:absolute;z-index:-1;inset:12px 3px;border-radius:12px;background:rgba(27,29,30,.72);box-shadow:0 1px 3px rgba(0,0,0,.18);transition:background 120ms ease,color 120ms ease}
+.merch-side-toggle span{font-size:12px;line-height:1;opacity:.9}
+.merch-side-toggle:hover::before,.merch-side-toggle:focus-visible::before{background:rgba(67,70,72,.92)}
+.merch-side-toggle:hover,.merch-side-toggle:focus-visible{color:#fff}
+.merch-side-toggle:focus-visible{outline:2px solid #e7e9e9;outline-offset:-2px}
+.merch-side-toggle[aria-pressed=true]::before{background:rgba(51,54,56,.87)}
+@media(min-width:761px){.merch-side-toggle{right:5px;bottom:5px}}
+@media(prefers-reduced-motion:reduce){.merch-side-toggle::before{transition:none}}
