@@ -1766,6 +1766,33 @@
       ]
     },
     {
+      "id": "resolution-in-music-black-staple-tee",
+      "title": "RESOLUTION IN MUSIC X COUNTERCULTURE - Black Staple Tee",
+      "availability": "coming-soon",
+      "owner": "resolution-in-music",
+      "ownerName": "Resolution in Music",
+      "kind": "Artist",
+      "images": [
+        {
+          "label": "Black / Front",
+          "path": "/assets/shop/resolution-black-2026-12-26/front.png",
+          "displayAlpha": true,
+          "displayHalo": "226,226,226"
+        },
+        {
+          "label": "Black / Back",
+          "path": "/assets/shop/resolution-black-2026-12-26/back.png",
+          "displayAlpha": true,
+          "displayHalo": "226,226,226"
+        }
+      ],
+      "garment": "AS Colour 5001",
+      "description": "Regular-fit black AS Colour 5001 Staple Tee, 100% combed cotton (150 gsm), pre-shrunk. Small record-inspired chest mark, large globe design on the back and subtle tonal Counterculture branding.",
+      "verifiedPhotoSource": "Official Printful garment mockups; artist design approved",
+      "optionsNote": "Black. Template sizes S, M, L, XL, 2XL, 3XL. Australian supplier stock confirmed at last check; intended AU/NZ delivery only. Final variant stock, actual postage and delivery estimate will be confirmed before checkout.",
+      "price": "59"
+    },
+    {
       "id": "resolution-in-music-oversized-tee",
       "title": "RESOLUTION IN MUSIC X COUNTERCULTURE - Oversized Faded Tee",
       "availability": "coming-soon",
@@ -2725,6 +2752,7 @@
       "name": "Resolution in Music",
       "kind": "Artist",
       "products": [
+        "resolution-in-music-black-staple-tee",
         "resolution-in-music-oversized-tee"
       ],
       "category": "Merch collaboration",
@@ -4122,6 +4150,7 @@
       "SV6FLAQS62URLJXM4N2XTMOU",
       "KW4BUZXI6MHT23HFGAFB4N72",
       "QPXW5KGACQRD2HO6VD3XRAYV",
+      "resolution-in-music-black-staple-tee",
       "resolution-in-music-oversized-tee"
     ]
   },
