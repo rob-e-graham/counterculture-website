@@ -169,3 +169,5 @@ main[data-route^="artist/"] .section-head h2,main[data-route^="artist/"] .person
 .radio-hub-directory{margin-top:8px}
 .radio-hub-directory .directory-tabs .button{min-height:44px}
 @media(max-width:360px){.radio-hub-tabs button{padding:8px 10px}.radio-hub-tabs strong{font-size:13px}.radio-hub-tabs small{font-size:10px}}
+
+@media(min-width:761px){.home-collection-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}

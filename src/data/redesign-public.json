@@ -1764,6 +1764,33 @@
         "A$89.00",
         "A$89.00"
       ]
+    },
+    {
+      "id": "resolution-in-music-oversized-tee",
+      "title": "RESOLUTION IN MUSIC X COUNTERCULTURE - Oversized Faded Tee",
+      "availability": "coming-soon",
+      "owner": "resolution-in-music",
+      "ownerName": "Resolution in Music",
+      "kind": "Artist",
+      "images": [
+        {
+          "label": "Faded Black / Front",
+          "path": "/assets/shop/resolution-2026-12-26/front.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
+        },
+        {
+          "label": "Faded Black / Back",
+          "path": "/assets/shop/resolution-2026-12-26/back.png",
+          "displayAlpha": true,
+          "displayHalo": "189,189,189"
+        }
+      ],
+      "garment": "AS Colour 5082",
+      "description": "Oversized faded black AS Colour 5082 tee, 100% carded cotton (240 gsm), garment-dyed with a boxy fit and dropped shoulders. A small chest mark, large globe design on the back and subtle tonal Counterculture branding.",
+      "verifiedPhotoSource": "Official Printful garment mockups; artist design approved",
+      "optionsNote": "Faded Black. Template sizes S, M, L, XL, 2XL, 3XL. International fulfilment; final stock, delivery estimate and actual postage will be confirmed before checkout.",
+      "price": "69"
     }
   ],
   "artists": [
@@ -2691,6 +2718,29 @@
           "episodeSlug": "counter-culture-11-nov-2023",
           "source": "https://kissfm.com.au/kiss-fm-news/mc-manaki-guest-mix-counterculture-sat-12pm"
         }
+      ]
+    },
+    {
+      "slug": "resolution-in-music",
+      "name": "Resolution in Music",
+      "kind": "Artist",
+      "products": [
+        "resolution-in-music-oversized-tee"
+      ],
+      "category": "Merch collaboration",
+      "bio": "Resolution in Music joins Counterculture with a new merchandise collaboration. The shirt pairs the project’s record-inspired mark on the chest with a large globe graphic on the back. Follow the official artist profile for further updates.",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/resolution.in.music/"
+        }
+      ],
+      "path": "/artists/resolution-in-music/",
+      "resident": false,
+      "episodes": [],
+      "profileType": "artist",
+      "bioSources": [
+        "https://www.instagram.com/resolution.in.music/"
       ]
     }
   ],
@@ -4063,14 +4113,16 @@
       "stackpackers",
       "dj-lickweed",
       "jangala",
-      "boom-boom-sound"
+      "boom-boom-sound",
+      "resolution-in-music"
     ],
     "products": [
       "JGI3DV5J5P6NDZT5DAX4ADRQ",
       "33T5YEVJ6P7LDA7CHXBJOM6N",
       "SV6FLAQS62URLJXM4N2XTMOU",
       "KW4BUZXI6MHT23HFGAFB4N72",
-      "QPXW5KGACQRD2HO6VD3XRAYV"
+      "QPXW5KGACQRD2HO6VD3XRAYV",
+      "resolution-in-music-oversized-tee"
     ]
   },
   "tracks": [],
