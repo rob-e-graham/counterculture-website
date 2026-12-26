@@ -23,8 +23,8 @@ export function extractFields(lines){
   if(!result.catalogue&&row.confidence>=75&&/^[A-Z]{2,8}[- ]?\d{2,6}[A-Z]?$/i.test(row.text))result.catalogue=row.text;
   if(!result.barcode&&validBarcode(row.text.replace(/\s+/g,'')))result.barcode=row.text.replace(/\s+/g,'');
  }
- const candidates=rows.filter(r=>r.confidence>=70&&r.text.length>=3&&r.text.length<=90&&/[A-Za-z]/.test(r.text)&&!/:|©|℗|\b(?:BPM|RPM|KEY|SIDE|CAT(?:ALOGUE)?|STEREO|COPYRIGHT|RIGHTS|PRODUCED|PUBLISHED|MADE IN|WWW|HTTP|LABEL)\b/i.test(r.text)&&r.text.toLowerCase()!==result.catalogue.toLowerCase()).sort((a,b)=>b.height-a.height).slice(0,2).sort((a,b)=>rows.indexOf(a)-rows.indexOf(b));
- for(const row of candidates){if(!result.artist&&row.text!==result.title){result.artist=row.text;result.tentative=true}else if(!result.title&&row.text!==result.artist){result.title=row.text;result.tentative=true}}
+ const candidates=rows.filter(r=>r.confidence>=70&&r.text.length>=3&&r.text.length<=90&&/[A-Za-z]/.test(r.text)&&!/:|©|℗|\b(?:BPM|RPM|KEY|SIDE|CAT(?:ALOGUE)?|STEREO|COPYRIGHT|RIGHTS|PRODUCED|PUBLISHED|MADE IN|WWW|HTTP|LABEL|REMIX|VIP|MIX|ORIGINAL)\b/i.test(r.text)&&r.text.toLowerCase()!==result.catalogue.toLowerCase()).sort((a,b)=>b.height-a.height).slice(0,2).sort((a,b)=>rows.indexOf(a)-rows.indexOf(b));
+ for(const row of (candidates.length>=2||result.artist||result.title?candidates:[])){if(!result.artist&&row.text!==result.title){result.artist=row.text;result.tentative=true}else if(!result.title&&row.text!==result.artist){result.title=row.text;result.tentative=true}}
  return result;
 }
 export function parseRecordId(raw,origin,pathname='/record-scan/'){
@@ -43,8 +43,8 @@ export function validRecord(input){
  if(input.key&&!r.key)throw Error('Choose a valid Camelot key or Unknown.');
  if(r.barcode&&!validBarcode(r.barcode))throw Error('Barcode checksum is invalid. Leave blank if uncertain.');
  if(r.bpm===null&&!r.key){r.source='UNMEASURED';r.sourceRef=''}
- if(!['USER','PRINTED LABEL','ACOUSTICBRAINZ','UNMEASURED','LOCAL DJ METADATA','LOCAL ANALYSIS'].includes(r.source)){r.source='USER';r.sourceRef=''}
- if(r.source==='ACOUSTICBRAINZ'&&!/^([a-f0-9-]+):[0-2]$/.test(r.sourceRef))throw Error('Historical source must match a recording.');
+ if(!['USER','PRINTED LABEL','ACOUSTICBRAINZ','UNMEASURED','LOCAL DJ METADATA','LOCAL ANALYSIS','MIXED METADATA'].includes(r.source)){r.source='USER';r.sourceRef=''}
+ if(r.source==='ACOUSTICBRAINZ'&&!/^([a-f0-9-]+):[0-2](?:,[0-2]){0,2}$/.test(r.sourceRef))throw Error('Historical source must match a recording.');
  return r;
 }
 export function loadRecords(storage){try{const x=JSON.parse(storage.getItem(KEY)||'[]');if(!Array.isArray(x))return [];return x.slice(0,500).flatMap(v=>{try{return [validRecord(v)]}catch{return []}})}catch{return []}}
