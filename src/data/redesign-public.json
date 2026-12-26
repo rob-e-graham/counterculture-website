@@ -4271,7 +4271,7 @@
       "url": "https://ra.co/events/2593470",
       "sourceName": "ra.co",
       "verified": true,
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "ticketUrl": "https://www.eventbrite.com.au/e/break-uk-melbourne-tickets-2005244580520",
       "calendarUrl": "https://www.instagram.com/mlb.dnb/p/DgO6dKZIxFL/"
     },
@@ -4304,7 +4304,7 @@
       "url": "https://www.no-one-but-us.com.au/",
       "sourceName": "no-one-but-us.com.au",
       "verified": true,
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "ticketUrl": "https://megatix.com.au/events/nobu-nyd-2027"
     },
     {
@@ -4335,8 +4335,58 @@
       "url": "https://www.oursoundadelaide.com/",
       "sourceName": "oursoundadelaide.com",
       "verified": true,
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "ticketUrl": "https://www.ticketfairy.com/event/oursound2027"
+    },
+    {
+      "title": "South West Dub Fest 2027",
+      "date": "2027-01-02",
+      "startLocal": "2027-01-02T17:30:00+08:00",
+      "endLocal": "2027-01-04T00:00:00+08:00",
+      "timezone": "Australia/Perth",
+      "time": "5:30 pm–midnight AWST each day (2–3 Jan)",
+      "venue": "Cheeky Monkey Brewing Co · Wilyabrup WA",
+      "region": "Australia",
+      "genres": [
+        "Dub",
+        "Reggae",
+        "Jungle",
+        "Bass"
+      ],
+      "promoter": "Red Earth Dub Circus",
+      "lineup": [],
+      "url": "https://events.humanitix.com/south-west-dub-fest-2027",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "DUSKY (UK) — Signals World Tour",
+      "date": "2027-01-02",
+      "startLocal": "2027-01-02T22:00:00+11:00",
+      "endLocal": "2027-01-03T04:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "10:00 pm–4:00 am next day AEDT",
+      "venue": "New Guernica · Collingwood VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "UKG",
+        "Breaks",
+        "House"
+      ],
+      "promoter": "ark.au; paxx group",
+      "lineup": [
+        "Dusky",
+        "Brenton Chan",
+        "Jack Colletta",
+        "Rromarin",
+        "Vynes",
+        "Yarra"
+      ],
+      "url": "https://ra.co/events/2472129",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "SHMEERE FEST",
@@ -4366,7 +4416,55 @@
       "url": "https://tickets.oztix.com.au/outlet/event/b7040ab4-e1da-4e68-a051-c5269ebc4959",
       "sourceName": "tickets.oztix.com.au",
       "verified": true,
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "IMANU (NL)",
+      "date": "2027-01-08",
+      "startLocal": "2027-01-08T21:00:00+11:00",
+      "endLocal": null,
+      "timezone": "Australia/Hobart",
+      "time": "9:00 pm AEDT",
+      "venue": "Altar Bar · Hobart TAS",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Bass"
+      ],
+      "promoter": "Altar Bar",
+      "lineup": [
+        "IMANU"
+      ],
+      "url": "https://www.moshtix.com.au/v2/event/imanu-nl%E2%80%94with-local-supports-tba/203121",
+      "sourceName": "www.moshtix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Run The Numbers: 4am Kru",
+      "date": "2027-01-08",
+      "startLocal": "2027-01-08T21:00:00+11:00",
+      "endLocal": "2027-01-09T03:00:00+11:00",
+      "timezone": "Australia/Sydney",
+      "time": "9:00 pm–3:00 am next day AEDT",
+      "venue": "Oxford Art Factory · Darlinghurst NSW",
+      "region": "Australia",
+      "genres": [
+        "Jungle",
+        "Hardcore"
+      ],
+      "promoter": "TMRW Music",
+      "lineup": [
+        "4am Kru",
+        "swisherman",
+        "Ninyo",
+        "Fashionably Late"
+      ],
+      "url": "https://ra.co/events/2534021",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-27",
+      "ticketUrl": "https://www.moshtix.com.au/v2/event/run-the-numbers-ft-4am-kru-uk/200201"
     },
     {
       "title": "THE DOT X",
@@ -4418,7 +4516,28 @@
       "url": "https://ra.co/events/2510075",
       "sourceName": "ra.co",
       "verified": true,
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Overmono — Melbourne 2027",
+      "date": "2027-01-09",
+      "startLocal": "2027-01-09T18:30:00+11:00",
+      "endLocal": "2027-01-10T01:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "6:30 pm–1:00 am next day AEDT",
+      "venue": "PICA · Port Melbourne VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "UKG"
+      ],
+      "promoter": "Untitled Group",
+      "lineup": [
+        "Overmono"
+      ],
+      "url": "https://ra.co/events/2552293",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "Rising Sun Festival",
@@ -4439,7 +4558,29 @@
       "url": "https://events.humanitix.com/rising-sun-festival-2027",
       "sourceName": "events.humanitix.com",
       "verified": true,
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "BASS CARTEL Vol. 2 — The Baptism",
+      "date": "2027-01-15",
+      "startLocal": "2027-01-15T20:00:00+10:30",
+      "endLocal": "2027-01-16T03:00:00+10:30",
+      "timezone": "Australia/Adelaide",
+      "time": "8:00 pm–3:00 am next day ACDT",
+      "venue": "Ancient World · Adelaide SA",
+      "region": "Australia",
+      "genres": [
+        "Dubstep",
+        "DnB",
+        "UK Bass",
+        "Trap"
+      ],
+      "promoter": "BASS CARTEL",
+      "lineup": [],
+      "url": "https://events.humanitix.com/bass-cartel-vol-2-the-baptism",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "Tender 001",
@@ -4464,7 +4605,29 @@
       "url": "https://ra.co/events/2603706",
       "sourceName": "ra.co",
       "verified": true,
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Bass Jump",
+      "date": "2027-01-16",
+      "startLocal": "2027-01-16T14:00:00+10:00",
+      "endLocal": "2027-01-16T21:00:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "2:00 pm–9:00 pm AEST",
+      "venue": "Skypark Cairns · Cairns QLD",
+      "region": "Australia",
+      "genres": [
+        "UKG",
+        "Dubstep",
+        "DnB",
+        "House"
+      ],
+      "promoter": "Shockwave; TNM Sound; Skypark Cairns",
+      "lineup": [],
+      "url": "https://events.humanitix.com/shockwave-events-cairns",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "Overtake x Blackout Frequency present: KARA [UK]",
@@ -4490,8 +4653,59 @@
       "url": "https://ra.co/events/2563829",
       "sourceName": "ra.co",
       "verified": true,
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "ticketUrl": "https://www.moshtix.com.au/v2/event/kara-foundations-records-uk/201883"
+    },
+    {
+      "title": "Behind The Door 2",
+      "date": "2027-01-22",
+      "startLocal": "2027-01-22T20:00:00+10:30",
+      "endLocal": "2027-01-23T00:30:00+10:30",
+      "timezone": "Australia/Adelaide",
+      "time": "8:00 pm–12:30 am next day ACDT",
+      "venue": "The Little Red Door & Winston · Adelaide SA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Jungle"
+      ],
+      "promoter": "The Underground Archives",
+      "lineup": [
+        "A8",
+        "Ben James",
+        "Darby",
+        "SNOWH!TE",
+        "TSUZI"
+      ],
+      "url": "https://events.humanitix.com/behind-the-door-2",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "SUB/Stance033 — Kiljoy (NZ)",
+      "date": "2027-01-22",
+      "startLocal": "2027-01-22T19:00:00+08:00",
+      "endLocal": null,
+      "timezone": "Australia/Perth",
+      "time": "7:00 pm AWST",
+      "venue": "201 Below · North Fremantle WA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Jungle"
+      ],
+      "promoter": "SUB/Stance",
+      "lineup": [
+        "Kiljoy",
+        "Syrus",
+        "wTrouble",
+        "Saga"
+      ],
+      "url": "https://heatseeker.oztix.com.au/outlet/event/d1ddc9a8-9d73-4e6b-a21b-95d4ff1032c6",
+      "sourceName": "heatseeker.oztix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "Ghost Dice presents AVE INFERNUM",
@@ -4518,7 +4732,7 @@
       "url": "https://www.moshtix.com.au/v2/event/ghost-dice-presents-ave-infernum/203990",
       "sourceName": "moshtix.com.au",
       "verified": true,
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "The World of Drum & Bass",
@@ -4544,7 +4758,62 @@
       "url": "https://www.moshtix.com.au/v2/event/the-world-of-drum-bass/203971",
       "sourceName": "moshtix.com.au",
       "verified": true,
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "OVERDRIVE DRUM & BASS EVENTS",
+      "date": "2027-01-29",
+      "startLocal": "2027-01-29T21:00:00+08:00",
+      "endLocal": "2027-01-30T05:00:00+08:00",
+      "timezone": "Australia/Perth",
+      "time": "9:00 pm–5:00 am next day AWST",
+      "venue": "Frequency Nightclub · Joondalup WA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Bass"
+      ],
+      "promoter": "OVERDRIVE",
+      "lineup": [
+        "The Prototypes",
+        "DJ SS",
+        "Terrence & Phillip",
+        "Klumzy Khemist",
+        "Glitch City",
+        "SOFTSKILLLA",
+        "DJ FREQ",
+        "MC Tali"
+      ],
+      "url": "https://ra.co/events/2614808",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-27",
+      "ticketUrl": "https://heatseeker.oztix.com.au/outlet/event/5037ff38-0687-45aa-a018-9376c4248081"
+    },
+    {
+      "title": "AFTERMATH V3 — DACK JANIELS & YUSSI",
+      "date": "2027-01-30",
+      "startLocal": "2027-01-30T12:00:00+10:00",
+      "endLocal": "2027-01-31T00:00:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "Noon–midnight AEST",
+      "venue": "The Brightside · Fortitude Valley QLD",
+      "region": "Australia",
+      "genres": [
+        "Dubstep",
+        "DnB",
+        "Bass",
+        "Trap"
+      ],
+      "promoter": "The Subsecta Group; NextGenBeatbox",
+      "lineup": [
+        "Dack Janiels",
+        "Yussi"
+      ],
+      "url": "https://tickets.oztix.com.au/outlet/event/5d68ce3e-f63e-488f-a7ba-62154ace0f31",
+      "sourceName": "tickets.oztix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "Electrosyrup Sequence 001",
@@ -4571,61 +4840,54 @@
       "url": "https://events.humanitix.com/electrosyrup-sequence-001",
       "sourceName": "events.humanitix.com",
       "verified": true,
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
     },
     {
-      "title": "Wizard of Kingston Summer Campout",
-      "date": "2027-02-12",
-      "startLocal": "2027-02-12T12:00:00+10:00",
-      "endLocal": "2027-02-15T10:00:00+10:00",
-      "timezone": "Australia/Brisbane",
-      "time": "12 Feb 12:00 pm–15 Feb 10:00 am AEST",
-      "venue": "Gootchie Creek Escape · Gympie Coast Region QLD",
+      "title": "Funk n Bass 2027 — Return to Earth",
+      "date": "2027-02-05",
+      "startLocal": "2027-02-05T12:00:00+10:30",
+      "endLocal": "2027-02-07T12:00:00+10:30",
+      "timezone": "Australia/Adelaide",
+      "time": "Noon Fri–noon Sun ACDT",
+      "venue": "Hindmarsh Valley · SA",
       "region": "Australia",
       "genres": [
-        "Doof",
-        "Camping",
-        "DnB",
-        "UKG",
-        "Psytrance"
+        "Electronic",
+        "Doof"
       ],
-      "promoter": "Wizard of Kingston",
+      "promoter": "Uber Zeal",
       "lineup": [],
-      "url": "https://www.wizardsofkingston.com/",
-      "sourceName": "wizardsofkingston.com",
+      "url": "https://events.humanitix.com/funk-n-bass-2027-return-to-earth",
+      "sourceName": "events.humanitix.com",
       "verified": true,
-      "checkedAt": "2026-12-24",
-      "ticketUrl": "https://events.humanitix.com/summer-campout/tickets"
+      "checkedAt": "2026-12-27"
     },
     {
-      "title": "Skepsis (UK) - Good Friday Bassed In & NOCTURNE",
-      "date": "2027-03-26",
-      "startLocal": "2027-03-26T23:00:00+11:00",
-      "endLocal": "2027-03-27T05:00:00+11:00",
-      "timezone": "Australia/Melbourne",
-      "time": "11:00 pm–5:00 am next day AEDT",
-      "venue": "Sub Club Melbourne · Melbourne VIC",
-      "region": "Melbourne / Victoria",
+      "title": "Indepth Launch ft. ZEKE BEATS",
+      "date": "2027-02-05",
+      "startLocal": "2027-02-05T18:00:00+08:00",
+      "endLocal": null,
+      "timezone": "Australia/Perth",
+      "time": "6:00 pm AWST",
+      "venue": "201 Below · North Fremantle WA",
+      "region": "Australia",
       "genres": [
+        "Dubstep",
         "DnB",
         "Bass"
       ],
-      "promoter": "Bassed In;Nocturne Ravers",
+      "promoter": "Indepth Music",
       "lineup": [
-        "Skepsis",
-        "Big Boss",
-        "Spe3d",
-        "Stackpackers",
-        "Rex the Bard",
-        "M/emery",
-        "Feed Hydra"
+        "ZEKE BEATS",
+        "KRYPSIS",
+        "TALL ORDER",
+        "SKATTA",
+        "ALTER:NATIVE"
       ],
-      "url": "https://ra.co/events/2603617",
-      "sourceName": "ra.co",
+      "url": "https://tickets.oztix.com.au/outlet/event/c4f14eb5-da5b-4b15-a858-31073730a7d0",
+      "sourceName": "tickets.oztix.com.au",
       "verified": true,
-      "checkedAt": "2026-12-24",
-      "ticketUrl": "https://www.eventbrite.com.au/e/skepsis-uk-good-friday-pres-by-bassed-in-nocturne-tickets-2004742510816",
-      "lineupNote": "Stackpackers B2B Big Boss and Spe3d"
+      "checkedAt": "2026-12-27"
     },
     {
       "title": "Kelvin 373 - Nocturne x Inhibit",
@@ -4654,8 +4916,176 @@
       "sourceName": "RA / Nocturne Ravers",
       "promoterUrl": "https://nocturneravers.com/",
       "verified": true,
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "ticketUrl": "https://megatix.com.au/events/kelvin373-melbourne"
+    },
+    {
+      "title": "Wizard of Kingston Summer Campout",
+      "date": "2027-02-12",
+      "startLocal": "2027-02-12T12:00:00+10:00",
+      "endLocal": "2027-02-15T10:00:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "12 Feb 12:00 pm–15 Feb 10:00 am AEST",
+      "venue": "Gootchie Creek Escape · Gympie Coast Region QLD",
+      "region": "Australia",
+      "genres": [
+        "Doof",
+        "Camping",
+        "DnB",
+        "UKG",
+        "Psytrance"
+      ],
+      "promoter": "Wizard of Kingston",
+      "lineup": [],
+      "url": "https://www.wizardsofkingston.com/",
+      "sourceName": "wizardsofkingston.com",
+      "verified": true,
+      "checkedAt": "2026-12-24",
+      "ticketUrl": "https://events.humanitix.com/summer-campout/tickets"
+    },
+    {
+      "title": "Suburban Jungle",
+      "date": "2027-02-13",
+      "startLocal": "2027-02-13T12:00:00+11:00",
+      "endLocal": "2027-02-14T04:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "Noon–4:00 am next day AEDT",
+      "venue": "Preston VIC · exact venue TBA",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "Doof",
+        "UK Bass",
+        "House",
+        "Techno"
+      ],
+      "promoter": "Green House",
+      "lineup": [],
+      "url": "https://events.humanitix.com/urban-jungle",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Archies Creek Day Doof",
+      "date": "2027-02-13",
+      "startLocal": "2027-02-13T14:00:00+11:00",
+      "endLocal": "2027-02-13T23:30:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "2:00 pm–11:30 pm AEDT",
+      "venue": "Archies Creek Hotel · Archies Creek VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "Electronic",
+        "Doof"
+      ],
+      "promoter": "Archies Creek Day Doof",
+      "lineup": [],
+      "url": "https://www.eventbrite.com/e/archies-creek-day-doof-2027-tickets-1997934675397",
+      "sourceName": "www.eventbrite.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Mystery Mountain",
+      "date": "2027-02-20",
+      "startLocal": "2027-02-20T18:00:00+10:00",
+      "endLocal": "2027-02-21T18:00:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "6:00 pm Sat–6:00 pm Sun AEST",
+      "venue": "Townsville region QLD · location sent to ticket holders",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Dub",
+        "Bass",
+        "Doof",
+        "Psytrance",
+        "Techno"
+      ],
+      "promoter": "Aestrova",
+      "lineup": [],
+      "url": "https://events.humanitix.com/mystery-mountain",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Wraz & Hypho Global Tour — Sydney",
+      "date": "2027-02-20",
+      "startLocal": "2027-02-20T22:00:00+11:00",
+      "endLocal": "2027-02-21T04:00:00+11:00",
+      "timezone": "Australia/Sydney",
+      "time": "10:00 pm–4:00 am next day AEDT",
+      "venue": "Sydney NSW · location sent to ticket holders",
+      "region": "Australia",
+      "genres": [
+        "Dubstep",
+        "UK Bass"
+      ],
+      "promoter": "Low-End Focus; UFO Club",
+      "lineup": [
+        "Wraz",
+        "Hypho",
+        "4NGELB4BY",
+        "LOZ NONSNS",
+        "NINYO",
+        "POLOS"
+      ],
+      "url": "https://events.humanitix.com/wraz-and-hypho",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Hybrid Minds 2027 — Brisbane",
+      "date": "2027-02-27",
+      "startLocal": "2027-02-27T20:00:00+10:00",
+      "endLocal": "2027-02-27T23:59:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "8:00 pm–11:59 pm AEST",
+      "venue": "The Triffid · Newstead QLD",
+      "region": "Australia",
+      "genres": [
+        "DnB"
+      ],
+      "promoter": "Higher Grnd; No One But Us",
+      "lineup": [
+        "Hybrid Minds"
+      ],
+      "url": "https://ra.co/events/2604673",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Skepsis (UK) - Good Friday Bassed In & NOCTURNE",
+      "date": "2027-03-26",
+      "startLocal": "2027-03-26T23:00:00+11:00",
+      "endLocal": "2027-03-27T05:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "11:00 pm–5:00 am next day AEDT",
+      "venue": "Sub Club Melbourne · Melbourne VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Bass"
+      ],
+      "promoter": "Bassed In;Nocturne Ravers",
+      "lineup": [
+        "Skepsis",
+        "Big Boss",
+        "Spe3d",
+        "Stackpackers",
+        "Rex the Bard",
+        "M/emery",
+        "Feed Hydra"
+      ],
+      "url": "https://ra.co/events/2603617",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-27",
+      "ticketUrl": "https://www.eventbrite.com.au/e/skepsis-uk-good-friday-pres-by-bassed-in-nocturne-tickets-2004742510816",
+      "lineupNote": "Stackpackers B2B Big Boss and Spe3d"
     }
   ]
 }
