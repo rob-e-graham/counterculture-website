@@ -1801,29 +1801,66 @@
     {
       "id": "resolution-in-music-black-staple-tee",
       "title": "RESOLUTION IN MUSIC X COUNTERCULTURE - Black Staple Tee",
-      "availability": "coming-soon",
       "owner": "resolution-in-music",
       "ownerName": "Resolution in Music",
       "kind": "Artist",
       "images": [
         {
           "label": "Black / Front",
-          "path": "/assets/shop/resolution-black-2026-12-26/front.png",
+          "path": "/assets/shop/resolution-black-v8-2026-12-27/front.png",
           "displayAlpha": true,
           "displayHalo": "226,226,226"
         },
         {
           "label": "Black / Back",
-          "path": "/assets/shop/resolution-black-2026-12-26/back-v5-tonal.png",
+          "path": "/assets/shop/resolution-black-v8-2026-12-27/back.png",
           "displayAlpha": true,
           "displayHalo": "226,226,226"
         }
       ],
       "garment": "AS Colour 5001",
-      "description": "Resolution in Music’s collaboration uses a record-inspired chest mark and a larger globe graphic on the back, finished with subtle black-on-black Counterculture text and dial. The black regular-fit AS Colour Staple Tee (5001) is the intended garment, with combed cotton and a pre-shrunk construction. The tonal branding is deliberately understated rather than high-contrast. The current image includes a revised artwork preview; final production proof, stock, postage and ordering are pending.",
-      "verifiedPhotoSource": "Original Printful garment mockups; revised rear artwork preview retouched for black-on-black Counterculture branding. Final production proof pending.",
-      "optionsNote": "Black. Template sizes S, M, L, XL, 2XL, 3XL. Australian supplier stock confirmed at last check; intended AU/NZ delivery only. Final variant stock, actual postage and delivery estimate will be confirmed before checkout.",
-      "price": "59"
+      "description": "Resolution in Music’s collaboration pairs a compact record-inspired chest emblem with a striking silver-grey sphere on the back. The project’s lettering follows the curve of the globe, framed by a subtle circular Resolution in Music and Counterculture wordmark in black-on-black. Printed on the regular-fit black AS Colour Staple Tee (5001), made with 150 gsm combed cotton, ribbed crew neck and pre-shrunk construction. View both sides before choosing your size. Made to order; A$59 plus postage confirmed at checkout.",
+      "verifiedPhotoSource": "Current approved Printful front and back garment mockups",
+      "optionsNote": "Black, S–3XL. AU/NZ delivery only. Confirm current size availability, actual postage and delivery estimate at Square.",
+      "price": "59",
+      "url": "https://counterculture-store.square.site/product/resolution-in-music-x-counterculture-tee/5QVWJJEGI3Z4WZNYLY6J7M2A?cp=true&sa=false&sbp=false&q=true",
+      "verifiedPublicTitle": "RESOLUTION IN MUSIC X COUNTERCULTURE - TEE",
+      "colourways": [
+        {
+          "colour": "Black",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        }
+      ],
+      "verifiedOptionGroups": [
+        {
+          "label": "Colour",
+          "values": [
+            "Black"
+          ]
+        },
+        {
+          "label": "Size / dimensions",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        }
+      ],
+      "verifiedVisiblePrice": [
+        "A$59.00",
+        "A$59.00"
+      ]
     },
     {
       "id": "nocturne-ravers-moon-dial-tee-concept",
