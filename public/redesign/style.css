@@ -171,3 +171,8 @@ main[data-route^="artist/"] .section-head h2,main[data-route^="artist/"] .person
 @media(max-width:360px){.radio-hub-tabs button{padding:8px 10px}.radio-hub-tabs strong{font-size:13px}.radio-hub-tabs small{font-size:10px}}
 
 @media(min-width:761px){.home-collection-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Clear direct entry points for listeners, record collectors and artists. */
+#quick-tools{scroll-margin-top:90px}.home-tool-links{grid-template-columns:repeat(3,minmax(0,1fr));max-width:810px}.home-tool-links a{display:flex;flex-direction:column;gap:4px;min-height:65px;padding:8px 4px}.home-tool-links strong{font-size:clamp(13px,1.55vw,17px);font-weight:760;letter-spacing:-.01em}.home-tool-links small{font-size:10px;color:#bfc6c8;line-height:1.25}.mobile-tools{display:none!important}@media(max-width:760px){.home-tool-links{margin-top:4px}.home-tool-links a{min-height:57px;padding:7px 2px}.home-tool-links strong{font-size:clamp(12px,3.5vw,15px)}.home-tool-links small{font-size:9px}.desktop-tools{display:none!important}.mobile-tools{display:block!important}}
+/* Keep the menu from overflowing intermediate tablet widths. */
+@media(min-width:761px) and (max-width:1000px){.navwrap{padding:13px 18px;gap:12px;flex-wrap:wrap}.nav-mixtape{display:none}#menu{display:block;border:0;background:transparent;font-size:22px;line-height:1;padding:7px;flex:none}.mobile-merch{display:block;margin-left:auto;font-size:14px;font-weight:650}.navwrap nav{display:none;order:5;flex-basis:100%;gap:17px;justify-content:flex-start;flex-wrap:wrap;padding:7px 0}.navwrap nav.open{display:flex}.navwrap nav a{font-size:14px}.desktop-tools{display:none!important}.mobile-tools,.menu-mixtape{display:block!important}}
