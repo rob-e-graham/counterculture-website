@@ -1864,30 +1864,67 @@
     },
     {
       "id": "nocturne-ravers-moon-dial-tee-concept",
-      "title": "NOCTURNE RAVERS X COUNTERCULTURE - Moon Dial Tee Concept",
-      "availability": "coming-soon",
-      "conceptOnly": true,
+      "title": "NOCTURNE RAVERS X COUNTERCULTURE - TEE",
       "owner": "nocturne-ravers",
       "ownerName": "Nocturne Ravers",
       "kind": "Event crew",
       "images": [
         {
           "label": "Black / Front",
-          "path": "/assets/shop/nocturne-concept-g-flat-2026-12-26/front.png",
+          "path": "/assets/shop/nocturne-v21-2026-12-27/front.png",
           "displayAlpha": true,
           "displayHalo": "226,226,226"
         },
         {
           "label": "Black / Back",
-          "path": "/assets/shop/nocturne-concept-g-flat-2026-12-26/back.png",
+          "path": "/assets/shop/nocturne-v21-2026-12-27/back.png",
           "displayAlpha": true,
           "displayHalo": "226,226,226"
         }
       ],
-      "garment": "AS Colour 5001 concept",
-      "description": "Founded by Stackpackers, Nocturne Ravers started by creating space for heavier drum & bass nights in Melbourne and expanded into themed events, boat parties and shows with visiting headliners. This proposed black AS Colour 5001 collaboration brings that nocturnal identity into a restrained monochrome design: the front emblem, recovered bat artwork, crescent and shaded central Counterculture dial on the back. These are concept garment photographs only. Final creator approval and print-ready artwork are pending; the tee is not yet available to order.",
-      "verifiedPhotoSource": "Design concept on official AS Colour 5001 flat garment photography; not a Printful production proof.",
-      "optionsNote": "Design concept only. Garment production, final artwork approval, availability, retail price and delivery are not yet confirmed."
+      "garment": "AS Colour 5001",
+      "description": "Founded by Stackpackers, Nocturne Ravers started by creating space for heavier drum & bass nights in Melbourne and expanded into themed events, boat parties and shows with visiting headliners. This collaboration brings that nocturnal identity to the regular-fit black AS Colour Staple Tee (5001). The white shield emblem sits on the chest; the back pairs the original Nocturne Ravers wordmark with an engraved bat, shaded Counterweight dial and understated Counterculture lettering. 100% combed cotton, 150 gsm, ribbed crew neck, side-seamed and pre-shrunk. Made to order; A$59 plus postage confirmed at checkout.",
+      "verifiedPhotoSource": "Current approved Printful front and back garment mockups",
+      "optionsNote": "Black, S–3XL. Australia and New Zealand delivery only. Confirm current size availability, actual postage and delivery estimate at Square.",
+      "price": "59",
+      "url": "https://counterculture-store.square.site/product/nocturne-ravers-x-counterculture-tee/AAVILAFB4RYPDQH4KMLLI2NX",
+      "verifiedPublicTitle": "NOCTURNE RAVERS X COUNTERCULTURE - TEE",
+      "colourways": [
+        {
+          "colour": "Black",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        }
+      ],
+      "verifiedOptionGroups": [
+        {
+          "label": "Colour",
+          "values": [
+            "Black"
+          ]
+        },
+        {
+          "label": "Size / dimensions",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        }
+      ],
+      "verifiedVisiblePrice": [
+        "A$59.00",
+        "A$59.00"
+      ]
     }
   ],
   "artists": [
@@ -2849,7 +2886,7 @@
       ],
       "category": "Melbourne drum & bass event crew",
       "location": "Melbourne / Naarm",
-      "bio": "Nocturne Ravers is a Melbourne drum & bass event brand founded by Stackpackers. It began with heavier D&B club nights and developed into themed parties, boat events and shows with visiting international and interstate headliners. Electropolis began as a themed Nocturne event series before becoming a separate label. The merchandise shown is a design concept; final artwork approval and production are pending.",
+      "bio": "Nocturne Ravers is a Melbourne drum & bass event brand founded by Stackpackers. It began with heavier D&B club nights and developed into themed parties, boat events and shows with visiting international and interstate headliners. Electropolis began as a themed Nocturne event series before becoming a separate label. The Counterculture collaboration pairs the crew’s shield and original wordmark with an engraved bat and shaded dial on a black AS Colour Staple Tee.",
       "links": [
         {
           "label": "Official website",
