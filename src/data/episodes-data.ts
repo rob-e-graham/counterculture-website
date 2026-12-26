@@ -25,6 +25,23 @@ export type EpisodeRecord = {
 
 export const episodeRecords: EpisodeRecord[] = [
   {
+    title: `Counterculture 26 DEC 2026`,
+    slug: `counter-culture-26-dec-2026`,
+    date: `2026-12-26`,
+    dj: `Counterculture Crew`,
+    mc: `KISS FM Australia`,
+    guest: ``,
+    artwork: `https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/8/4/e/2/9714-6b17-4a20-8b59-9d7c6adf7b3b`,
+    mixcloudUrl: `https://www.mixcloud.com/KissFM/counter-culture-26-dec-2026/`,
+    mixcloudKey: `/KissFM/counter-culture-26-dec-2026/`,
+    audioLength: 5416,
+    playCount: 3,
+    favoriteCount: 0,
+    notes: `Counterculture on KISS FM Australia. Stream the full show with the player above.`,
+    tracklist: [],
+    published: true
+  },
+  {
     title: `Counterculture 19 DEC 2026`,
     slug: `counter-culture-19-dec-2026`,
     date: `2026-12-19`,
