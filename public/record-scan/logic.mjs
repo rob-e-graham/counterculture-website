@@ -14,17 +14,17 @@ export function camelot(v){
 export function validBarcode(v){let s=String(v).trim();if(!/^\d+$/.test(s)||![8,12,13,14].includes(s.length))return false;let a=s.slice(0,-1).split('').reverse().reduce((n,c,i)=>n+Number(c)*(i%2===0?3:1),0);return (10-a%10)%10===Number(s.at(-1));}
 export function extractFields(lines){
  const rows=lines.map(x=>({text:clean(x.text??x),confidence:Number(x.confidence??0),height:Number(x.height??0)})).filter(x=>x.text&&x.confidence>=60).slice(0,40);
- const result={artist:'',title:'',catalogue:'',barcode:'',bpm:'',key:'',tentative:false};
+ const result={artist:'',title:'',catalogue:'',barcode:'',bpm:'',key:'',tentative:false,artistTentative:false,titleTentative:false,catalogueTentative:false};
  const prep=[['artist',/^ARTIST\s*[:\-]\s*(.+)$/i],['title',/^TITLE\s*[:\-]\s*(.+)$/i],['catalogue',/^(?:CAT(?:ALOGUE|ALOG)?(?:\s*NO\.?)?|CAT\.NO\.)\s*[:#\-]?\s*(.+)$/i]];
  for(const row of rows){
   for(const [k,p] of prep)if(!result[k]){const m=row.text.match(p);if(m?.[1])result[k]=clean(m[1],k==='catalogue'?50:120)}
   if(!result.bpm){let m=row.text.match(/\bBPM\s*[:=]?\s*(\d{2,3}(?:[.,]\d+)?)\b/i)||row.text.match(/\b(\d{2,3}(?:[.,]\d+)?)\s*BPM\b/i);if(m&&bpm(m[1])!==null)result.bpm=String(bpm(m[1]))}
   if(!result.key){let m=row.text.match(/\bKEY\s*[:=]\s*((?:1[0-2]|[1-9])[AB]|[A-G](?:[#b♯♭])?\s*(?:major|minor|maj|min))\b/i);if(m)result.key=camelot(m[1])||''}
-  if(!result.catalogue&&row.confidence>=75&&/^[A-Z]{2,8}[- ]?\d{2,6}[A-Z]?$/i.test(row.text))result.catalogue=row.text;
+  if(!result.catalogue&&row.confidence>=75&&/^[A-Z]{2,8}[- ]?\d{2,6}[A-Z]?$/i.test(row.text)){result.catalogue=row.text;result.catalogueTentative=true;}
   if(!result.barcode&&validBarcode(row.text.replace(/\s+/g,'')))result.barcode=row.text.replace(/\s+/g,'');
  }
  const candidates=rows.filter(r=>r.confidence>=70&&r.text.length>=3&&r.text.length<=90&&/[A-Za-z]/.test(r.text)&&!/:|©|℗|\b(?:BPM|RPM|KEY|SIDE|CAT(?:ALOGUE)?|STEREO|COPYRIGHT|RIGHTS|PRODUCED|PUBLISHED|MADE IN|WWW|HTTP|LABEL|REMIX|VIP|MIX|ORIGINAL)\b/i.test(r.text)&&r.text.toLowerCase()!==result.catalogue.toLowerCase()).sort((a,b)=>b.height-a.height).slice(0,2).sort((a,b)=>rows.indexOf(a)-rows.indexOf(b));
- for(const row of (candidates.length>=2||result.artist||result.title?candidates:[])){if(!result.artist&&row.text!==result.title){result.artist=row.text;result.tentative=true}else if(!result.title&&row.text!==result.artist){result.title=row.text;result.tentative=true}}
+ for(const row of (candidates.length>=2||result.artist||result.title?candidates:[])){if(!result.artist&&row.text!==result.title){result.artist=row.text;result.tentative=true;result.artistTentative=true}else if(!result.title&&row.text!==result.artist){result.title=row.text;result.tentative=true;result.titleTentative=true}}
  return result;
 }
 export function parseRecordId(raw,origin,pathname='/record-scan/'){
