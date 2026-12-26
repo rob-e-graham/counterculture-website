@@ -35,3 +35,17 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: private, no-store, max-age=0
   Referrer-Policy: no-referrer
+# Cloudflare Pages static-host policy; exact Record Scan document routes only.
+# Cloudflare Pages joins multiple matching rules. Detach prior header first, then set exact route.
+# Global camera and geolocation deny unchanged; mic deny unchanged except these documents.
+/record-scan
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+
+/record-scan/
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+
+/record-scan/index.html
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
