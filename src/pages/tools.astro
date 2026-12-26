@@ -10,14 +10,16 @@ import { siteSettings } from "../data/site";
 const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyDjNames, "CTOAFN", "Switchstate"])];
 ---
 
-<BaseLayout title="Crew Tools" noindex={true}>
+<BaseLayout title="DJ Tools" description="Counterculture Radio local crew workspace." noindex={true}>
+  <div class="crew-tools-workspace">
   <section class="page-title tools-title">
     <div>
-      <p class="kicker">DJ &amp; crew tools · local drafts only</p>
-      <h1>Roster <span>Tools</span></h1>
+      <p class="kicker">KISS FM · COUNTERCULTURE RESIDENTS</p>
+      <h1>DJ Tools</h1>
+      <div class="crew-workspace-label">Local drafts · Owner review</div>
     </div>
     <p>
-      Public, local-only drafting tools. No sign-in or private crew account. Drafts stay in this browser; avoid entering private guest details on shared devices. Export for the owner to review and publish. Plan a show slot and make a flyer from the same show info.
+      Plan your slot, make a flyer, update your bio and draft events. This unlisted workspace is intended for resident use, but is not yet access-protected. Drafts stay on this device; never enter private details. Export to Rob for review before publishing.
     </p>
   </section>
 
@@ -49,7 +51,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
       </div>
       <div id="roster-board" class="roster-board" aria-live="polite"></div>
       <p id="publish-status" class="publish-status" role="status"></p>
-      <p>Publishing is owner-controlled. Export the roster file for review; this public page has no website write access.</p>
+      <p>Publishing is owner-controlled. Export the roster file for review; this workspace has no website write access.</p>
     </article>
 
     <div class="tool-grid">
@@ -301,6 +303,8 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
       </article>
     </div>
   </section>
+
+  </div>
 
   <script define:vars={{ contactEmail: siteSettings.contactEmail, seedRoster: roster, residentNames: djs.filter((d) => d.active).map((d) => d.name), siteDjs: djs, episodeCount: Math.floor(episodes.length / 10) * 10 }}>
     const showForm = document.querySelector("#show-form");
@@ -1383,6 +1387,119 @@ ${entries}
       .tools-shell .roster-row > button:last-child { grid-column: 2; grid-row: 1; }
       .tool-grid, .drafts-grid, .tools-shell { grid-template-columns: minmax(0, 1fr); }
       .tools-shell .section-head { flex-wrap: wrap; }
+    }
+
+    /* Counterculture's charcoal and optical-disc chrome, scoped only to DJ tools.
+       Canvas artwork and downloaded flyer palettes are intentionally unchanged. */
+    .crew-tools-workspace {
+      --bg: #111212;
+      --panel: #1b1c1d;
+      --line: #393c3e;
+      --muted: #b8babb;
+      --text: #f4f3ef;
+      --lime: #e8eceb;
+      --acid: #d9e2e7;
+      --pink: #d3ccd9;
+      --chrome-silver: linear-gradient(113deg,#f3f4f3 0%,#b9c2cf 13%,#f5f6f3 24%,#e8d9c8 30%,#c8dfd8 35%,#c6d3ed 39%,#e9d8e8 44%,#f6f7f4 51%,#acb5c0 61%,#e8ebe7 73%,#d6dfec 85%,#f4f2ef 100%);
+      --chrome-rule: linear-gradient(95deg,#51595d,#8497a2,#d0d1cc,#8fa8b6,#9e92aa,#51595d);
+      color: var(--text);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      min-width: 0;
+      padding: clamp(14px,2vw,24px) 0 14px;
+    }
+    .crew-tools-workspace .tools-title {
+      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      align-items: center; gap: clamp(16px,4vw,56px);
+      margin: 0 0 30px; padding: clamp(20px,4vw,48px);
+      border: 1px solid #42474a;
+      background: radial-gradient(ellipse at 12% 0%,#303638 0%,#1b1e1f 36%,#171919 75%);
+      position: relative; overflow: hidden;
+    }
+    .crew-tools-workspace .tools-title::after {
+      content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px;
+      background: var(--chrome-rule); opacity: .9; pointer-events: none;
+    }
+    .crew-tools-workspace .tools-title .kicker,
+    .crew-tools-workspace .eyebrow { color: #aebbc0; letter-spacing: .1em; font-size: 11px; font-weight: 700; }
+    .crew-tools-workspace .tools-title h1 {
+      margin: 6px 0 14px; font-size: clamp(38px,6vw,76px);
+      font-weight: 750; line-height: 1.06; text-transform: none; letter-spacing: -.055em;
+    }
+    .crew-tools-workspace .tools-title > p { color: #c8cccc; line-height: 1.55; max-width: 42rem; }
+    .crew-tools-workspace .crew-workspace-label {
+      display: inline-flex; align-items: center; gap: 7px; color: #c7d2d5; border: 1px solid #4c5459;
+      font-size: 12px; line-height: 1.25; padding: 6px 9px; font-weight: 600;
+    }
+    .crew-tools-workspace .crew-workspace-label::before {
+      content: ""; width: 6px; height: 6px; background: #c2d8d7; border-radius: 50%;
+    }
+    .crew-tools-workspace .section { margin: 28px 0 36px; }
+    .crew-tools-workspace .system-panel {
+      background: linear-gradient(155deg,#222627 0%,#1b1d1e 36%,#181a1b 100%);
+      border: 1px solid #41474a; border-radius: 4px; color: var(--text);
+      padding: clamp(14px,2.3vw,28px); box-shadow: none;
+    }
+    .crew-tools-workspace .section-head { border-bottom: 1px solid transparent; border-image: var(--chrome-rule) 1; padding-bottom: 12px; }
+    .crew-tools-workspace h2 { font-size: clamp(23px,3vw,32px); letter-spacing: -.045em; font-weight: 680; line-height: 1.12; text-transform: none; }
+    .crew-tools-workspace .button, .crew-tools-workspace button {
+      color: #f4f3ef; background: #232729; border: 1px solid #545d61; min-height: 44px;
+      border-radius: 0; font-family: "Helvetica Neue", Arial,sans-serif; font-size: 14px; font-weight: 620;
+      text-transform: none; letter-spacing: 0; box-shadow: none;
+    }
+    .crew-tools-workspace .button:hover, .crew-tools-workspace button:hover { border-color: #e8eaeb; background-color: #353b3e; }
+    .crew-tools-workspace .button.primary {
+      color: #141616; border-color: #b7c1c5; background-image: var(--chrome-silver);
+      background-size: 240% 100%; animation: crew-chrome 18s ease-in-out infinite;
+    }
+    .crew-tools-workspace .button-row { gap: 8px; flex-wrap: wrap; }
+    .crew-tools-workspace input, .crew-tools-workspace textarea, .crew-tools-workspace select {
+      background: #16191a; color: #f4f3ef; border: 1px solid #535a5e;
+      border-radius: 0; min-height: 44px; font: 500 1rem/1.4 "Helvetica Neue",Arial,sans-serif;
+    }
+    .crew-tools-workspace label { color: #d4d7d7; font-size: 12px; font-weight: 650; text-transform: none; letter-spacing: .01em; }
+    .crew-tools-workspace input:focus-visible,.crew-tools-workspace textarea:focus-visible,
+    .crew-tools-workspace select:focus-visible,.crew-tools-workspace button:focus-visible {
+      outline: 2px solid #e5eff0; outline-offset: 2px; border-color: #dce4e8;
+    }
+    .crew-tools-workspace .cal { background: #151819; border: 1px solid #41484b; border-radius: 3px; }
+    .crew-tools-workspace .cal-cell { background: #202324; color: #e4e8e8; border-radius: 2px; }
+    .crew-tools-workspace .cal-empty { background: transparent; }
+    .crew-tools-workspace .cal-off { opacity: .6; }
+    .crew-tools-workspace .cal-show { background: #2c363a; border-color: #65747a; }
+    .crew-tools-workspace .cal-booked { background: #3a494e; border-color: #a8bac0; }
+    .crew-tools-workspace .cal-who,.crew-tools-workspace .cal-num { color: #ecf3f3; }
+    .crew-tools-workspace .cal-open { color: #bac8cd; }
+    .crew-tools-workspace .cal-past { opacity: .50; }
+    .crew-tools-workspace .cal-today { outline-color: #e2d9e8; }
+    .crew-tools-workspace .roster-row { background: #1a1e20; border: 1px solid #3f484e; border-radius: 3px; }
+    .crew-tools-workspace .roster-row > button:first-child { background: #263035; border-radius: 0; }
+    .crew-tools-workspace .roster-row strong { color: #e2eef1; }
+    .crew-tools-workspace #flyer-canvas { border-color: #6a7478; border-radius: 3px; box-shadow: 0 1px 18px #0005; display: block; }
+    .crew-tools-workspace .flyer-preview-panel { background: #181a1b; border: 1px solid #434a4c; padding: 10px; top: 1rem; }
+    .crew-tools-workspace .profile-preview img { border-radius: 0; }
+    .crew-tools-workspace .draft-list { overflow-wrap: anywhere; }
+    @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+      .crew-tools-workspace .tools-title h1 {
+        background-image: var(--chrome-silver); background-size: 240% 100%;
+        background-clip: text; -webkit-background-clip: text; color: #f1f4f4;
+        -webkit-text-fill-color: transparent; animation: crew-chrome 18s ease-in-out infinite;
+      }
+    }
+    @keyframes crew-chrome { 0%,100% {background-position:0% 50%} 50% {background-position:100% 50%} }
+    @media (max-width: 820px) {
+      .crew-tools-workspace .tools-title { grid-template-columns: minmax(0,1fr); }
+      .crew-tools-workspace .tool-grid,.crew-tools-workspace .drafts-grid { grid-template-columns: minmax(0,1fr); }
+      .crew-tools-workspace .flyer-preview-panel { position: static; }
+      .crew-tools-workspace .section-head { align-items: flex-start; flex-wrap: wrap; }
+    }
+    @media (max-width: 520px) {
+      .crew-tools-workspace .form-pair { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      .crew-tools-workspace .button-row > button { flex: 1 1 auto; }
+      .crew-tools-workspace .tools-title h1 { font-size: clamp(36px,9vw,54px); }
+      .crew-tools-workspace .cal-cell { min-height: 38px; padding: 2px 0; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .crew-tools-workspace .tools-title h1,.crew-tools-workspace .button.primary { animation: none; }
     }
   </style>
 </BaseLayout>

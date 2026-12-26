@@ -5,3 +5,33 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/tools
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
+
+/tools/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
+
+/dj-tools
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
+
+/dj-tools/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
+
+/crew
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
+
+/crew/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
