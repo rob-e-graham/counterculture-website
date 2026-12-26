@@ -94,7 +94,8 @@
         "A$59.00",
         "A$59.00"
       ],
-      "description": "DJ Ophelia’s Intergalactic DnB tee takes its identity from the collision of space imagery and drum & bass culture. Part of the Counterculture artist range, it is an easy everyday piece for a set, a festival or time spent digging for records. The Intergalactic design also links with the matching oversized hoodie in Ophelia’s collection. See the current listing image and Square for exact fit, fabric and colour choices."
+      "description": "DJ Ophelia’s Intergalactic DnB tee takes its identity from the collision of space imagery and drum & bass culture. Part of the Counterculture artist range, it is an easy everyday piece for a set, a festival or time spent digging for records. The Intergalactic design also links with the matching oversized hoodie in Ophelia’s collection. See the current listing image and Square for exact fit, fabric and colour choices.",
+      "displayOwnerName": "Ophelia"
     },
     {
       "id": "HFPQIK5NIGSKOHQT3CPYDXQM",
@@ -139,7 +140,8 @@
         "A$99.00",
         "A$99.00"
       ],
-      "description": "The Intergalactic DnB hoodie carries DJ Ophelia’s space-inspired artist collection into a roomy, unisex outer layer. Shown here in Carolina Blue with paired front and back views, it is the heavier counterpart to the Intergalactic tee. Wear it on the way to the next night, for the cooler hours of a doof, or when the headphones go on at home. Check the current garment details and size guide at Square."
+      "description": "The Intergalactic DnB hoodie carries DJ Ophelia’s space-inspired artist collection into a roomy, unisex outer layer. Shown here in Carolina Blue with paired front and back views, it is the heavier counterpart to the Intergalactic tee. Wear it on the way to the next night, for the cooler hours of a doof, or when the headphones go on at home. Check the current garment details and size guide at Square.",
+      "displayOwnerName": "Ophelia"
     },
     {
       "id": "YG5E6KC7Z6BEDTMWMMJCBQDR",
@@ -545,7 +547,8 @@
         "A$59.00",
         "A$59.00"
       ],
-      "description": "MC Wasp comes from south-east Melbourne’s underground hip-hop scene and brings his production and microphone skills to electronic bass music. His self-produced solo album Chronicles of the Spider-Wasp arrived in 2015; he has since worked across hip-hop and drum & bass, including Hands In Our Tills with Mac Summer. A familiar voice from Wobble and Counterculture Radio, Wasp gets his own artist tee with paired Black front and back prints."
+      "description": "MC Wasp comes from south-east Melbourne’s underground hip-hop scene and brings his production and microphone skills to electronic bass music. His self-produced solo album Chronicles of the Spider-Wasp arrived in 2015; he has since worked across hip-hop and drum & bass, including Hands In Our Tills with Mac Summer. A familiar voice from Wobble and Counterculture Radio, Wasp gets his own artist tee with paired Black front and back prints.",
+      "displayOwnerName": "Wasp"
     },
     {
       "id": "XC2EEC5HIAMIVRHHYV4PJTSR",
@@ -585,7 +588,8 @@
         "A$59.00",
         "A$59.00"
       ],
-      "description": "MC Manaki has spent decades bringing microphone craft to bass music, with roots in the UK jungle scene before making Naarm/Melbourne home. From reggae and dub sound systems to house, garage and drum & bass, his voice is built around reading the room and giving the selection space. His appearances with Run It Red and on Counterculture Radio reflect that range. This artist tee gives the microphone veteran his own piece in the collection."
+      "description": "MC Manaki has spent decades bringing microphone craft to bass music, with roots in the UK jungle scene before making Naarm/Melbourne home. From reggae and dub sound systems to house, garage and drum & bass, his voice is built around reading the room and giving the selection space. His appearances with Run It Red and on Counterculture Radio reflect that range. This artist tee gives the microphone veteran his own piece in the collection.",
+      "displayOwnerName": "Manaki"
     },
     {
       "id": "MBGVGUUILJL3C6LXZTB2SOPV",
@@ -625,7 +629,8 @@
         "A$59.00",
         "A$59.00"
       ],
-      "description": "London-born DJ Hijack grew up in Southampton around underground acid-house raves, discovering hardcore, jungle and drum & bass before making UK garage a major part of his sound. Now based in Melbourne, his Kiss HiJacked radio programme and sets bring together garage, hip-hop, reggae, dancehall, D&B and house. The Hijack tee pays tribute to that cross-genre journey and the selectors who can connect different dancefloors."
+      "description": "London-born DJ Hijack grew up in Southampton around underground acid-house raves, discovering hardcore, jungle and drum & bass before making UK garage a major part of his sound. Now based in Melbourne, his Kiss HiJacked radio programme and sets bring together garage, hip-hop, reggae, dancehall, D&B and house. The Hijack tee pays tribute to that cross-genre journey and the selectors who can connect different dancefloors.",
+      "displayOwnerName": "Hijack"
     },
     {
       "id": "KC3AXTKXMUPTIO666RULKVM5",
@@ -880,7 +885,8 @@
         "A$59.00",
         "A$59.00"
       ],
-      "description": "Tea Money is part of the Counterculture Radio family on Kiss FM, bringing jungle and drum & bass selections to the weekly show. His own radio updates document vinyl sessions and guest mixes, and he appeared with PaceNotes on the Counterculture Festival lineup in 2023. This is his artist tee in the existing Counterculture back catalogue; explore the current product image and listing for garment options."
+      "description": "Tea Money is part of the Counterculture Radio family on Kiss FM, bringing jungle and drum & bass selections to the weekly show. His own radio updates document vinyl sessions and guest mixes, and he appeared with PaceNotes on the Counterculture Festival lineup in 2023. This is his artist tee in the existing Counterculture back catalogue; explore the current product image and listing for garment options.",
+      "displayOwnerName": "Tea Money"
     },
     {
       "id": "15",
@@ -1083,7 +1089,8 @@
       "verifiedVisiblePrice": [
         "A$59.00",
         "A$59.00"
-      ]
+      ],
+      "displayOwnerName": "Lickweed"
     },
     {
       "id": "BXLCDL47ES6IA7FIDVVMKA5T",
@@ -1227,7 +1234,8 @@
       "verifiedVisiblePrice": [
         "A$99.00",
         "A$99.00"
-      ]
+      ],
+      "displayOwnerName": "Lickweed"
     },
     {
       "id": "XJBJQHBEWX72QM274XNQWE65",
@@ -1985,7 +1993,8 @@
       ],
       "path": "/artists/dj-ophelia/",
       "episodes": [],
-      "profileType": "artist"
+      "profileType": "artist",
+      "displayName": "Ophelia"
     },
     {
       "slug": "syd-dnb",
@@ -2148,7 +2157,8 @@
           "episodeSlug": "counter-culture-13-dec-2025",
           "source": "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept"
         }
-      ]
+      ],
+      "displayName": "Wasp"
     },
     {
       "slug": "mc-manaki",
@@ -2190,7 +2200,8 @@
           "episodeSlug": "counter-culture-18-oct-2025",
           "source": "https://kissfm.com.au/kiss-fm-news/dj-mc-manaki-interview-guest-mix-counterculture-show-sat-12pm"
         }
-      ]
+      ],
+      "displayName": "Manaki"
     },
     {
       "slug": "dj-hijack",
@@ -2201,7 +2212,8 @@
       ],
       "path": "/artists/dj-hijack/",
       "episodes": [],
-      "profileType": "artist"
+      "profileType": "artist",
+      "displayName": "Hijack"
     },
     {
       "slug": "ageusic",
@@ -2301,7 +2313,8 @@
       ],
       "path": "/artists/dj-tea-money/",
       "episodes": [],
-      "profileType": "artist"
+      "profileType": "artist",
+      "displayName": "Tea Money"
     },
     {
       "slug": "jungle-ting",
@@ -2357,7 +2370,8 @@
         "https://news.djcity.com/watch-lickweeds-bedroom-sessions-routine/",
         "https://bombstrikes.bandcamp.com/album/out-there",
         "https://junglecakes.bandcamp.com/album/jfb-presents-welcome-to-the-jungle"
-      ]
+      ],
+      "displayName": "Lickweed"
     },
     {
       "slug": "boom-boom-sound",
