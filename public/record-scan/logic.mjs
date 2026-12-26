@@ -43,7 +43,7 @@ export function validRecord(input){
  if(input.key&&!r.key)throw Error('Choose a valid Camelot key or Unknown.');
  if(r.barcode&&!validBarcode(r.barcode))throw Error('Barcode checksum is invalid. Leave blank if uncertain.');
  if(r.bpm===null&&!r.key){r.source='UNMEASURED';r.sourceRef=''}
- if(!['USER','PRINTED LABEL','ACOUSTICBRAINZ','UNMEASURED','LOCAL DJ METADATA'].includes(r.source)){r.source='USER';r.sourceRef=''}
+ if(!['USER','PRINTED LABEL','ACOUSTICBRAINZ','UNMEASURED','LOCAL DJ METADATA','LOCAL ANALYSIS'].includes(r.source)){r.source='USER';r.sourceRef=''}
  if(r.source==='ACOUSTICBRAINZ'&&!/^([a-f0-9-]+):[0-2]$/.test(r.sourceRef))throw Error('Historical source must match a recording.');
  return r;
 }

@@ -3,3 +3,5 @@
 label:has(+input.file:focus-visible){outline:3px solid #b7d9ef;outline-offset:2px}
 
 @media(min-width:741px){.layout{grid-template-areas:'scan editor' 'sticker editor' 'crate editor';grid-template-rows:min-content min-content 1fr}.scan{grid-area:scan}.editor{grid-area:editor}.stickerCard{grid-area:sticker}.crate{grid-area:crate}}
+
+.audioTool,.matchCard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;background:#151718}.audioTool summary{font-size:1rem}.matchCard a[aria-disabled=true]{pointer-events:none;opacity:.5}.analysisResult{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}.analysisResult h3{margin:0 0 4px}.matchRow{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.matchRow a{color:var(--accent)}
