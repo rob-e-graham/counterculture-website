@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+<title>Concentric chrome speaker</title>
+<defs>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#f0f3f5"/>
+    <stop offset=".31" stop-color="#aeb7be"/>
+    <stop offset=".58" stop-color="#727b82"/>
+    <stop offset=".82" stop-color="#b3bcc3"/>
+    <stop offset="1" stop-color="#e7ecef"/>
+  </linearGradient>
+  <linearGradient id="inner" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#68727a"/>
+    <stop offset=".45" stop-color="#22292d"/>
+    <stop offset="1" stop-color="#777f85"/>
+  </linearGradient>
+  <radialGradient id="cone" cx=".42" cy=".35" r=".73">
+    <stop offset="0" stop-color="#303436"/>
+    <stop offset=".5" stop-color="#232729"/>
+    <stop offset="1" stop-color="#141719"/>
+  </radialGradient>
+  <radialGradient id="cap" cx=".38" cy=".30" r=".81">
+    <stop offset="0" stop-color="#464c50"/>
+    <stop offset=".72" stop-color="#25292c"/>
+    <stop offset="1" stop-color="#151819"/>
+  </radialGradient>
+</defs>
+<!-- Every ring is a single true circle with the same centre. No CSS ridge joins or split quadrants. -->
+<circle cx="160" cy="160" r="156" fill="#111315" stroke="#4b5359" stroke-width="1.5"/>
+<circle cx="160" cy="160" r="152" fill="none" stroke="url(#rim)" stroke-width="5"/>
+<circle cx="160" cy="160" r="147" fill="none" stroke="#242a2e" stroke-width="2"/>
+<circle cx="160" cy="160" r="142.5" fill="#121517" stroke="url(#inner)" stroke-width="5"/>
+<circle cx="160" cy="160" r="137" fill="#101214" stroke="#080a0b" stroke-width="1.4"/>
+<circle cx="160" cy="160" r="133" fill="url(#cone)" stroke="#50575c" stroke-width="2.2"/>
+<circle cx="160" cy="160" r="126" fill="none" stroke="#353b3f" stroke-width="1.1"/>
+<circle cx="160" cy="160" r="94" fill="none" stroke="#464d51" stroke-width="2.4"/>
+<circle cx="160" cy="160" r="90.5" fill="none" stroke="#22272a" stroke-width="1.2"/>
+<circle cx="160" cy="160" r="32" fill="url(#cap)" stroke="#677075" stroke-width="2"/>
+<circle cx="160" cy="160" r="28.5" fill="none" stroke="#333b40" stroke-width="1"/>
+</svg>
