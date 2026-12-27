@@ -2154,23 +2154,35 @@
         "DETWJA3CT77JCZEIURT753GP"
       ],
       "category": "Resident MC",
-      "bio": "MC Wasp is a rapper, producer and microphone host from south-east Melbourne, with roots in underground boom-bap hip-hop and a catalogue which extends into electronic bass music. His debut solo album Chronicles of the Spider-Wasp was released on WaspzNest on 16 April 2015, with production credited to Wasp himself. His artist biography names influences ranging from the Beastie Boys and Ice-T to the Prodigy and Roni Size, and his collaboration with Mac Summer, Hands In Our Tills, connects his vocal work with drum and bass. As a Counterculture resident MC, Wasp was billed with Erney Dee for the Kiss FM show on 14 September 2024, and with Tea Cosy and C:1 on 13 December 2025. His history with Melbourne jungle includes Wobble, where founder Cubist named Wasp among the rotating residents in 2012, and Run It Red sessions alongside MC Manaki.",
+      "bio": "Wasp is a rapper, producer and resident MC from south-east Melbourne. Rooted in underground boom-bap hip-hop, his sound moves across rap, jungle, drum & bass and electronic bass music. He released his 20-track, self-produced debut solo album Chronicles of the Spider-Wasp on WaspzNest on 16 April 2015. Fossil followed in 2019, and in 2020 he contributed rap vocals to Mac Summer’s Hands In Our Tills. Wasp has been part of Melbourne’s jungle history since at least the 2009 Wobble nights at The Night Owl, billed alongside SpinFX, Cubist and the original crew. In 2012 Cubist named him among Wobble’s rotating residents. On Counterculture Radio, he appeared with Erney Dee in September 2024 and with Tea Cosy and C:1 in December 2025. He has also appeared at Run It Red sessions alongside MC Manaki.",
       "links": [
         {
-          "label": "bandcamp",
+          "label": "Bandcamp",
           "url": "https://spider-wasp.bandcamp.com/"
         },
         {
-          "label": "facebook",
-          "url": "https://www.facebook.com/spiderwaspmc"
+          "label": "SoundCloud",
+          "url": "https://soundcloud.com/mc-wasp"
+        },
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/artist/1rqHGyuvuwCS0obGYXxd8C"
         },
         {
           "label": "triple j Unearthed",
           "url": "https://www.abc.net.au/triplejunearthed/artist/mc-wasp"
         },
         {
-          "label": "spotify",
-          "url": "https://open.spotify.com/artist/1rqHGyuvuwCS0obGYXxd8C"
+          "label": "Instagram",
+          "url": "https://www.instagram.com/instawaspmc/"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/spiderwaspmc"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://youtube.com/@mc_wasp"
         }
       ],
       "path": "/djs/mc-wasp/",
@@ -2188,7 +2200,10 @@
         "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept",
         "https://kissfm.com.au/this-weeks/counterculture-tea-cosy-mc-wasp-w-guest-c1-summer-sending-sat-12pm",
         "https://ra.co/events/2292905",
-        "https://beat.com.au/qa-eden-krumins-aka-cubist-aka-dr-no/"
+        "https://beat.com.au/qa-eden-krumins-aka-cubist-aka-dr-no/",
+        "https://ra.co/events/108516",
+        "https://ra.co/events/122874",
+        "https://themusic.com.au/features/have-you-heard-mc-wasp-and-dj-dopebeat/n3uws7K1tLc/08-02-17"
       ],
       "residentMixes": [],
       "archiveSources": [
@@ -2198,10 +2213,71 @@
         },
         {
           "episodeSlug": "counter-culture-13-dec-2025",
-          "source": "https://kissfm.com.au/kiss-fm-news/erney-dee-mc-wasp-counter-culture-guest-mix-12pm-sat-14th-sept"
+          "source": "https://kissfm.com.au/this-weeks/counterculture-tea-cosy-mc-wasp-w-guest-c1-summer-sending-sat-12pm"
         }
       ],
-      "displayName": "Wasp"
+      "displayName": "Wasp",
+      "location": "South-east Melbourne, Australia",
+      "officialReleases": [
+        {
+          "title": "Chronicles of the Spider-Wasp",
+          "year": "2015",
+          "kind": "Debut solo album · WaspzNest · produced by Wasp",
+          "sourceLabel": "Bandcamp",
+          "url": "https://spider-wasp.bandcamp.com/album/chronicles-of-the-spider-wasp"
+        },
+        {
+          "title": "Welcome To The Show",
+          "year": "2015",
+          "kind": "From Chronicles of the Spider-Wasp",
+          "sourceLabel": "Bandcamp",
+          "url": "https://spider-wasp.bandcamp.com/track/welcome-to-the-show"
+        },
+        {
+          "title": "Fossil",
+          "year": "2019",
+          "kind": "Artist pick · hip-hop",
+          "sourceLabel": "triple j Unearthed artist page",
+          "url": "https://www.abc.net.au/triplejunearthed/artist/mc-wasp"
+        },
+        {
+          "title": "Hands In Our Tills",
+          "year": "2020",
+          "kind": "Mac Summer featuring MC Wasp · rap vocals",
+          "sourceLabel": "Mac Summer release page",
+          "url": "https://macsummermusic.com/music/hands-in-our-tills"
+        },
+        {
+          "title": "Dirty Drawers",
+          "year": "2024",
+          "kind": "Single · listed on the artist’s catalogue",
+          "sourceLabel": "Spotify artist page",
+          "url": "https://open.spotify.com/artist/1rqHGyuvuwCS0obGYXxd8C"
+        }
+      ],
+      "profileGigs": [
+        {
+          "title": "BACK2BREAKS — Counterculture × The Beat Down × LSD",
+          "date": "2027-02-20",
+          "startLocal": "2027-02-20T19:00:00+11:00",
+          "endLocal": "2027-02-21T04:00:00+11:00",
+          "timezone": "Australia/Hobart",
+          "time": "Event schedule on YouGig",
+          "venue": "Twisted Lime · Hobart TAS",
+          "region": "Australia",
+          "genres": [
+            "Breakbeat",
+            "Jungle",
+            "Drum & bass"
+          ],
+          "promoter": "Counterculture × The Beat Down × LSD",
+          "lineupNote": "Announced pairing: SPINFX & WASP. Full line-up, set times and ticket details at the official event page.",
+          "url": "https://yougig.events/event/b3e60eca-2c93-487d-ac65-9e62fb964835",
+          "sourceName": "YouGig · organiser listing",
+          "verified": true,
+          "checkedAt": "2026-12-28"
+        }
+      ]
     },
     {
       "slug": "mc-manaki",
