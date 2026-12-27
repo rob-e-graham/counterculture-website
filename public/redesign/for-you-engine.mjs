@@ -13,15 +13,23 @@ export function model(D,dir){
  const owner=Object.fromEntries(artists.map(a=>[a.id,a]));
  const stations=(dir?.stations||[]).filter(s=>s.kind==='station'||s.kind==='show').filter(s=>/^https:\/\//.test(s.url||'')).map(s=>({type:'station',id:slug(s.name),title:s.name,url:s.name==='Counterculture Radio'?'/radio/#counterculture':s.playerUrl||s.url,styles:uniq((s.styles||[]).map(style)),sub:s.city||s.region,source:s.source}));
  const art=D.products.filter(p=>p.availability!=='coming-soon'&&p.images?.length&&p.url).map(p=>({type:'art',id:p.id,title:p.title,url:'/products/'+encodeURIComponent(p.id)+'/',styles:uniq([...extract(p.title),...(owner[p.owner]?.styles||[])]),artist:p.owner,format:format(p.title),sub:p.ownerName,img:localImage(p)}));
+ const linked=Object.fromEntries(D.episodes.map(e=>[e.slug,D.artists.filter(a=>(a.archiveSources||[]).some(x=>x.episodeSlug===e.slug&&typeof x.source==='string'&&x.source.startsWith('https://'))).map(a=>a.slug)]));
  const radio=D.episodes.filter(e=>/^https:\/\//.test(e.source||'')).map(e=>{
   const a=artists.find(a=>[a.title,D.artists.find(x=>x.slug===a.id)?.name].filter(Boolean).some(n=>String(e.artist||'').toLowerCase()===n.toLowerCase()));
-  return {type:'show',id:e.slug,title:e.title,url:e.source,artist:a?.id,styles:uniq([...extract(e.title),...(a?.styles||[])]),sub:e.date+' · '+e.artist};
+  return {type:'show',id:e.slug,title:e.title,url:e.source,artist:a?.id||linked[e.slug]?.[0],artists:uniq([...(a?[a.id]:[]),...(linked[e.slug]||[])]),styles:uniq([...extract(e.title),...(a?.styles||[])]),sub:e.date+' · '+e.artist};
  });
- return {artists,stations,art,radio,genres:uniq([...styles.map(([n])=>style(n)),...stations.flatMap(s=>s.styles)]).sort().map(id=>({id,title:label(id)})),formats:uniq(art.map(a=>a.format)).sort().map(id=>({id,title:label(id)}))};
+ const knownUrls=new Set(radio.map(r=>r.url));
+ for(const a of D.artists.filter(a=>owner[a.slug])) for(const mix of a.residentMixes||[]){
+  if(!/^https:\/\//.test(mix.url||'')||!/^https:\/\//.test(mix.source||'')||!mix.title)continue;
+  if(knownUrls.has(mix.url)) {const existing=radio.find(r=>r.url===mix.url);existing.artists=uniq([...(existing.artists||[]),a.slug]);continue;}
+  knownUrls.add(mix.url);radio.push({type:'show',id:'mix:'+mix.url,title:mix.title,url:mix.url,artist:a.slug,artists:[a.slug],styles:owner[a.slug].styles,sub:[mix.publisher,mix.date].filter(Boolean).join(' · '),source:mix.source});
+ }
+ const gigs=(D.gigs||[]).filter(g=>g.verified===true&&/^https:\/\//.test(g.url||'')&&Number.isFinite(Date.parse(g.startLocal))).map(g=>({type:'gig',id:g.url,title:g.title,url:g.url,styles:uniq((g.genres||[]).map(style)),artists:artists.filter(a=>(g.lineup||[]).some(x=>slug(x)===slug(a.title)||slug(x)===slug(D.artists.find(y=>y.slug===a.id)?.name))).map(a=>a.id),sub:[g.date,g.venue,g.time].filter(Boolean).join(' · '),start:g.startLocal,end:g.endLocal||g.startLocal}));
+ return {artists,stations,art,radio,gigs,genres:uniq([...styles.map(([n])=>style(n)),...stations.flatMap(s=>s.styles)]).sort().map(id=>({id,title:label(id)})),formats:uniq(art.map(a=>a.format)).sort().map(id=>({id,title:label(id)}))};
 }
 export function clean(raw,m){
- const allowed={artists:m.artists.map(a=>a.id),stations:m.stations.map(a=>a.id),art:m.art.map(a=>a.id),genres:m.genres.map(a=>a.id),formats:m.formats.map(a=>a.id)};
- if(raw?.enabled!==true)return {enabled:false,artists:[],stations:[],art:[],genres:[],formats:[]};
+ const allowed={artists:m.artists.map(a=>a.id),stations:m.stations.map(a=>a.id),art:m.art.map(a=>a.id),genres:m.genres.map(a=>a.id),formats:m.formats.map(a=>a.id),shows:m.radio.map(a=>a.id)};
+ if(raw?.enabled!==true)return {enabled:false,artists:[],stations:[],art:[],genres:[],formats:[],shows:[]};
  return {enabled:true,...Object.fromEntries(Object.entries(allowed).map(([k,ids])=>[k,uniq(Array.isArray(raw[k])?raw[k].filter(v=>ids.includes(v)):[]).slice(0,100)]))};
 }
 export function rank(m,p,radioOnly=false){
@@ -29,8 +37,9 @@ export function rank(m,p,radioOnly=false){
  const rows=radioOnly?[...m.stations,...m.radio]:[...m.artists,...m.stations,...m.art,...m.radio];
  const favouriteStationStyles=uniq(m.stations.filter(s=>p.stations.includes(s.id)).flatMap(s=>s.styles));
  const ranked=rows.map((r,i)=>{let score=0,reasons=[];const add=(n,s)=>{score+=n;reasons.push(s)};
-  if(r.artist&&p.artists.includes(r.artist))add(r.type==='artist'?12:8,r.type==='artist'?'You follow this artist':'From an artist you follow');
+  if(followed(r,p))add(r.type==='artist'?12:8,r.type==='artist'?'You follow this artist':'From an artist you follow');
   if(r.type==='station'&&p.stations.includes(r.id))add(12,'One of your stations');
+  if(r.type==='show'&&p.shows.includes(r.id))add(14,'Archive show saved to your crate');
   if(r.type==='art'&&p.art.includes(r.id))add(14,'Artwork you saved');
   else if(r.type==='art'&&m.art.some(a=>p.art.includes(a.id)&&a.artist===r.artist))add(4,'More from a creator you saved');
   if(r.format&&p.formats.includes(r.format))add(3,'Your '+label(r.format).toLowerCase()+' interest');
@@ -46,3 +55,19 @@ export function rank(m,p,radioOnly=false){
  ranked.forEach(take);
  return out;
 }
+
+// Only explicit artist IDs and existing source-backed associations; never infer a lineup.
+const followed=(r,p)=>[r.artist,...(r.artists||[])].some(id=>id&&p.artists.includes(id));
+export function following(m,p,radioOnly=false,now=Date.now()){
+ p=clean(p,m);if(!p.enabled)return [];
+ const upcoming=m.gigs.filter(g=>Number.isFinite(Date.parse(g.end))&&Date.parse(g.end)>=now);
+ const rows=radioOnly?[...m.stations,...m.radio]:[...m.artists,...m.art,...m.stations,...m.radio,...upcoming];
+ return rows.filter(r=>followed(r,p)||r.type==='station'&&p.stations.includes(r.id)).map(r=>({...r,reasons:[r.type==='station'?'Your favourite station':r.type==='artist'?'You follow this artist':r.type==='gig'?'Verified event lineup includes an artist you follow':r.type==='show'?'Existing archive links to an artist you follow':'From an artist you follow']}));
+}
+export function crate(m,p,radioOnly=false){
+ p=clean(p,m);if(!p.enabled)return [];
+ const rows=radioOnly?[...m.stations,...m.radio]:[...m.artists,...m.art,...m.stations,...m.radio];
+ return rows.filter(r=>({artist:p.artists,art:p.art,station:p.stations,show:p.shows})[r.type].includes(r.id)).map(r=>({...r,reasons:[r.type==='artist'?'Following locally':'Saved locally · not a purchase or ownership record']}));
+}
+export function exportPrefs(p,m){return {schema:'counterculture.local-preferences/1',preferences:clean(p,m)}}
+export function restorePrefs(doc,m){if(!doc||doc.schema!=='counterculture.local-preferences/1'||doc.preferences?.enabled!==true||typeof doc.preferences!=='object')throw new Error('Choose a Counterculture preferences export.');return clean(doc.preferences,m)}
