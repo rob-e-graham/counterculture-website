@@ -4298,6 +4298,69 @@
       "calendarUrl": "https://www.instagram.com/mlb.dnb/p/DgO6dKZIxFL/"
     },
     {
+      "title": "Wildlands Festival — Brisbane",
+      "date": "2026-12-31",
+      "startLocal": "2026-12-31T14:30:00+10:00",
+      "endLocal": "2027-01-01T00:30:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "2:30 pm–12:30 am next day AEST (RA listing; check festival for gate times)",
+      "venue": "Brisbane Showgrounds · Bowen Hills QLD",
+      "region": "Australia",
+      "genres": [
+        "Electronic",
+        "Jungle",
+        "DnB",
+        "UKG",
+        "Bass"
+      ],
+      "promoter": "Untitled Group",
+      "lineup": [
+        "Nia Archives",
+        "Hamdi",
+        "Oppidan",
+        "Overmono",
+        "Lens",
+        "MPH",
+        "WORSHIP"
+      ],
+      "url": "https://ra.co/events/2498640",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-28",
+      "ticketUrl": "https://www.wildlandsfestival.com.au/qld/tickets"
+    },
+    {
+      "title": "SUB/Stance032 — New Years Eve",
+      "date": "2026-12-31",
+      "startLocal": "2026-12-31T18:00:00+08:00",
+      "endLocal": "2027-01-01T02:00:00+08:00",
+      "timezone": "Australia/Perth",
+      "time": "6:00 pm–2:00 am next day AWST",
+      "venue": "201 Below · North Fremantle WA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Jungle"
+      ],
+      "promoter": "SUB/Stance",
+      "lineup": [
+        "Tech Dreams",
+        "Jaise",
+        "Syrus",
+        "Sardi",
+        "Dazz K",
+        "Tim Solace",
+        "Bassflex",
+        "Jaydubya",
+        "Replica & Skope"
+      ],
+      "url": "https://ra.co/events/2584955",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-28",
+      "ticketUrl": "https://tickets.oztix.com.au/outlet/event/2a0a4765-a219-4cba-8995-f26721c0c140"
+    },
+    {
       "title": "N.O.B.U. NYD Festival",
       "date": "2027-01-01",
       "startLocal": "2027-01-01T14:00:00+08:00",
@@ -4414,9 +4477,9 @@
       "title": "SHMEERE FEST",
       "date": "2027-01-08",
       "startLocal": "2027-01-08T20:00:00+11:00",
-      "endLocal": null,
+      "endLocal": "2027-01-09T03:00:00+11:00",
       "timezone": "Australia/Sydney",
-      "time": "8:00 pm AEDT",
+      "time": "8:00 pm–3:00 am next day AEDT",
       "venue": "Burdekin Hotel · Darlinghurst NSW",
       "region": "Australia",
       "genres": [
@@ -4432,13 +4495,18 @@
         "Bensley",
         "Suune",
         "Riddo",
+        "UBERMOON",
+        "Howabout",
+        "Emdorphins",
         "Streetflicker",
-        "Exemplr"
+        "Thierry D",
+        "Exemplr",
+        "Wubble"
       ],
       "url": "https://tickets.oztix.com.au/outlet/event/b7040ab4-e1da-4e68-a051-c5269ebc4959",
       "sourceName": "tickets.oztix.com.au",
       "verified": true,
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2026-12-28"
     },
     {
       "title": "IMANU (NL)",
@@ -4730,6 +4798,29 @@
       "checkedAt": "2026-12-27"
     },
     {
+      "title": "LIVE AT 50 — Girls Don't Sync (UK)",
+      "date": "2027-01-22",
+      "startLocal": "2027-01-22T22:00:00+11:00",
+      "endLocal": "2027-01-23T03:00:00+11:00",
+      "timezone": "Australia/Sydney",
+      "time": "10:00 pm–3:00 am next day AEDT",
+      "venue": "Fiction Club · Canberra ACT",
+      "region": "Australia",
+      "genres": [
+        "UKG",
+        "Bass",
+        "House"
+      ],
+      "promoter": "Fiction Club",
+      "lineup": [
+        "Girls Don't Sync"
+      ],
+      "url": "https://events.humanitix.com/girlsdontsync",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-28"
+    },
+    {
       "title": "Ghost Dice presents AVE INFERNUM",
       "date": "2027-01-22",
       "startLocal": "2027-01-22T23:00:00+11:00",
@@ -4755,6 +4846,29 @@
       "sourceName": "moshtix.com.au",
       "verified": true,
       "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "Showdown Championship",
+      "date": "2027-01-23",
+      "startLocal": "2027-01-23T17:00:00+11:00",
+      "endLocal": "2027-01-24T02:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "5:00 pm–2:00 am next day AEDT",
+      "venue": "QQQ ST. Park · Collingwood VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "DnB",
+        "Dubstep",
+        "UKG",
+        "Jungle",
+        "Bass"
+      ],
+      "promoter": "BEATDOWN; QQQ ST. Park; Showdownaus",
+      "lineup": [],
+      "url": "https://ra.co/events/2581346",
+      "sourceName": "ra.co",
+      "verified": true,
+      "checkedAt": "2026-12-28"
     },
     {
       "title": "The World of Drum & Bass",
@@ -4942,6 +5056,95 @@
       "ticketUrl": "https://megatix.com.au/events/kelvin373-melbourne"
     },
     {
+      "title": "SHUFFA (UK) + Sophia Violet (UK)",
+      "date": "2027-02-06",
+      "startLocal": "2027-02-06T15:00:00+11:00",
+      "endLocal": "2027-02-06T21:30:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "3:00 pm–9:30 pm AEDT",
+      "venue": "Bourke Street Courtyard · Melbourne VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "UKG",
+        "House",
+        "Bass"
+      ],
+      "promoter": "Ashby Projects",
+      "lineup": [
+        "SHUFFA",
+        "Sophia Violet",
+        "Kiara Friend",
+        "dozie"
+      ],
+      "url": "https://eventflo.io/event/shuffa-sophia-violet-kiara-friend-more",
+      "sourceName": "eventflo.io",
+      "verified": true,
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "title": "Collingwood Yards Pride Party",
+      "date": "2027-02-07",
+      "startLocal": "2027-02-07T14:00:00+11:00",
+      "endLocal": "2027-02-07T22:00:00+11:00",
+      "timezone": "Australia/Melbourne",
+      "time": "2:00 pm–10:00 pm AEDT",
+      "venue": "Collingwood Yards · Collingwood VIC",
+      "region": "Melbourne / Victoria",
+      "genres": [
+        "Bass",
+        "Electronic",
+        "House",
+        "Techno"
+      ],
+      "promoter": "Collingwood Yards",
+      "lineup": [
+        "2 Factor Authentication",
+        "Afrodisiac",
+        "Aqueerius",
+        "BB Lambo",
+        "House Mum",
+        "Juicy Fruit",
+        "Katie Pearson",
+        "Meat Raffle",
+        "naycab",
+        "Primary Thug",
+        "Sophie Forrest",
+        "Stev Zar",
+        "WVCHWY",
+        "Yarra"
+      ],
+      "url": "https://events.humanitix.com/collingwoodyardspride",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-28"
+    },
+    {
+      "title": "Inhibit Rooftop Party ft. KELVIN373",
+      "date": "2027-02-07",
+      "startLocal": "2027-02-07T15:00:00+08:00",
+      "endLocal": "2027-02-07T21:00:00+08:00",
+      "timezone": "Australia/Perth",
+      "time": "3:00 pm–9:00 pm AWST",
+      "venue": "The Aviary · Perth WA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Jungle"
+      ],
+      "promoter": "Inhibit",
+      "lineup": [
+        "Kelvin 373",
+        "Swaglord Savannah",
+        "Flashcult",
+        "Sakapaka",
+        "Kico"
+      ],
+      "url": "https://heatseeker.oztix.com.au/outlet/event/6e52660a-d3fb-4bd1-af41-0055b6dafdcc",
+      "sourceName": "heatseeker.oztix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-28"
+    },
+    {
       "title": "Wizard of Kingston Summer Campout",
       "date": "2027-02-12",
       "startLocal": "2027-02-12T12:00:00+10:00",
@@ -5006,6 +5209,31 @@
       "sourceName": "www.eventbrite.com",
       "verified": true,
       "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "SUB-TRIBE at Felons Barrel Room",
+      "date": "2027-02-19",
+      "startLocal": "2027-02-19T19:00:00+11:00",
+      "endLocal": null,
+      "timezone": "Australia/Sydney",
+      "time": "7:00 pm AEDT",
+      "venue": "Felons Barrel Room · Manly NSW",
+      "region": "Australia",
+      "genres": [
+        "Dub",
+        "Reggae",
+        "Dancehall",
+        "Jungle",
+        "Bass"
+      ],
+      "promoter": "Felons Brewing Co.; Niche Productions",
+      "lineup": [
+        "SUB-TRIBE"
+      ],
+      "url": "https://www.moshtix.com.au/v2/event/sub-tribe-at-felons-barrel-room/203890",
+      "sourceName": "www.moshtix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-28"
     },
     {
       "title": "Mystery Mountain",
