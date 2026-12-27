@@ -1883,20 +1883,28 @@
       "bio": "Rob Graham has been part of Australian dance music since the early Sydney rave years, discovering jungle in London before taking his record collection and turntablism across the east coast and Tasmania. In the early 2000s, his three-deck performances with Dave Norris combined scratch technique with breakbeat culture; he was already documented playing Melbourne's Broken Home in 2004. A fixture at Revolver's Late Show from 2005, he also held a rotating residency at Cubist's Wobble, powered by the Heartical Hi Fi Soundsystem. Behind the counter, he founded Gutterhype Records, which evolved into Special Request, and later co-created Footscray's Counterweight Vinyl with Sam D-Gen Hastings. SpinFX's selections move between hardcore breakbeats, jungle and bass music, with vinyl and sound-system culture at the centre. Counterculture Radio on Kiss FM is a continuation of that work: bringing selectors, MCs, record collectors and independent scenes into the same room.",
       "links": [
         {
-          "label": "Mixcloud",
-          "url": "https://www.mixcloud.com/KissFM/"
+          "label": "SoundCloud",
+          "url": "https://soundcloud.com/gutterhype"
         },
         {
           "label": "Mixcloud",
           "url": "https://www.mixcloud.com/spinfx/"
         },
         {
-          "label": "SoundCloud (promoter linked; individual shows unverified)",
-          "url": "https://soundcloud.com/robspinfx"
+          "label": "Instagram",
+          "url": "https://www.instagram.com/spinfx/"
         },
         {
-          "label": "Kiss FM",
+          "label": "Facebook",
+          "url": "https://www.facebook.com/djspinfx/"
+        },
+        {
+          "label": "KISS FM radio archive",
           "url": "https://kissfm.com.au/author/robgraham"
+        },
+        {
+          "label": "KISS FM on Mixcloud",
+          "url": "https://www.mixcloud.com/KissFM/"
         }
       ],
       "path": "/djs/dj-spinfx/",
@@ -1921,7 +1929,8 @@
           "publisher": "DJ SPINFX / Mixcloud",
           "duration": 3164,
           "date": null,
-          "source": "https://www.mixcloud.com/spinfx/"
+          "source": "https://www.mixcloud.com/spinfx/",
+          "rightsStatus": "DJ mix / radio archive · source listening only; download and sale rights unverified"
         },
         {
           "title": "MC Spikey Tee & DJ Spinfx Live at Revolver 16.12.23",
@@ -1929,7 +1938,8 @@
           "publisher": "DJ SPINFX / Mixcloud",
           "duration": 3317,
           "date": "2023-12-16",
-          "source": "https://www.mixcloud.com/spinfx/"
+          "source": "https://www.mixcloud.com/spinfx/",
+          "rightsStatus": "DJ mix / radio archive · source listening only; download and sale rights unverified"
         },
         {
           "title": "COUNTERCULTURE EPISODE 1 - DJ SPINFX - KISS FM",
@@ -1937,7 +1947,8 @@
           "publisher": "DJ SPINFX / Mixcloud",
           "duration": 5017,
           "date": null,
-          "source": "https://www.mixcloud.com/spinfx/"
+          "source": "https://www.mixcloud.com/spinfx/",
+          "rightsStatus": "DJ mix / radio archive · source listening only; download and sale rights unverified"
         },
         {
           "title": "DJ SPINFX - JUNGLE VINYL MIX - THE BLEND PBS MELBOURNE - AUG 2021",
@@ -1945,7 +1956,8 @@
           "publisher": "DJ SPINFX / Mixcloud",
           "duration": 4352,
           "date": "2021-08",
-          "source": "https://www.mixcloud.com/spinfx/"
+          "source": "https://www.mixcloud.com/spinfx/",
+          "rightsStatus": "DJ mix / radio archive · source listening only; download and sale rights unverified"
         },
         {
           "title": "DJ SPINFX - VINYL MIX @ ESOTERIC FESTIVAL 2019 - SNAKE PIT + SUB TEMPLE SOUND",
@@ -1953,7 +1965,8 @@
           "publisher": "DJ SPINFX / Mixcloud",
           "duration": 4800,
           "date": "2019",
-          "source": "https://www.mixcloud.com/spinfx/"
+          "source": "https://www.mixcloud.com/spinfx/",
+          "rightsStatus": "DJ mix / radio archive · source listening only; download and sale rights unverified"
         },
         {
           "title": "SPINFX VS PHIL K + NU BREED 2002",
@@ -1961,7 +1974,8 @@
           "publisher": "DJ SPINFX / Mixcloud",
           "duration": 3557,
           "date": "2002",
-          "source": "https://www.mixcloud.com/spinfx/"
+          "source": "https://www.mixcloud.com/spinfx/",
+          "rightsStatus": "DJ mix / radio archive · source listening only; download and sale rights unverified"
         },
         {
           "title": "Modern Hypnosis: DJ Spinfx: Oct 17",
@@ -1969,7 +1983,8 @@
           "publisher": "DJ SPINFX / Mixcloud",
           "duration": 3614,
           "date": null,
-          "source": "https://www.mixcloud.com/spinfx/"
+          "source": "https://www.mixcloud.com/spinfx/",
+          "rightsStatus": "DJ mix / radio archive · source listening only; download and sale rights unverified"
         }
       ],
       "archiveSources": [
@@ -1980,6 +1995,34 @@
         {
           "episodeSlug": "counter-culture-06-jan-2024",
           "source": "https://kissfm.com.au/playlist/counterculture-e-p-24-06-01-24-dj-spinfx-spikey-tee-live-revs-vinyls-takeover"
+        }
+      ],
+      "location": "Melbourne, Australia",
+      "featuredListening": true,
+      "externalListening": [
+        {
+          "title": "DJ SPINFX - LIVE VINYL MIX - ESOTERIC FESTIVAL 2019 - SNAKE PIT + SUB TEMPLE",
+          "publisher": "SpinFX / SoundCloud",
+          "kind": "DJ mix · source listening only",
+          "url": "https://soundcloud.com/gutterhype/eso-mix-20"
+        },
+        {
+          "title": "DJ SPINFX - Koolizm - WIP",
+          "publisher": "SpinFX / SoundCloud",
+          "kind": "WIP · rights and release status unverified",
+          "url": "https://soundcloud.com/gutterhype/koolizm"
+        },
+        {
+          "title": "DJ SPINFX REVOLVER LATE SHOW SUNDAY 5-7AM VINYL MIX",
+          "publisher": "SpinFX / SoundCloud",
+          "kind": "DJ mix · source listening only",
+          "url": "https://soundcloud.com/gutterhype/spinfx-late-show-26-08-17"
+        },
+        {
+          "title": "VINYLS w/ Spinfx - 13.08.22",
+          "publisher": "Revolver Upstairs / SoundCloud",
+          "kind": "Publisher upload / repost · source listening only",
+          "url": "https://soundcloud.com/revolverupstairs/vinyls-w-spinfx-130822"
         }
       ]
     },
