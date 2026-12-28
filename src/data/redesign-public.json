@@ -2224,7 +2224,25 @@
       "path": "/artists/dj-ophelia/",
       "episodes": [],
       "profileType": "artist",
-      "displayName": "Ophelia"
+      "displayName": "Ophelia",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/ophelia_dnb/"
+        },
+        {
+          "label": "Artist website",
+          "url": "https://ophelia3.bandzoogle.com/"
+        },
+        {
+          "label": "SoundCloud – Pola & Bryson mix",
+          "url": "https://soundcloud.com/ella-wake/ophelia-pola-bryson"
+        },
+        {
+          "label": "SoundCloud – Dillinja mix",
+          "url": "https://soundcloud.com/ella-wake/ophelia-dillinja-07-03-26"
+        }
+      ]
     },
     {
       "slug": "syd-dnb",
@@ -2309,7 +2327,17 @@
       ],
       "path": "/artists/dyzlexic/",
       "episodes": [],
-      "profileType": "artist"
+      "profileType": "artist",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/dan.dyzlexic/"
+        },
+        {
+          "label": "Bandcamp – Ill-Literate",
+          "url": "https://dyzlexic.bandcamp.com/album/ill-literate"
+        }
+      ]
     },
     {
       "slug": "gutterhype",
@@ -2320,7 +2348,13 @@
       ],
       "path": "/collections/gutterhype/",
       "episodes": [],
-      "profileType": "creator"
+      "profileType": "creator",
+      "links": [
+        {
+          "label": "SoundCloud · Gutterhype / SpinFX",
+          "url": "https://soundcloud.com/gutterhype"
+        }
+      ]
     },
     {
       "slug": "jungle-mania",
@@ -2513,6 +2547,10 @@
         {
           "label": "Artist links (Instagram, music and recordings)",
           "url": "https://linktr.ee/mcmanaki"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/mcmanaki/"
         }
       ],
       "path": "/djs/mc-manaki/",
@@ -2553,7 +2591,21 @@
       "path": "/artists/dj-hijack/",
       "episodes": [],
       "profileType": "artist",
-      "displayName": "Hijack"
+      "displayName": "Hijack",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/deejayhijack/"
+        },
+        {
+          "label": "Artist links",
+          "url": "https://linktr.ee/deejayhijack"
+        },
+        {
+          "label": "KISS FM · Kiss HiJacked",
+          "url": "https://kissfm.com.au/show/kiss-hijacked"
+        }
+      ]
     },
     {
       "slug": "ageusic",
@@ -2572,6 +2624,18 @@
         {
           "label": "Off Me Nut release",
           "url": "https://offmenutrecords.bandcamp.com/track/spongebob-squarewave-clap-yo-hands-ageusics-vengabounce-remix"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/_ageusic_/"
+        },
+        {
+          "label": "Bandcamp",
+          "url": "https://ageusic.bandcamp.com/music"
+        },
+        {
+          "label": "SoundCloud",
+          "url": "https://soundcloud.com/ageusic"
         }
       ],
       "path": "/djs/ageusic/",
@@ -2654,7 +2718,13 @@
       "path": "/artists/dj-tea-money/",
       "episodes": [],
       "profileType": "artist",
-      "displayName": "Tea Money"
+      "displayName": "Tea Money",
+      "links": [
+        {
+          "label": "KISS FM · Counterculture host archive",
+          "url": "https://kissfm.com.au/show/counter-culture"
+        }
+      ]
     },
     {
       "slug": "jungle-ting",
@@ -2686,6 +2756,10 @@
         {
           "label": "Facebook",
           "url": "https://facebook.com/DJLickweed"
+        },
+        {
+          "label": "Artist music & mixes",
+          "url": "https://linktr.ee/lickweed"
         }
       ],
       "path": "/artists/dj-lickweed/",
@@ -2726,6 +2800,10 @@
         {
           "label": "SoundCloud",
           "url": "https://soundcloud.com/ben-pot-385190729"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/boomboomsoundsystem/"
         }
       ],
       "path": "/artists/boom-boom-sound/",
@@ -2797,6 +2875,14 @@
         {
           "label": "facebook",
           "url": "https://www.facebook.com/countjiggamusic/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/countjigga/"
+        },
+        {
+          "label": "Artist links",
+          "url": "https://linktr.ee/countjigga"
         }
       ],
       "path": "/djs/zero1/",
@@ -2839,7 +2925,17 @@
       ],
       "path": "/artists/jnr-stax/",
       "episodes": [],
-      "profileType": "artist"
+      "profileType": "artist",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/jnrstax/"
+        },
+        {
+          "label": "Discogs record shop",
+          "url": "https://www.discogs.com/seller/zjnrbush/profile"
+        }
+      ]
     },
     {
       "slug": "jangala",
@@ -2995,7 +3091,16 @@
       "products": [],
       "category": "Resident",
       "bio": "From Aotearoa New Zealand and now based in Melbourne, Subz is a jungle and drum and bass selector deeply connected to the local sound-system community. Echo Chamber Sound's LQ names Subz and Erney D among the crew who run the rig, which brings dub, dancehall, jungle and bass together. His Run It Red appearances include the Kloke EP launch at Bar 303 in June 2023, DJ Trace and Doc Scott at Howler in 2024, and a back-to-back booking with Zero1 for Bailey that October. In 2026 the crew billed Subz alongside Ray Keith and at its 1994 jungle special. He also joined Counterculture's Spring Session at Howler on 19 September 2026.",
-      "links": [],
+      "links": [
+        {
+          "label": "Echo Chamber Sound · crew feature",
+          "url": "https://elgranmono.com.au/SOUND-SYSTEMS-OF-MELBOURNE"
+        },
+        {
+          "label": "Run it Red · published DJ line-up",
+          "url": "https://ra.co/events/1890660"
+        }
+      ],
       "path": "/djs/subz/",
       "resident": true,
       "episodes": [],
