@@ -49,3 +49,15 @@
 /record-scan/index.html
   ! Permissions-Policy
   Permissions-Policy: camera=(), microphone=(self), geolocation=()
+
+/checkout
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+
+/checkout/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store, max-age=0
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
