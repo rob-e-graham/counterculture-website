@@ -1,7 +1,7 @@
 ---
 import RedesignShell from "../../components/RedesignShell.astro";
 import D from "../../data/redesign-public.json";
-export function getStaticPaths(){return D.products.map(item=>({params:{slug:item.id},props:{item,pageTitle:item.title,route:'product/'+item.id}}));}
-const {item,artist,pageTitle,route}=Astro.props;
+export function getStaticPaths(){return D.products.map(item=>({params:{slug:item.id},props:{item,pageTitle:item.title,route:'product/'+item.id,privatePreview:item.availability==='coming-soon'}}));}
+const {item,artist,pageTitle,route,privatePreview}=Astro.props;
 ---
-<RedesignShell {route} {pageTitle} {item} {artist} />
+<RedesignShell {route} {pageTitle} {item} {artist} {privatePreview} />

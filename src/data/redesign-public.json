@@ -1869,6 +1869,69 @@
         "A$59.00",
         "A$59.00"
       ]
+    },
+    {
+      "id": "GZI4VBD4RYUIBW5C5Y3KUG43",
+      "title": "DJ PRESSED X COUNTERCULTURE — Staple Tee",
+      "price": "59",
+      "owner": "dj-pressed",
+      "ownerName": "DJ Pressed",
+      "kind": "Artist",
+      "availability": "coming-soon",
+      "images": [
+        {
+          "label": "Black / Front",
+          "path": "/assets/shop/dj-pressed/black-front.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "label": "Black / Back",
+          "path": "/assets/shop/dj-pressed/black-back.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
+        },
+        {
+          "label": "Athletic Heather / Front",
+          "path": "/assets/shop/dj-pressed/athletic-heather-front.png",
+          "displayAlpha": true,
+          "displayHalo": "202,205,210"
+        },
+        {
+          "label": "Athletic Heather / Back",
+          "path": "/assets/shop/dj-pressed/athletic-heather-back.png",
+          "displayAlpha": true,
+          "displayHalo": "202,205,210"
+        }
+      ],
+      "colourways": [
+        {
+          "colour": "Black",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        },
+        {
+          "colour": "Athletic Heather",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        }
+      ],
+      "garment": "AS Colour Men’s Staple Tee 5001",
+      "verifiedPhotoSource": "Authentic native Printful mockups, V19 front and approved rear",
+      "optionsNote": "Proposed colour and size combinations only; final stock, postage and checkout are pending.",
+      "description": "Hobart’s breakbeat culture on the chest and the dial on the back. DJ Pressed’s forest-green and white badge brings record-label lettering, vinyl and stars together with TRIP HOP · DOPE BEATS · BREAKS. The full rear print combines DJ Pressed, Hobart, Counterculture, Breakbeat MVP and The Beat Down around the Counterweight dial. AS Colour men’s Staple Tee 5001, made to order with front and back DTG prints. Black: 100% combed cotton. Athletic Heather: 85% cotton, 15% viscose. 150 gsm midweight, regular fit, ribbed crew neck, side seams, double-needle stitched hems and pre-shrunk. Proposed sizes S–3XL. Australia and New Zealand shipping addresses only. A$59 before postage; not yet available to order."
     }
   ],
   "artists": [
@@ -3006,6 +3069,21 @@
         "https://stackpackers.com/",
         "https://electropolisrecords.com/"
       ]
+    },
+    {
+      "slug": "dj-pressed",
+      "name": "DJ Pressed",
+      "kind": "Artist collaboration",
+      "products": [
+        "GZI4VBD4RYUIBW5C5Y3KUG43"
+      ],
+      "path": "/collections/dj-pressed/",
+      "episodes": [],
+      "profileType": "collection",
+      "collectionProducts": [
+        "GZI4VBD4RYUIBW5C5Y3KUG43"
+      ],
+      "bio": "DJ Pressed × Counterculture merchandise preview. The Beat Down appears on the collaboration artwork. Artist and promoter page information awaits separate intake approval."
     }
   ],
   "episodes": [
