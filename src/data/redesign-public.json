@@ -548,7 +548,7 @@
         "A$59.00"
       ],
       "description": "MC Wasp comes from south-east Melbourne’s underground hip-hop scene and brings his production and microphone skills to electronic bass music. His self-produced solo album Chronicles of the Spider-Wasp arrived in 2015; he has since worked across hip-hop and drum & bass, including Hands In Our Tills with Mac Summer. A familiar voice from Wobble and Counterculture Radio, Wasp gets his own artist tee with paired Black front and back prints.",
-      "displayOwnerName": "Wasp"
+      "displayOwnerName": "MC Wasp"
     },
     {
       "id": "XC2EEC5HIAMIVRHHYV4PJTSR",
@@ -2154,7 +2154,7 @@
         "DETWJA3CT77JCZEIURT753GP"
       ],
       "category": "Resident MC",
-      "bio": "Wasp is a rapper, producer and resident MC from south-east Melbourne. Rooted in underground boom-bap hip-hop, his sound moves across rap, jungle, drum & bass and electronic bass music. He released his 20-track, self-produced debut solo album Chronicles of the Spider-Wasp on WaspzNest on 16 April 2015. Fossil followed in 2019, and in 2020 he contributed rap vocals to Mac Summer’s Hands In Our Tills. Wasp has been part of Melbourne’s jungle history since at least the 2009 Wobble nights at The Night Owl, billed alongside SpinFX, Cubist and the original crew. In 2012 Cubist named him among Wobble’s rotating residents. On Counterculture Radio, he appeared with Erney Dee in September 2024 and with Tea Cosy and C:1 in December 2025. He has also appeared at Run It Red sessions alongside MC Manaki.",
+      "bio": "Hailing from Melbourne's south-east, MC Wasp is a rapper, producer and established voice in the underground hip-hop, jungle, and drum & bass scene.\n\nRooted in boom-bap, his sound blends seamless vocal flows with heavy basslines, dusty breaks, and electronic rhythms. His presence on Melbourne's underground circuit stretches back to early jungle and DnB nights including Just Rite and Wobble.\n\nIn 2015, Wasp released his self-produced album Chronicles of the Spider-Wasp, followed by the single Fossil in 2019. Collaborations include Djaikovski (Jungle Shadow, Lion's Den, Spin Off) and Mac Summer (Hands in Our Tills), alongside appearances on Counterculture Radio.\n\nBeyond his music, Wasp is involved with The Get Down Events, supporting emerging artists and showcasing an alternative side of Australian hip-hop that champions originality, independence and grassroots culture.",
       "links": [
         {
           "label": "Bandcamp",
@@ -2216,8 +2216,8 @@
           "source": "https://kissfm.com.au/this-weeks/counterculture-tea-cosy-mc-wasp-w-guest-c1-summer-sending-sat-12pm"
         }
       ],
-      "displayName": "Wasp",
-      "location": "South-east Melbourne, Australia",
+      "displayName": "MC Wasp",
+      "location": "Melbourne, Australia",
       "officialReleases": [
         {
           "title": "Chronicles of the Spider-Wasp",
@@ -2276,6 +2276,40 @@
           "sourceName": "YouGig · organiser listing",
           "verified": true,
           "checkedAt": "2026-12-28"
+        }
+      ],
+      "tagline": "Rooted in hip-hop. Driven by bass. Dedicated to the underground.",
+      "genres": [
+        "Hip-hop",
+        "Drum and Bass",
+        "Jungle",
+        "Rap"
+      ],
+      "profileVideos": [
+        {
+          "title": "Dirty Drawers",
+          "credit": "MC Wasp",
+          "url": "https://youtu.be/PLUsaM5wl8U"
+        },
+        {
+          "title": "Fossil",
+          "credit": "MC Wasp feat. Dopebeat",
+          "url": "https://youtu.be/bEoVx9VbYDE"
+        },
+        {
+          "title": "Lion's Den",
+          "credit": "Djaikovski feat. MC Wasp & Ghetto Priest",
+          "url": "https://youtu.be/izeWkLKMYwI"
+        },
+        {
+          "title": "Spin Off",
+          "credit": "Djaikovski feat. MC Wasp",
+          "url": "https://youtu.be/5-nzsbXq7aM"
+        },
+        {
+          "title": "In The Zone",
+          "credit": "2-Bit The Atomiser feat. MC Wasp",
+          "url": "https://youtu.be/hATmyJPjgME"
         }
       ]
     },
