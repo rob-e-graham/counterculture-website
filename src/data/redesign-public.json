@@ -3083,7 +3083,17 @@
       "collectionProducts": [
         "GZI4VBD4RYUIBW5C5Y3KUG43"
       ],
-      "bio": "DJ Pressed × Counterculture merchandise preview. The Beat Down appears on the collaboration artwork. Artist and promoter page information awaits separate intake approval."
+      "bio": "DJ Pressed × Counterculture brings Hobart’s breaks and bass culture to two AS Colour Staple Tee colourways. DJ Pressed performs as a vinyl DJ; The Beat Down is the promotion featured on the artwork. See the verified past event sources below. Full artist and promoter profiles await approved intake.",
+      "pastEventLinks": [
+        {
+          "label": "DJ Pressed — past event at In The Hanging Garden",
+          "url": "https://www.moshtix.com.au/v2/event/dj-pressed-ft-jasmine/200535"
+        },
+        {
+          "label": "The Beat Down — past event at The Grand Poobah",
+          "url": "https://ra.co/events/1325053"
+        }
+      ]
     }
   ],
   "episodes": [
