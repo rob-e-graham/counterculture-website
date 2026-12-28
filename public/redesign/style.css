@@ -180,4 +180,4 @@ main[data-route^="artist/"] .section-head h2,main[data-route^="artist/"] .person
 /* Artist's official release rows: readable titles and source actions on phones. */
 @media(max-width:700px){.source-release-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.source-release-row .resident-mix-actions{justify-self:start;text-align:left}.source-release-row .resident-mix-actions a{white-space:normal}}
 
-.direct-checkout{margin-top:16px}.direct-checkout [hidden]{display:none!important}.direct-checkout button{margin-top:9px}.direct-checkout label{display:block;margin:.5rem 0 .25rem}.direct-checkout select{display:block;width:100%;max-width:320px}
+.direct-checkout{margin-top:12px; font-size:.85rem}
