@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "sourceChecked": "2026-12-26",
+  "stations": [
+    {
+      "id": "station-4zzz",
+      "name": "4ZZZ",
+      "city": "Meanjin / Brisbane",
+      "region": "Australia",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Independent music"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.4zzz.org.au/",
+      "sourceURL": "https://4zzz.org.au/listen-online",
+      "checked": "2026-12-26",
+      "technicalStatus": "native-candidate",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-95bfm",
+      "name": "95bFM",
+      "city": "Tāmaki Makaurau / Auckland",
+      "region": "New Zealand",
+      "styles": [
+        "Community",
+        "Alternative",
+        "Independent music"
+      ],
+      "kind": "station",
+      "officialURL": "https://95bfm.com/",
+      "sourceURL": "https://95bfm.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-area-3000",
+      "name": "Area 3000",
+      "city": "Naarm / Melbourne",
+      "region": "Australia",
+      "styles": [
+        "Underground",
+        "Electronic",
+        "Community"
+      ],
+      "kind": "station",
+      "officialURL": "https://area3000.radio/",
+      "sourceURL": "https://area3000.radio/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-balamii",
+      "name": "Balamii",
+      "city": "South London, UK",
+      "region": "UK",
+      "styles": [
+        "Grime",
+        "Dubstep",
+        "UK rap",
+        "House",
+        "Techno",
+        "Bass"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.balamii.com/radio",
+      "sourceURL": "https://www.balamii.com/radio",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-bassdrive",
+      "name": "Bassdrive",
+      "city": "International online",
+      "region": "Global",
+      "styles": [
+        "Drum & bass",
+        "Jungle"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.bassdrive.com/",
+      "sourceURL": "https://www.bassdrive.com/news/welcome-to-bassdrive",
+      "checked": "2026-12-26",
+      "technicalStatus": "native-playlist-candidate",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-cashmere-radio",
+      "name": "Cashmere Radio",
+      "city": "Berlin, Germany",
+      "region": "Europe",
+      "styles": [
+        "Experimental",
+        "Community",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://cashmereradio.com/",
+      "sourceURL": "https://cashmereradio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-counterculture-radio",
+      "name": "Counterculture Radio",
+      "city": "Naarm / Melbourne",
+      "region": "Australia",
+      "styles": [
+        "Jungle",
+        "Drum & bass",
+        "UK garage",
+        "Bass"
+      ],
+      "kind": "show",
+      "officialURL": "https://kissfm.com.au/show/counter-culture",
+      "sourceURL": "https://kissfm.com.au/show/counter-culture",
+      "checked": "2026-12-26",
+      "technicalStatus": "scheduled-show-not-separate-station",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-dublab",
+      "name": "dublab",
+      "city": "Los Angeles",
+      "region": "North America",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.dublab.com/",
+      "sourceURL": "https://www.dublab.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-echobox-radio",
+      "name": "Echobox Radio",
+      "city": "Amsterdam, Netherlands",
+      "region": "Europe",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.echobox.radio/",
+      "sourceURL": "https://www.echobox.radio/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-fbi-radio",
+      "name": "fbi.radio",
+      "city": "Eora / Sydney",
+      "region": "Australia",
+      "styles": [
+        "Community",
+        "Independent music",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.fbi.radio/",
+      "sourceURL": "https://www.fbi.radio/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-foundation-fm",
+      "name": "foundation.fm",
+      "city": "UK",
+      "region": "UK",
+      "styles": [
+        "Underground",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.foundation.fm/",
+      "sourceURL": "https://www.foundation.fm/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-hong-kong-community-radio",
+      "name": "Hong Kong Community Radio",
+      "city": "Hong Kong",
+      "region": "Asia",
+      "styles": [
+        "Jungle",
+        "Bass",
+        "Dubstep",
+        "Experimental",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://hkcr.live/",
+      "sourceURL": "https://hkcr.live/blog/hkcr-2021-annual-fundraiser",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-jungletrain",
+      "name": "Jungletrain",
+      "city": "International online",
+      "region": "Global",
+      "styles": [
+        "Jungle",
+        "Drum & bass"
+      ],
+      "kind": "station",
+      "officialURL": "https://jungletrain.net/",
+      "sourceURL": "https://jungletrain.net/help/",
+      "checked": "2026-12-26",
+      "technicalStatus": "user-failed-held",
+      "permission": "unconfirmed",
+      "playbackTest": "Rob reports failure Build19"
+    },
+    {
+      "id": "station-kiosk-radio",
+      "name": "Kiosk Radio",
+      "city": "Brussels, Belgium",
+      "region": "Europe",
+      "styles": [
+        "Electronic",
+        "Eclectic",
+        "Community"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.kioskradio.com/",
+      "sourceURL": "https://www.kioskradio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-kiss-fm-australia",
+      "name": "KISS FM Australia",
+      "city": "Naarm / Melbourne",
+      "region": "Australia",
+      "styles": [
+        "Electronic",
+        "Dance",
+        "Community"
+      ],
+      "kind": "station",
+      "officialURL": "https://kissfm.com.au/",
+      "sourceURL": "https://kissfm.com.au/you-are-listening-live",
+      "checked": "2026-12-26",
+      "technicalStatus": "user-failed-held",
+      "permission": "unconfirmed",
+      "playbackTest": "Rob reports failure Build19"
+    },
+    {
+      "id": "station-kool-fm",
+      "name": "Kool FM",
+      "city": "London, UK",
+      "region": "UK",
+      "styles": [
+        "Drum & bass",
+        "Jungle",
+        "Reggae"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.rinse.fm/channels/kool",
+      "sourceURL": "https://www.rinse.fm/channels/kool",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-lionafriq-radio",
+      "name": "LionafriQ Radio",
+      "city": "Kenya",
+      "region": "Africa",
+      "styles": [
+        "Electronic",
+        "Dance"
+      ],
+      "kind": "station",
+      "officialURL": "https://lionafriqradio.com/",
+      "sourceURL": "https://lionafriqradio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-muito-radio",
+      "name": "Muito Radio",
+      "city": "Buenos Aires, Argentina",
+      "region": "South America",
+      "styles": [
+        "Electronic",
+        "Experimental",
+        "Latin",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.muitoradio.com/en",
+      "sourceURL": "https://www.muitoradio.com/en",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-mutha-fm",
+      "name": "Mutha FM",
+      "city": "South Africa",
+      "region": "Africa",
+      "styles": [
+        "Electronic",
+        "Underground",
+        "Dance"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.muthafm.com/",
+      "sourceURL": "https://www.muthafm.com/privacy-policy-2/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-netil-radio",
+      "name": "Netil Radio",
+      "city": "UK",
+      "region": "UK",
+      "styles": [
+        "Community",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://netilradio.com/",
+      "sourceURL": "https://netilradio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-nts",
+      "name": "NTS",
+      "city": "Global radio network",
+      "region": "Global",
+      "styles": [
+        "Eclectic",
+        "Jazz",
+        "Reggae",
+        "Experimental"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.nts.live/",
+      "sourceURL": "https://ntslive.freshdesk.com/support/solutions/articles/77000587257-tunein",
+      "checked": "2026-12-26",
+      "technicalStatus": "native-candidate-two-channels",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-operator-radio",
+      "name": "Operator Radio",
+      "city": "Rotterdam, Netherlands",
+      "region": "Europe",
+      "styles": [
+        "Electronic",
+        "Experimental",
+        "Community"
+      ],
+      "kind": "station",
+      "officialURL": "https://operator-radio.com/",
+      "sourceURL": "https://operator-radio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-pbs-106-7fm",
+      "name": "PBS 106.7FM",
+      "city": "Naarm / Melbourne",
+      "region": "Australia",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Independent music"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.pbsfm.org.au/",
+      "sourceURL": "https://www.pbsfm.org.au/news/how-listen-pbs",
+      "checked": "2026-12-26",
+      "technicalStatus": "native-user-confirmed",
+      "permission": "unconfirmed",
+      "playbackTest": "Rob confirmed PBS on device"
+    },
+    {
+      "id": "station-radio-alhara",
+      "name": "Radio alHara",
+      "city": "Palestine",
+      "region": "Middle East",
+      "styles": [
+        "Eclectic",
+        "Community",
+        "Experimental"
+      ],
+      "kind": "station",
+      "officialURL": "https://radioalhara.net/",
+      "sourceURL": "https://radioalhara.net/",
+      "checked": "2026-12-26",
+      "technicalStatus": "insufficient-source",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-radio-nopal",
+      "name": "Radio Nopal",
+      "city": "Mexico City, Mexico",
+      "region": "Latin America",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Experimental"
+      ],
+      "kind": "archive",
+      "officialURL": "https://www.mixcloud.com/radionopal/",
+      "sourceURL": "https://www.mixcloud.com/radionopal/",
+      "checked": "2026-12-26",
+      "technicalStatus": "archive-only",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-radio-one-91fm",
+      "name": "Radio One 91FM",
+      "city": "Ōtepoti / Dunedin",
+      "region": "New Zealand",
+      "styles": [
+        "Community",
+        "Independent music",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.r1.co.nz/",
+      "sourceURL": "https://www.r1.co.nz/streaming",
+      "checked": "2026-12-26",
+      "technicalStatus": "native-candidate",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-radioactive-fm",
+      "name": "RadioActive.FM",
+      "city": "Te Whanganui-a-Tara / Wellington",
+      "region": "New Zealand",
+      "styles": [
+        "Independent music",
+        "Electronic",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.radioactive.fm/",
+      "sourceURL": "https://www.radioactive.fm/help/",
+      "checked": "2026-12-26",
+      "technicalStatus": "playlist-url-unverified",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-rdu-98-5fm",
+      "name": "RDU 98.5FM",
+      "city": "Ōtautahi / Christchurch",
+      "region": "New Zealand",
+      "styles": [
+        "Community",
+        "Independent music",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.rdu.org.nz/",
+      "sourceURL": "https://www.rdu.org.nz/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-reform-radio",
+      "name": "Reform Radio",
+      "city": "Manchester, UK",
+      "region": "UK",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.reformradio.co.uk/",
+      "sourceURL": "https://www.reformradio.co.uk/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-refuge-worldwide",
+      "name": "Refuge Worldwide",
+      "city": "Berlin, Germany",
+      "region": "Europe",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://refugeworldwide.com/",
+      "sourceURL": "https://refugeworldwide.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-rinse-fm",
+      "name": "Rinse FM",
+      "city": "London, UK",
+      "region": "UK",
+      "styles": [
+        "Grime",
+        "UK garage",
+        "Bass",
+        "House",
+        "Techno",
+        "Drum & bass",
+        "Jungle"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.rinse.fm/",
+      "sourceURL": "https://www.rinse.fm/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-room-303-radio",
+      "name": "Room 303 Radio",
+      "city": "Tokyo, Japan",
+      "region": "Asia",
+      "styles": [
+        "Underground",
+        "Alternative",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://303radio.jp/",
+      "sourceURL": "https://303radio.jp/",
+      "checked": "2026-12-26",
+      "technicalStatus": "insufficient-source",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-seoul-community-radio",
+      "name": "Seoul Community Radio",
+      "city": "Seoul, South Korea",
+      "region": "Asia",
+      "styles": [
+        "Underground",
+        "Electronic",
+        "Community"
+      ],
+      "kind": "station",
+      "officialURL": "https://seoulcommunityradio.com/",
+      "sourceURL": "https://seoulcommunityradio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "video-only-evidence",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-skylab",
+      "name": "Skylab",
+      "city": "Naarm / Melbourne",
+      "region": "Australia",
+      "styles": [
+        "Eclectic",
+        "Electronic",
+        "Community"
+      ],
+      "kind": "station",
+      "officialURL": "https://skylab-radio.com/",
+      "sourceURL": "https://skylab-radio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "insufficient-source",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-sub-fm",
+      "name": "Sub FM",
+      "city": "International online",
+      "region": "Global",
+      "styles": [
+        "Dubstep",
+        "UK garage",
+        "Bass",
+        "Drum & bass"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.sub.fm/",
+      "sourceURL": "https://lite.sub.fm/listen/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-swu-fm",
+      "name": "SWU FM",
+      "city": "Bristol, UK",
+      "region": "UK",
+      "styles": [
+        "Dubstep",
+        "UK garage",
+        "Bass",
+        "Drum & bass",
+        "Jungle",
+        "Grime",
+        "House",
+        "Techno",
+        "Reggae"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.rinse.fm/channels/swu",
+      "sourceURL": "https://www.rinse.fm/channels/swu",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-the-lot-radio",
+      "name": "The Lot Radio",
+      "city": "Brooklyn, New York",
+      "region": "North America",
+      "styles": [
+        "Eclectic",
+        "Electronic",
+        "Jazz",
+        "Soul"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.thelotradio.com/",
+      "sourceURL": "https://www.thelotradio.com/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-tokyo-community-radio",
+      "name": "Tokyo Community Radio",
+      "city": "Tokyo, Japan",
+      "region": "Asia",
+      "styles": [
+        "Electronic",
+        "Community",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://tokyocommunityradio.jp/",
+      "sourceURL": "https://tokyocommunityradio.jp/shows/1039/",
+      "checked": "2026-12-26",
+      "technicalStatus": "video-only-evidence",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-triple-r",
+      "name": "Triple R",
+      "city": "Naarm / Melbourne",
+      "region": "Australia",
+      "styles": [
+        "Community",
+        "Eclectic",
+        "Independent music"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.rrr.org.au/",
+      "sourceURL": "https://www.rrr.org.au/streaming-apps",
+      "checked": "2026-12-26",
+      "technicalStatus": "native-candidate",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-underground-bass",
+      "name": "Underground Bass",
+      "city": "UK",
+      "region": "UK",
+      "styles": [
+        "Bass",
+        "Drum & bass",
+        "Jungle"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.undergroundbass.uk/",
+      "sourceURL": "https://www.undergroundbass.uk/",
+      "checked": "2026-12-26",
+      "technicalStatus": "insecure-or-unverified",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-veneno",
+      "name": "VENENO",
+      "city": "São Paulo, Brazil",
+      "region": "South America",
+      "styles": [
+        "Jungle",
+        "Drum & bass",
+        "Dubstep",
+        "House",
+        "Techno",
+        "Brazilian funk",
+        "Electronic"
+      ],
+      "kind": "station",
+      "officialURL": "https://veneno.live/",
+      "sourceURL": "https://veneno.live/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    },
+    {
+      "id": "station-worldwide-fm",
+      "name": "Worldwide FM",
+      "city": "Global radio platform",
+      "region": "Global",
+      "styles": [
+        "Jazz",
+        "Soul",
+        "Reggae",
+        "Disco",
+        "Eclectic"
+      ],
+      "kind": "station",
+      "officialURL": "https://www.worldwidefm.net/",
+      "sourceURL": "https://www.worldwidefm.net/",
+      "checked": "2026-12-26",
+      "technicalStatus": "discovery",
+      "permission": "unconfirmed",
+      "playbackTest": "Not audio-tested"
+    }
+  ]
+}

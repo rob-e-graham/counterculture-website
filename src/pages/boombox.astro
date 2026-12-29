@@ -3,7 +3,7 @@ import SocialMeta from "../components/SocialMeta.astro";
 const title="Boombox | Counterculture";
 const description="Listen to official station feeds and artist mixes. Your local files remain on this device.";
 ---
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title}</title><SocialMeta {title} {description} canonical="https://counterculture.vip/boombox/" /><link rel="icon" href="/favicon.svg"/><link rel="stylesheet" href="/boombox/deck.css"/></head><body>
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title}</title><SocialMeta {title} {description} canonical="https://counterculture.vip/boombox/" /><link rel="icon" href="/favicon.svg"/><link rel="stylesheet" href="/boombox/deck.css"/><link rel="stylesheet" href="/boombox/station-scan.css"/></head><body>
 <header><a href="/radio/">← COUNTERCULTURE RADIO</a><a href="/#quick-tools">TOOLS →</a></header>
 <main><p class="eyebrow">COUNTERCULTURE · DIGITAL DECK</p><h1>Boombox</h1>
 <div class="deck" id="deck">
@@ -15,4 +15,11 @@ const description="Listen to official station feeds and artist mixes. Your local
 <section id="localPanel" hidden><label>Choose your own audio file <input type="file" id="localFile" accept="audio/*"/></label><p>Files stay on this device. No upload.</p></section>
 <div id="sourceStrip" hidden><div id="widgetSlot"></div><p>Official Mixcloud source. Its controls and branding remain visible.</p></div>
 <audio id="audio" preload="none"></audio>
-</div><p class="foot">Station feeds are configured from broadcaster-published listening information. Availability varies by browser and location; no unsupported station is silently substituted. Live radio cannot skip or seek.</p></main><script is:inline type="module" src="/boombox/deck.js?v=display-labels-20261229"></script></body></html>
+</div><p class="foot">Station feeds are configured from broadcaster-published listening information. Availability varies by browser and location; no unsupported station is silently substituted. Live radio cannot skip or seek.</p><section id="stationScan" aria-label="Station scan">
+<h2>Station Scan</h2>
+<p>Find underground and independent radio by city, region or style. No location tracking, live radio scan, or automatic playback.</p>
+<div class="scanControls"><label>City or region<select id="scanRegion"><option value="Melbourne">Melbourne / Naarm</option><option value="">All locations</option><option>Australia</option><option>Brisbane</option><option>Sydney</option><option>New Zealand</option><option>London</option><option>UK</option><option>Europe</option><option>Asia</option><option>Global</option><option>Africa</option><option>North America</option><option>South America</option></select></label><label>Station, city or music style<input id="scanQuery" type="search" placeholder="e.g. jungle"></label><button id="scanReset">All stations</button></div>
+<p id="scanCount" role="status" aria-live="polite">Loading directory…</p>
+<div id="scanResults"></div>
+</section>
+</main><script is:inline type="module" src="/boombox/deck.js?v=display-labels-20261229"></script><script is:inline type="module" src="/boombox/station-scan.js"></script></body></html>
