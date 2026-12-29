@@ -1,5 +1,14 @@
+# Public search, including ChatGPT Search. Existing private routes remain blocked.
 User-agent: *
 Disallow: /tools/
 Disallow: /crew/
 Disallow: /dj-tools/
 Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /tools/
+Disallow: /crew/
+Disallow: /dj-tools/
+Allow: /
+
+Sitemap: https://counterculture.vip/sitemap.xml

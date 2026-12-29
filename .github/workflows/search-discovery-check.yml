@@ -1,0 +1,29 @@
+name: Search discovery check
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "astro.config.mjs"
+      - "src/**"
+      - "public/robots.txt"
+      - "tests/**"
+      - ".github/workflows/search-discovery-check.yml"
+      - "package*.json"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/search-discovery.test.mjs
+      - run: npm run build
+      - run: node tests/verify-built-search.mjs
