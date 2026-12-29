@@ -48,7 +48,7 @@ export function encodeSchema(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 export function sitemapXml(data, episodes) {
-  const staticPaths = ["/","/about/","/shop/","/artists/","/collections/","/music/","/radio/","/events/","/discover/","/community/","/support/","/djs/","/episodes/","/shop/terms/","/shop/privacy/","/shop/delivery-returns/"];
+  const staticPaths = ["/","/about/","/shop/","/artists/","/collections/","/music/","/radio/","/events/","/discover/","/community/","/support/","/djs/","/episodes/"];
   const products = data.products.filter(p=>!p.conceptOnly && p.availability !== "coming-soon" && p.url).map(p=>"/products/"+encodeURIComponent(String(p.id))+"/");
   const artists = data.artists.map(a=>a.path).filter(p=>/^\/(artists|djs|collections)\/[a-z0-9-]+\/$/.test(p));
   const archive = episodes.filter(e=>e.slug).map(e=>"/episodes/"+encodeURIComponent(e.slug)+"/");
