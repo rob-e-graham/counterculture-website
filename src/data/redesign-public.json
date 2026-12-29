@@ -3313,17 +3313,17 @@
     {
       "slug": "dj-pressed",
       "name": "DJ Pressed",
-      "kind": "Artist collaboration",
+      "kind": "Artist",
       "products": [
         "GZI4VBD4RYUIBW5C5Y3KUG43"
       ],
       "path": "/collections/dj-pressed/",
       "episodes": [],
-      "profileType": "collection",
+      "profileType": "artist",
       "collectionProducts": [
         "GZI4VBD4RYUIBW5C5Y3KUG43"
       ],
-      "bio": "DJ Pressed × Counterculture brings Hobart’s breaks and bass culture to two AS Colour Staple Tee colourways. DJ Pressed performs as a vinyl DJ; The Beat Down is the promotion featured on the artwork. See the verified past event sources below. Full artist and promoter profiles await approved intake.",
+      "bio": "DJ. Crate digger. Promoter.\nDJ Pressed is a master of the dark arts. With more wax than Madame Tussauds. Collecting records for over 20 years he has become a custodian of the broken beat, dusty beats and dirty bass line. From Trip Hop to dub. Through The Beat Down he has hosted over 30 events with over 10 international DJs. All whilst honing his own craft behind the decks.",
       "pastEventLinks": [
         {
           "label": "DJ Pressed — past event at In The Hanging Garden",
@@ -3334,7 +3334,23 @@
           "url": "https://ra.co/events/1325053"
         }
       ],
-      "displayName": "Pressed"
+      "displayName": "Pressed",
+      "category": "Breaks · Big Beat",
+      "location": "Hobart, Australia",
+      "tagline": "Like your hopes and dreams - the beats will broken",
+      "genres": [
+        "Breaks",
+        "Big Beat",
+        "Dusty Beats",
+        "Trip Hop",
+        "Dub"
+      ],
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/barrydjpressed/"
+        }
+      ]
     }
   ],
   "episodes": [
