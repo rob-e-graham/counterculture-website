@@ -1,4 +1,4 @@
-import {KEY,model,clean,rank,following,crate,exportPrefs,restorePrefs} from './for-you-engine.mjs?v=following-20261227';
+import {KEY,model,clean,rank,following,crate,exportPrefs,restorePrefs} from './for-you-engine.mjs?v=display-labels-20261229';
 const main=document.getElementById('main');
 const m=model(window.CC,window.CCDirectory);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,7 +21,7 @@ function draw(){
  const [name,id]=route(),hub=['home','discover','radio','underground-radio','community'].includes(name),single=name==='artist'||name==='product';
  if(!hub&&!single)return;
  let pane=main.querySelector('#cc-for-you');
- if(!pane){pane=document.createElement('section');pane.id='cc-for-you';pane.className='section fy';pane.setAttribute('aria-labelledby','fy-heading');const anchor=main.querySelector(name==='home'?'.home-masthead':'.page-title');if(anchor)anchor.after(pane);else main.prepend(pane)}
+ if(!pane){pane=document.createElement('section');pane.id='cc-for-you';pane.className='section fy';pane.setAttribute('aria-labelledby','fy-heading');const anchor=main.querySelector(name==='product'?'.gallery':name==='home'?'.home-masthead':'.page-title');if(anchor)anchor.after(pane);else if(name==='product')main.append(pane);else main.prepend(pane)}
  const radio=name==='radio'||name==='underground-radio',results=mode==='following'?following(m,p,radio):mode==='crate'?crate(m,p,radio):rank(m,p,radio);
  const row=single&&((name==='artist'?m.artists:m.art).find(x=>x.id===id));
  const action=row?'<div class="fy-single"><strong>'+esc(row.title)+'</strong>'+toggle(row)+'</div>':'';

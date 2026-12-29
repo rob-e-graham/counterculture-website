@@ -24,8 +24,8 @@ const statusClass = show.status.toLowerCase().replace(/\s+/g, "-");
     {show.status !== "Confirmed" && (
       <span class={`status status-${statusClass}`}>{show.status}</span>
     )}
-    <h3>{show.dj}</h3>
-    <p class="show-card-meta">{show.mc}{guest ? ` · Guest: ${guest}` : ""}</p>
+    <h3>{show.dj.replace(/^(?:DJ|MC)\s+/i,'')}</h3>
+    <p class="show-card-meta">{show.mc.replace(/^(?:DJ|MC)\s+/i,'')}{guest ? ` · Guest: ${guest.replace(/^(?:DJ|MC)\s+/i,'')}` : ""}</p>
     <small>{show.time}</small>
   </div>
 </article>
