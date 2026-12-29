@@ -2491,10 +2491,10 @@
         {
           "title": "BACK2BREAKS — Counterculture × The Beat Down × LSD",
           "date": "2027-02-20",
-          "startLocal": "2027-02-20T19:00:00+11:00",
-          "endLocal": "2027-02-21T04:00:00+11:00",
+          "startLocal": "2027-02-20T20:00:00+11:00",
+          "endLocal": "2027-02-21T05:00:00+11:00",
           "timezone": "Australia/Hobart",
-          "time": "Event schedule on YouGig",
+          "time": "8 pm–5 am next day AEDT",
           "venue": "Twisted Lime · Hobart TAS",
           "region": "Australia",
           "genres": [
@@ -2503,11 +2503,24 @@
             "Drum & bass"
           ],
           "promoter": "Counterculture × The Beat Down × LSD",
-          "lineupNote": "Announced pairing: SPINFX & WASP. Full line-up, set times and ticket details at the official event page.",
+          "lineupNote": "Full running order and ticket details at the official YouGig event page.",
           "url": "https://yougig.events/event/b3e60eca-2c93-487d-ac65-9e62fb964835",
           "sourceName": "YouGig · organiser listing",
           "verified": true,
-          "checkedAt": "2026-12-28"
+          "checkedAt": "2026-12-30",
+          "lineup": [
+            "Kari",
+            "Pressed",
+            "A13",
+            "Adam Turner",
+            "SPINFX",
+            "MC Wasp",
+            "South Weight DJs",
+            "Piglet",
+            "Ziggy"
+          ],
+          "ticketUrl": "https://yougig.events/event/b3e60eca-2c93-487d-ac65-9e62fb964835/pledge",
+          "featuredOrganizer": true
         }
       ],
       "tagline": "Rooted in hip-hop. Driven by bass. Dedicated to the underground.",
@@ -5171,6 +5184,28 @@
       "checkedAt": "2026-12-27"
     },
     {
+      "title": "Bass Jump",
+      "date": "2027-01-16",
+      "startLocal": "2027-01-16T14:00:00+10:00",
+      "endLocal": "2027-01-16T21:00:00+10:00",
+      "timezone": "Australia/Brisbane",
+      "time": "2:00 pm–9:00 pm AEST",
+      "venue": "Skypark Cairns · Cairns QLD",
+      "region": "Australia",
+      "genres": [
+        "UKG",
+        "Dubstep",
+        "DnB",
+        "House"
+      ],
+      "promoter": "Shockwave; TNM Sound; Skypark Cairns",
+      "lineup": [],
+      "url": "https://events.humanitix.com/shockwave-events-cairns",
+      "sourceName": "events.humanitix.com",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
       "title": "Tender 001",
       "date": "2027-01-16",
       "startLocal": "2027-01-16T15:00:00+11:00",
@@ -5192,28 +5227,6 @@
       ],
       "url": "https://ra.co/events/2603706",
       "sourceName": "ra.co",
-      "verified": true,
-      "checkedAt": "2026-12-27"
-    },
-    {
-      "title": "Bass Jump",
-      "date": "2027-01-16",
-      "startLocal": "2027-01-16T14:00:00+10:00",
-      "endLocal": "2027-01-16T21:00:00+10:00",
-      "timezone": "Australia/Brisbane",
-      "time": "2:00 pm–9:00 pm AEST",
-      "venue": "Skypark Cairns · Cairns QLD",
-      "region": "Australia",
-      "genres": [
-        "UKG",
-        "Dubstep",
-        "DnB",
-        "House"
-      ],
-      "promoter": "Shockwave; TNM Sound; Skypark Cairns",
-      "lineup": [],
-      "url": "https://events.humanitix.com/shockwave-events-cairns",
-      "sourceName": "events.humanitix.com",
       "verified": true,
       "checkedAt": "2026-12-27"
     },
@@ -5245,6 +5258,31 @@
       "ticketUrl": "https://www.moshtix.com.au/v2/event/kara-foundations-records-uk/201883"
     },
     {
+      "title": "SUB/Stance033 — Kiljoy (NZ)",
+      "date": "2027-01-22",
+      "startLocal": "2027-01-22T19:00:00+08:00",
+      "endLocal": null,
+      "timezone": "Australia/Perth",
+      "time": "7:00 pm AWST",
+      "venue": "201 Below · North Fremantle WA",
+      "region": "Australia",
+      "genres": [
+        "DnB",
+        "Jungle"
+      ],
+      "promoter": "SUB/Stance",
+      "lineup": [
+        "Kiljoy",
+        "Syrus",
+        "wTrouble",
+        "Saga"
+      ],
+      "url": "https://heatseeker.oztix.com.au/outlet/event/d1ddc9a8-9d73-4e6b-a21b-95d4ff1032c6",
+      "sourceName": "heatseeker.oztix.com.au",
+      "verified": true,
+      "checkedAt": "2026-12-27"
+    },
+    {
       "title": "Behind The Door 2",
       "date": "2027-01-22",
       "startLocal": "2027-01-22T20:00:00+10:30",
@@ -5267,31 +5305,6 @@
       ],
       "url": "https://events.humanitix.com/behind-the-door-2",
       "sourceName": "events.humanitix.com",
-      "verified": true,
-      "checkedAt": "2026-12-27"
-    },
-    {
-      "title": "SUB/Stance033 — Kiljoy (NZ)",
-      "date": "2027-01-22",
-      "startLocal": "2027-01-22T19:00:00+08:00",
-      "endLocal": null,
-      "timezone": "Australia/Perth",
-      "time": "7:00 pm AWST",
-      "venue": "201 Below · North Fremantle WA",
-      "region": "Australia",
-      "genres": [
-        "DnB",
-        "Jungle"
-      ],
-      "promoter": "SUB/Stance",
-      "lineup": [
-        "Kiljoy",
-        "Syrus",
-        "wTrouble",
-        "Saga"
-      ],
-      "url": "https://heatseeker.oztix.com.au/outlet/event/d1ddc9a8-9d73-4e6b-a21b-95d4ff1032c6",
-      "sourceName": "heatseeker.oztix.com.au",
       "verified": true,
       "checkedAt": "2026-12-27"
     },
@@ -5756,6 +5769,40 @@
       "sourceName": "events.humanitix.com",
       "verified": true,
       "checkedAt": "2026-12-27"
+    },
+    {
+      "title": "BACK2BREAKS — Counterculture × The Beat Down × LSD",
+      "date": "2027-02-20",
+      "startLocal": "2027-02-20T20:00:00+11:00",
+      "endLocal": "2027-02-21T05:00:00+11:00",
+      "timezone": "Australia/Hobart",
+      "time": "8 pm–5 am next day AEDT",
+      "venue": "Twisted Lime · Hobart TAS",
+      "region": "Australia",
+      "genres": [
+        "Breakbeat",
+        "Jungle",
+        "Drum & bass"
+      ],
+      "promoter": "Counterculture × The Beat Down × LSD",
+      "lineupNote": "Full running order and ticket details at the official YouGig event page.",
+      "url": "https://yougig.events/event/b3e60eca-2c93-487d-ac65-9e62fb964835",
+      "sourceName": "YouGig · organiser listing",
+      "verified": true,
+      "checkedAt": "2026-12-30",
+      "lineup": [
+        "Kari",
+        "Pressed",
+        "A13",
+        "Adam Turner",
+        "SPINFX",
+        "MC Wasp",
+        "South Weight DJs",
+        "Piglet",
+        "Ziggy"
+      ],
+      "ticketUrl": "https://yougig.events/event/b3e60eca-2c93-487d-ac65-9e62fb964835/pledge",
+      "featuredOrganizer": true
     },
     {
       "title": "Wraz & Hypho Global Tour — Sydney",
