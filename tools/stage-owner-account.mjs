@@ -9,7 +9,7 @@ if (process.env.CF_PAGES === '1') {
  const oldWorker=fs.readFileSync(path.join(source,'_worker.js'));
  const worker=fs.readFileSync(path.join(source,'_worker-creator-pilot.js'));
  if(createHash('sha256').update(oldWorker).digest('hex')!=='c919018206ce0874b03daf1eaf18e035d9821ada105262737427451f339a25ca') throw Error('Unreviewed account worker');
- if(createHash('sha256').update(worker).digest('hex')!=='58449d18db277f580cf0569d5c85450c34125278ed831333dad3016122b87d33') throw Error('Unreviewed creator pilot worker');
+ if(createHash('sha256').update(worker).digest('hex')!=='c16d20386642b2c3d678f34064eadb5cd70fba1913fc69624422976c0c0efef4') throw Error('Unreviewed creator pilot worker');
  const routes=fs.readFileSync(path.join(source,'_routes.json'));
  const parsed=JSON.parse(routes);
  if(parsed.version!==1||JSON.stringify(parsed.include)!=='["/api/account/*","/api/creator-pilot/*"]'||JSON.stringify(parsed.exclude)!=='[]') throw Error('Unexpected account route scope');

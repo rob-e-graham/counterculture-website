@@ -5,11 +5,7 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJS = (cb, mod) => function __require() {
-  try {
-    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-  } catch (e) {
-    throw mod = 0, e;
-  }
+  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -277,7 +273,7 @@ var require_dist2 = __commonJS({
   }
 });
 
-// Desktop/APPS/Counterculture Website/output/creator-studio-hosted-pilot-PRIVATE-2026-12-30/site-overlay-2cbd2406-PRIVATE/deploy/owner-account/_worker.js
+// Desktop/APPS/Counterculture Website/output/creator-pilot-owner-alias-PRIVATE-2026-12-30/release-overlay/deploy/owner-account/_worker.js
 var __create2 = Object.create;
 var __defProp2 = Object.defineProperty;
 var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -5134,24 +5130,17 @@ var init_transformers = __esm({
           return toJson(value);
         case PostgresTypes.timestamp:
           return toTimestampString(value);
-        // Format to be consistent with PostgREST
         case PostgresTypes.abstime:
-        // To allow users to cast it based on Timezone
         case PostgresTypes.date:
-        // To allow users to cast it based on Timezone
         case PostgresTypes.daterange:
         case PostgresTypes.int4range:
         case PostgresTypes.int8range:
         case PostgresTypes.money:
         case PostgresTypes.reltime:
-        // To allow users to cast it based on Timezone
         case PostgresTypes.text:
         case PostgresTypes.time:
-        // To allow users to cast it based on Timezone
         case PostgresTypes.timestamptz:
-        // To allow users to cast it based on Timezone
         case PostgresTypes.timetz:
-        // To allow users to cast it based on Timezone
         case PostgresTypes.tsrange:
         case PostgresTypes.tstzrange:
           return noop(value);
@@ -9022,9 +9011,9 @@ var init_RealtimeClient = __esm({
         result.logger = options === null || options === void 0 ? void 0 : options.logger;
         result.heartbeatCallback = this._wrapHeartbeatCallback(options === null || options === void 0 ? void 0 : options.heartbeatCallback);
         result.sessionStorage = (_h = options === null || options === void 0 ? void 0 : options.sessionStorage) !== null && _h !== void 0 ? _h : resolveSessionStorage();
-        result.reconnectAfterMs = (_j = options === null || options === void 0 ? void 0 : options.reconnectAfterMs) !== null && _j !== void 0 ? _j : ((tries) => {
+        result.reconnectAfterMs = (_j = options === null || options === void 0 ? void 0 : options.reconnectAfterMs) !== null && _j !== void 0 ? _j : (tries) => {
           return RECONNECT_INTERVALS[tries - 1] || DEFAULT_RECONNECT_FALLBACK;
-        });
+        };
         let defaultEncode;
         let defaultDecode;
         const vsn = (_k = options === null || options === void 0 ? void 0 : options.vsn) !== null && _k !== void 0 ? _k : DEFAULT_VSN;
@@ -21597,7 +21586,7 @@ var init_dist4 = __esm({
     __name(matchStringTarget, "matchStringTarget");
     __name(getDefaultPropagationTargets, "getDefaultPropagationTargets");
     resolveFetch4 = /* @__PURE__ */ __name((customFetch) => {
-      const baseFetch = customFetch !== null && customFetch !== void 0 ? customFetch : ((...args) => fetch(...args));
+      const baseFetch = customFetch !== null && customFetch !== void 0 ? customFetch : (...args) => fetch(...args);
       if (!isCloudflareWorkers()) return (...args) => baseFetch(...args);
       return (input, init) => {
         var _init$headers;
@@ -23786,7 +23775,7 @@ var cloneResponse = /* @__PURE__ */ __name((response) => (
 ), "cloneResponse");
 
 // Desktop/APPS/Counterculture Website/output/creator-account-PRIVATE-2026-12-28/production-candidate/sdk-runtime/node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs
-var EXTRACTOR_KEY2 = /* @__PURE__ */ Symbol.for("@supabase/supabase-js.traceContextExtractor");
+var EXTRACTOR_KEY2 = Symbol.for("@supabase/supabase-js.traceContextExtractor");
 function getTraceContextExtractor2() {
   return globalThis[EXTRACTOR_KEY2];
 }
@@ -28464,24 +28453,17 @@ var convertCell2 = (type, value) => {
       return toJson2(value);
     case PostgresTypes2.timestamp:
       return toTimestampString2(value);
-    // Format to be consistent with PostgREST
     case PostgresTypes2.abstime:
-    // To allow users to cast it based on Timezone
     case PostgresTypes2.date:
-    // To allow users to cast it based on Timezone
     case PostgresTypes2.daterange:
     case PostgresTypes2.int4range:
     case PostgresTypes2.int8range:
     case PostgresTypes2.money:
     case PostgresTypes2.reltime:
-    // To allow users to cast it based on Timezone
     case PostgresTypes2.text:
     case PostgresTypes2.time:
-    // To allow users to cast it based on Timezone
     case PostgresTypes2.timestamptz:
-    // To allow users to cast it based on Timezone
     case PostgresTypes2.timetz:
-    // To allow users to cast it based on Timezone
     case PostgresTypes2.tsrange:
     case PostgresTypes2.tstzrange:
       return noop2(value);
@@ -32226,9 +32208,9 @@ var RealtimeClient2 = class {
     result.logger = options === null || options === void 0 ? void 0 : options.logger;
     result.heartbeatCallback = this._wrapHeartbeatCallback(options === null || options === void 0 ? void 0 : options.heartbeatCallback);
     result.sessionStorage = (_h = options === null || options === void 0 ? void 0 : options.sessionStorage) !== null && _h !== void 0 ? _h : resolveSessionStorage2();
-    result.reconnectAfterMs = (_j = options === null || options === void 0 ? void 0 : options.reconnectAfterMs) !== null && _j !== void 0 ? _j : ((tries) => {
+    result.reconnectAfterMs = (_j = options === null || options === void 0 ? void 0 : options.reconnectAfterMs) !== null && _j !== void 0 ? _j : (tries) => {
       return RECONNECT_INTERVALS2[tries - 1] || DEFAULT_RECONNECT_FALLBACK2;
-    });
+    };
     let defaultEncode;
     let defaultDecode;
     const vsn = (_k = options === null || options === void 0 ? void 0 : options.vsn) !== null && _k !== void 0 ? _k : DEFAULT_VSN3;
@@ -36134,7 +36116,7 @@ function expiresAt2(expiresIn) {
   return timeNow + expiresIn;
 }
 function generateCallbackId2() {
-  return /* @__PURE__ */ Symbol("auth-callback");
+  return Symbol("auth-callback");
 }
 var isBrowser3 = () => typeof window !== "undefined" && typeof document !== "undefined";
 var localStorageWriteTests2 = {
@@ -44200,7 +44182,7 @@ function getDefaultPropagationTargets2(supabaseUrl) {
   return targets;
 }
 var resolveFetch8 = (customFetch) => {
-  const baseFetch = customFetch !== null && customFetch !== void 0 ? customFetch : ((...args) => fetch(...args));
+  const baseFetch = customFetch !== null && customFetch !== void 0 ? customFetch : (...args) => fetch(...args);
   if (!isCloudflareWorkers2()) return (...args) => baseFetch(...args);
   return (input, init) => {
     var _init$headers;
@@ -45575,17 +45557,17 @@ https://supabase.com/dashboard/project/_/settings/api`);
   return client;
 }
 
-// Desktop/APPS/Counterculture Website/output/creator-studio-hosted-pilot-PRIVATE-2026-12-30/site-overlay-2cbd2406-PRIVATE/deploy/owner-account/pilot-source/creator-pilot-adapter.mjs
+// Desktop/APPS/Counterculture Website/output/creator-pilot-owner-alias-PRIVATE-2026-12-30/release-overlay/deploy/owner-account/pilot-source/creator-pilot-adapter.mjs
 var shop2 = "https://shop.counterculture.vip";
 var prefix2 = "cc-creator-pilot-auth";
 var callback2 = "/api/creator-pilot/callback";
 var emailOk2 = (e) => typeof e === "string" && e === e.trim() && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 var cookiePattern2 = /^cc-creator-pilot-auth(?:-code-verifier|-flows-code-verifier|-flow-[0-9a-f]{32}-code-verifier)?(?:\.\d+)?$/;
-function createCreatorPilot({ enabled = false, approvedPilot = false, approvedUntil, projectUrl, publishableKey, admitted = [], createServerClient: createServerClient3 } = {}) {
-  const ready = () => enabled === true && approvedPilot === true && Number.isSafeInteger(approvedUntil) && approvedUntil > Date.now() && approvedUntil <= Date.now() + 36e5 && projectUrl === "https://nrsedcrvnovyseyfcnif.supabase.co" && /^sb_publishable_[A-Za-z0-9_-]+$/.test(publishableKey || "") && Array.isArray(admitted) && admitted.length > 0 && admitted.length <= 4 && admitted.every((x) => x && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(x.id) && emailOk2(x.email)) && new Set(admitted.map((x) => x.id)).size === admitted.length && new Set(admitted.map((x) => x.email.toLowerCase())).size === admitted.length && typeof createServerClient3 === "function";
+function createCreatorPilot({ enabled = false, approvedPilot = false, approvedUntil, projectUrl, publishableKey, ownerEmail, createServerClient: createServerClient3 } = {}) {
+  const ready = () => enabled === true && approvedPilot === true && Number.isSafeInteger(approvedUntil) && approvedUntil > Date.now() && approvedUntil <= Date.now() + 18e5 && projectUrl === "https://nrsedcrvnovyseyfcnif.supabase.co" && /^sb_publishable_[A-Za-z0-9_-]+$/.test(publishableKey || "") && emailOk2(ownerEmail) && typeof createServerClient3 === "function";
   return async (request) => {
     const u = new URL(request.url), h = new Headers({ "Cache-Control": "private, no-store, max-age=0", "Pragma": "no-cache", "Content-Type": "application/json; charset=utf-8", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Vary": "Cookie" }), out = (status, value) => new Response(JSON.stringify(value), { status, headers: h });
-    const exactUser = (x) => x?.email_confirmed_at && x.is_anonymous === false && typeof x.email === "string" && admitted.some((a) => a.id === x.id && a.email.toLowerCase() === x.email.toLowerCase());
+    const exactUser = (x) => x?.email_confirmed_at && x.is_anonymous === false && typeof x.email === "string" && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(x.id || "") && ownerEmail.toLowerCase() === x.email.toLowerCase();
     if (u.origin !== shop2 || !["/api/creator-pilot/config", "/api/creator-pilot/request-link", callback2, "/api/creator-pilot/me", "/api/creator-pilot/identity", "/api/creator-pilot/logout", "/api/creator-pilot/apply", "/api/creator-pilot/save"].includes(u.pathname)) return out(404, { error: "Not found." });
     if (!ready()) return out(503, { error: "Account preview unavailable." });
     if (u.pathname === callback2) {
@@ -45632,7 +45614,7 @@ function createCreatorPilot({ enabled = false, approvedPilot = false, approvedUn
           return out(400, { error: "Invalid request." });
         }
         if (!b2 || Object.keys(b2).join(",") !== "email" || !emailOk2(b2.email)) return out(400, { error: "Check your email." });
-        if (admitted.some((a2) => a2.email.toLowerCase() === b2.email.toLowerCase()) && !cookies.some((c) => c.name.includes("-code-verifier") && c.value)) await supa.auth.signInWithOtp({ email: b2.email, options: { shouldCreateUser: false, emailRedirectTo: shop2 + callback2 } });
+        if (ownerEmail.toLowerCase() === b2.email.toLowerCase() && !cookies.some((c) => c.name.includes("-code-verifier") && c.value)) await supa.auth.signInWithOtp({ email: b2.email, options: { shouldCreateUser: false, emailRedirectTo: shop2 + callback2 } });
         return out(200, { ok: true });
       }
       if (u.pathname === callback2) {
@@ -45646,7 +45628,7 @@ function createCreatorPilot({ enabled = false, approvedPilot = false, approvedUn
           return out(403, { error: "Account preview not available." });
         }
         const role = await supa.rpc("cc_creator_me");
-        if (role.error || !["fan", "artist", "admin"].includes(role.data?.user?.role)) {
+        if (role.error || role.data?.user?.role !== "artist") {
           await supa.auth.signOut({ scope: "local" });
           return out(403, { error: "Pilot access held." });
         }
@@ -45660,7 +45642,7 @@ function createCreatorPilot({ enabled = false, approvedPilot = false, approvedUn
       const v = await supa.auth.getUser();
       if (v.error || !exactUser(v.data?.user)) return ["/me", "/identity"].some((x) => u.pathname.endsWith(x)) ? out(200, { signedIn: false }) : out(401, { error: "Verified admitted account required." });
       const state = await supa.rpc("cc_creator_me");
-      if (state.error || !["fan", "artist", "admin"].includes(state.data?.user?.role)) return out(403, { error: "Account access held." });
+      if (state.error || state.data?.user?.role !== "artist") return out(403, { error: "Account access held." });
       const r = state.data.user.role, p = state.data.page, a = state.data.application;
       const safeText = (x, n) => typeof x === "string" && x.length <= n ? x : "";
       const project = (x) => ({ signedIn: true, mode: "creator-pilot", role: x.user.role, displayName: x.user.role === "artist" ? safeText(x.page?.display, 60) || "Artist" : x.user.role === "admin" ? "Owner" : "Member", artistStudio: x.user.role === "artist" && !!x.page, application: x.application ? { role: safeText(x.application.role, 48), about: safeText(x.application.about, 300), status: safeText(x.application.status, 20), referral: x.application.referral === true } : null, page: x.user.role === "artist" && x.page ? { id: x.page.id, revision: x.page.revision, status: safeText(x.page.status, 20), display: safeText(x.page.display, 60), bio: safeText(x.page.bio, 300), link: safeText(x.page.link, 200), decision: safeText(x.page.decision, 200) } : null });
@@ -45708,17 +45690,11 @@ function createCreatorPilot({ enabled = false, approvedPilot = false, approvedUn
   };
 }
 
-// Desktop/APPS/Counterculture Website/output/creator-studio-hosted-pilot-PRIVATE-2026-12-30/site-overlay-2cbd2406-PRIVATE/deploy/owner-account/pilot-source/combined-worker.mjs
+// Desktop/APPS/Counterculture Website/output/creator-pilot-owner-alias-PRIVATE-2026-12-30/release-overlay/deploy/owner-account/pilot-source/combined-worker.mjs
 var combined_worker_default = { async fetch(request, env, ctx) {
   const u = new URL(request.url);
   if (!u.pathname.startsWith("/api/creator-pilot/")) return pages_template_worker_default.fetch(request, env, ctx);
-  let admitted = [];
-  try {
-    const x = JSON.parse(env.CC_CREATOR_PILOT_ADMITTED_JSON || "[]");
-    if (Array.isArray(x)) admitted = x;
-  } catch {
-  }
-  return createCreatorPilot({ enabled: env.CC_CREATOR_PILOT_ENABLED === "true", approvedPilot: env.CC_CREATOR_PILOT_APPROVED === "true", approvedUntil: Number(env.CC_CREATOR_PILOT_UNTIL_MS), projectUrl: env.SUPABASE_URL, publishableKey: env.SUPABASE_PUBLISHABLE_KEY, admitted, createServerClient: createServerClient2 })(request);
+  return createCreatorPilot({ enabled: env.CC_CREATOR_PILOT_ENABLED === "true", approvedPilot: env.CC_CREATOR_PILOT_APPROVED === "true", approvedUntil: Number(env.CC_CREATOR_PILOT_UNTIL_MS), projectUrl: env.SUPABASE_URL, publishableKey: env.SUPABASE_PUBLISHABLE_KEY, ownerEmail: env.CC_PREVIEW_OWNER_EMAIL, createServerClient: createServerClient2 })(request);
 } };
 export {
   combined_worker_default as default
