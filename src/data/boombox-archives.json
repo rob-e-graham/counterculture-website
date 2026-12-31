@@ -1,0 +1,960 @@
+[
+  {
+    "name": "Old Skool Rave Tapes",
+    "kind": "Old-school tape archive",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Rave",
+      "Hardcore",
+      "Jungle"
+    ],
+    "description": "Featured old-school rave tape publisher and station; explore its own archive page.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://oldskoolravetapes.co.uk/",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Rave Archive UK",
+    "kind": "Old-school tape archive",
+    "region": "UK",
+    "styles": [
+      "Rave",
+      "Hardcore",
+      "Jungle",
+      "Dreamscape",
+      "Fantazia",
+      "Helter Skelter",
+      "AWOL",
+      "One Nation"
+    ],
+    "description": "Independent set catalogue covering UK rave memories and recorded mixes.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://rave-archive.com/sets/",
+        "label": "Website"
+      },
+      {
+        "platform": "Mixcloud",
+        "url": "https://www.mixcloud.com/Dizzyuk/",
+        "label": "Mixcloud"
+      }
+    ]
+  },
+  {
+    "name": "Rave Tape Archive",
+    "kind": "Old-school tape archive",
+    "region": "UK",
+    "styles": [
+      "Rave",
+      "Hardcore",
+      "Jungle",
+      "Dreamscape",
+      "Fantazia",
+      "Helter Skelter",
+      "Tape packs"
+    ],
+    "description": "Independent collection publisher with its own listening channels.",
+    "links": [
+      {
+        "platform": "Mixcloud",
+        "url": "https://www.mixcloud.com/rickywalker167/",
+        "label": "Mixcloud"
+      },
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCCw7AebP7OAqNq6rLb-ccog",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Helter Skelter history",
+    "kind": "Old-school tape archive",
+    "region": "UK",
+    "styles": [
+      "Rave",
+      "Hardcore",
+      "Tape packs"
+    ],
+    "description": "Independent history archive, not affiliated with the original Helter Skelter organiser.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.helter-skelter.co.uk/",
+        "label": "Website"
+      },
+      {
+        "platform": "Website",
+        "url": "https://www.helter-skelter.co.uk/tape-packs/",
+        "label": "Tape index"
+      }
+    ]
+  },
+  {
+    "name": "Sydney Rave History",
+    "kind": "Old-school tape archive",
+    "region": "Australia",
+    "styles": [
+      "Rave",
+      "Australian dance music",
+      "Mixtapes"
+    ],
+    "description": "Sydney scene-history publisher; its mixtape page credits participating DJs.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://sydneyravehistory.com/mixtapes.html",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "TranZfusion",
+    "kind": "Radio archive",
+    "region": "Australia",
+    "styles": [
+      "Australian dance music",
+      "Radio",
+      "Rave"
+    ],
+    "description": "Original broadcaster’s archive of dance music shows and station history.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://tranzfusion.net/broadcasts?_frame=1",
+        "label": "Website"
+      },
+      {
+        "platform": "Website",
+        "url": "https://tranzfusion.net/about",
+        "label": "About"
+      }
+    ]
+  },
+  {
+    "name": "Richard Tropea · Melbourne tape archive",
+    "kind": "Old-school tape archive",
+    "region": "Australia",
+    "styles": [
+      "Rave",
+      "Melbourne",
+      "Mixtapes"
+    ],
+    "description": "Melbourne tape archive on the publisher’s Mixcloud channel.",
+    "links": [
+      {
+        "platform": "Mixcloud",
+        "url": "https://www.mixcloud.com/richardtropea/",
+        "label": "Mixcloud"
+      }
+    ]
+  },
+  {
+    "name": "Kool Klassics · Rinse",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Jungle",
+      "Drum & bass"
+    ],
+    "description": "Official Rinse show page for Kool Klassics.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.rinse.fm/shows/kool-klassics",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Rinse · Jungle",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Jungle",
+      "Drum & bass",
+      "Radio"
+    ],
+    "description": "Official Rinse collection of jungle shows.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.rinse.fm/shows/tags/jungle",
+        "label": "Website"
+      },
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCgGfSxNOBkJDtCQ932iQU7Q",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Metalheadz · Rinse",
+    "kind": "Label / promoter",
+    "region": "UK",
+    "styles": [
+      "Drum & bass",
+      "Jungle"
+    ],
+    "description": "Official Rinse show page for the Metalheadz programme.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.rinse.fm/shows/metalheadz",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "NTS · Moving Shadow",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Jungle",
+      "Drum & bass",
+      "Radio"
+    ],
+    "description": "Official NTS collection for Moving Shadow and its collection browser.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.nts.live/radio/collections/moving-shadow",
+        "label": "Website"
+      },
+      {
+        "platform": "Website",
+        "url": "https://www.nts.live/radio/collections",
+        "label": "Collections"
+      }
+    ]
+  },
+  {
+    "name": "DNBRADIO",
+    "kind": "Radio archive",
+    "region": "International",
+    "styles": [
+      "Drum & bass",
+      "Jungle",
+      "Radio"
+    ],
+    "description": "Official drum & bass radio network.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://dnbradio.com/",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Kiss FM Australia",
+    "kind": "Radio archive",
+    "region": "Australia",
+    "styles": [
+      "Radio",
+      "Dance music",
+      "Melbourne"
+    ],
+    "description": "Australian broadcaster's official playlist archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://kissfm.com.au/playlist-archive",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Resident Advisor · Podcasts and archives",
+    "kind": "Mix series",
+    "region": "International",
+    "styles": [
+      "Mixes",
+      "Club music",
+      "DJ sets"
+    ],
+    "description": "Resident Advisor's official podcast and archive projects.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://ra.co/podcast",
+        "label": "Website"
+      },
+      {
+        "platform": "Website",
+        "url": "https://1000.ra.co/",
+        "label": "Archive"
+      }
+    ]
+  },
+  {
+    "name": "Keep Hush",
+    "kind": "Label / promoter",
+    "region": "UK",
+    "styles": [
+      "Club music",
+      "DJ sets",
+      "Bass music"
+    ],
+    "description": "Official Keep Hush playback archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://keephush.net/play-back",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "DnB Allstars",
+    "kind": "Label / promoter",
+    "region": "UK",
+    "styles": [
+      "Drum & bass",
+      "Live sets",
+      "DJ sets"
+    ],
+    "description": "Official DnB Allstars recordings directory and channel.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://dnballstarsrecords.com/video/live-sets/",
+        "label": "Website"
+      },
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCYQHXu4Ea4NTvBggGHT7cOQ",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Billy Daniel Bunter",
+    "kind": "Artist channel",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Hardcore",
+      "Rave"
+    ],
+    "description": "Official artist channel.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCRKyT3EO3ZoCj8rTr1KsWig",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Boiler Room",
+    "kind": "Label / promoter",
+    "region": "International",
+    "styles": [
+      "DJ sets",
+      "Club music",
+      "Bass music"
+    ],
+    "description": "Official event and DJ set channel.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCGBpxWJr9FNOcFYA5GkKrMg",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Let It Roll",
+    "kind": "Label / promoter",
+    "region": "Europe",
+    "styles": [
+      "Drum & bass",
+      "Festival",
+      "Live sets",
+      "Czechia"
+    ],
+    "description": "Official festival channel.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCEJCxoQ6Ck-BQfmoHbdXcEg",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Rampage",
+    "kind": "Label / promoter",
+    "region": "Europe",
+    "styles": [
+      "Drum & bass",
+      "Dubstep",
+      "Live sets",
+      "Belgium"
+    ],
+    "description": "Official festival and event channel.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCEFynXmIhLp69l-sWy2EV6w",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Drum&BassArena",
+    "kind": "Label / promoter",
+    "region": "UK",
+    "styles": [
+      "Drum & bass",
+      "Jungle",
+      "Mixes"
+    ],
+    "description": "Official Drum&BassArena channel.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCMaoxh46hAsqlaVk2HcZkcg",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "George FM",
+    "kind": "Radio archive",
+    "region": "New Zealand",
+    "styles": [
+      "Radio",
+      "Drum & bass",
+      "Dance music"
+    ],
+    "description": "Official broadcaster channel.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCTQLKjoB1B37czhanM6OyuA",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Slipmatt · World of Rave",
+    "kind": "Artist channel",
+    "region": "UK",
+    "styles": [
+      "Rave",
+      "Hardcore",
+      "Old-school"
+    ],
+    "description": "Official artist Mixcloud channel.",
+    "links": [
+      {
+        "platform": "Mixcloud",
+        "url": "https://www.mixcloud.com/Slipmatt/",
+        "label": "Mixcloud"
+      }
+    ]
+  },
+  {
+    "name": "ABC triple j Friday Mix",
+    "kind": "Radio archive",
+    "region": "Australia",
+    "styles": [
+      "Radio",
+      "DJ mixes",
+      "Dance music"
+    ],
+    "description": "Official ABC triple j programme page.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.abc.net.au/triplej/programs/friday-mix",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Essential Mix Index",
+    "kind": "Mix series",
+    "region": "UK",
+    "styles": [
+      "Mixes",
+      "Radio history",
+      "Metadata"
+    ],
+    "description": "Independent metadata index; not affiliated with BBC.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://essentialmixindex.com/",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "OldSkoolRaveTapeArchive",
+    "kind": "Old-school tape archive",
+    "region": "International",
+    "styles": [
+      "Old-school",
+      "Rave",
+      "Tape packs"
+    ],
+    "description": "Independent YouTube archive publisher; explore its channel directory.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCuK78VD6nf4mqOKxU8y7kpg",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Centreforce Radio",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Rave",
+      "Radio"
+    ],
+    "description": "Official Centreforce listen-back archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.centreforceradio.com/index.php?page=listen_back_archive",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "DreamFMUK",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Hardcore",
+      "Radio"
+    ],
+    "description": "Publisher’s Mixcloud archive.",
+    "links": [
+      {
+        "platform": "Mixcloud",
+        "url": "https://www.mixcloud.com/Dreamfmuk/",
+        "label": "Mixcloud"
+      }
+    ]
+  },
+  {
+    "name": "Hardcore FM / Mix FM archives",
+    "kind": "Old-school tape archive",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Hardcore",
+      "Radio"
+    ],
+    "description": "Independent historical radio collector's Mixcloud archive.",
+    "links": [
+      {
+        "platform": "Mixcloud",
+        "url": "https://www.mixcloud.com/HardcoreandMixFMarchives/",
+        "label": "Mixcloud"
+      }
+    ]
+  },
+  {
+    "name": "Rupture · Rinse",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Jungle",
+      "Drum & bass",
+      "Radio"
+    ],
+    "description": "Official Rinse programme archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.rinse.fm/shows/rupture",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Fabio & Grooverider · Rinse",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Jungle",
+      "Drum & bass",
+      "Radio"
+    ],
+    "description": "Official Rinse programme archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.rinse.fm/shows/fabio-grooverider",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Fracture · Rinse",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Jungle",
+      "Drum & bass",
+      "Radio"
+    ],
+    "description": "Official Rinse programme archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.rinse.fm/shows/fracture",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Bladerunner · Rinse",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Jungle",
+      "Drum & bass",
+      "Radio"
+    ],
+    "description": "Official Rinse programme archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.rinse.fm/shows/bladerunner",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Drum Poetry · NTS",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Jungle",
+      "Drum & bass",
+      "Radio"
+    ],
+    "description": "Official NTS show page.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.nts.live/shows/dj-persuasion",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "UKF On Air",
+    "kind": "Label / promoter",
+    "region": "UK",
+    "styles": [
+      "Bass music",
+      "Drum & bass",
+      "Live sets"
+    ],
+    "description": "Official UKF On Air channel.",
+    "links": [
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/channel/UCpYkkFDnvHka9CBuwxPpqXw",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "HÖR · Berlin",
+    "kind": "Radio archive",
+    "region": "Europe",
+    "styles": [
+      "Berlin",
+      "Club music",
+      "DJ sets"
+    ],
+    "description": "Official Berlin broadcaster and DJ set site.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://hoer.live/",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Kiosk Radio · Brussels",
+    "kind": "Radio archive",
+    "region": "Europe",
+    "styles": [
+      "Brussels",
+      "Radio",
+      "DJ sets"
+    ],
+    "description": "Official Brussels station and archive information.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.kioskradio.com/about",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Refuge Worldwide · Berlin",
+    "kind": "Radio archive",
+    "region": "Europe",
+    "styles": [
+      "Berlin",
+      "Radio",
+      "DJ sets"
+    ],
+    "description": "Official broadcaster's archive app information.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://refugeworldwide.com/news/app-and-supporters-launch",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Dekmantel Radio · Amsterdam",
+    "kind": "Radio archive",
+    "region": "Europe",
+    "styles": [
+      "Amsterdam",
+      "Radio",
+      "Club music"
+    ],
+    "description": "Official Dekmantel Radio editorial and mix series.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://dekmantel.com/editorial/dekmantel-radio-3",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Goldenyearz Midwest rave archive",
+    "kind": "Old-school tape archive",
+    "region": "US",
+    "styles": [
+      "Midwest",
+      "Rave",
+      "1992–2002",
+      "Flyers",
+      "Mixes"
+    ],
+    "description": "Independent Midwest rave flyer and mix-history archive.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://goldenyearz.wordpress.com/",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Detroit Sound Conservancy",
+    "kind": "History / reference",
+    "region": "US",
+    "styles": [
+      "Detroit",
+      "Rave history",
+      "Flyers"
+    ],
+    "description": "Cultural heritage flyer collection; history and reference, not a listening player.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://detroitsound.org/jdf-collection/",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "DNB Vault",
+    "kind": "Mix series",
+    "region": "US",
+    "styles": [
+      "Drum & bass",
+      "Jungle",
+      "Mixes"
+    ],
+    "description": "US publisher’s own Mixcloud channel.",
+    "links": [
+      {
+        "platform": "Mixcloud",
+        "url": "https://www.mixcloud.com/theDNBVault/",
+        "label": "Mixcloud"
+      }
+    ]
+  },
+  {
+    "name": "Stunna · Greenroom",
+    "kind": "Radio archive",
+    "region": "US",
+    "styles": [
+      "Drum & bass",
+      "Radio",
+      "Mixes"
+    ],
+    "description": "Official Greenroom drum & bass radio series.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.greenroomdnb.net/",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "The Lot Radio · New York",
+    "kind": "Radio archive",
+    "region": "US",
+    "styles": [
+      "New York",
+      "Radio",
+      "DJ sets"
+    ],
+    "description": "Official station index from New York City.",
+    "links": [
+      {
+        "platform": "Website",
+        "url": "https://www.thelotradio.com/the-index",
+        "label": "Website"
+      }
+    ]
+  },
+  {
+    "name": "Bassdrive",
+    "kind": "Radio archive",
+    "region": "International",
+    "styles": [
+      "Radio",
+      "Drum & bass",
+      "US",
+      "Australia"
+    ],
+    "description": "Official international drum & bass broadcaster; visit the station's own radio directory.",
+    "links": [
+      {
+        "platform": "Website",
+        "label": "Website",
+        "url": "https://www.bassdrive.com/radio"
+      }
+    ]
+  },
+  {
+    "name": "Uncle Dugs · #RCFF",
+    "kind": "Radio archive",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Jungle",
+      "Rave",
+      "Radio"
+    ],
+    "description": "Official Rinse show page for Uncle Dugs' #RCFF.",
+    "links": [
+      {
+        "platform": "Website",
+        "label": "Website",
+        "url": "https://www.rinse.fm/shows/uncle-dugs-2"
+      }
+    ]
+  },
+  {
+    "name": "Phatmedia",
+    "kind": "History / reference",
+    "region": "UK",
+    "styles": [
+      "Old-school",
+      "Rave",
+      "Flyers",
+      "History"
+    ],
+    "description": "Independent archive of club and rave flyer history; reference material.",
+    "links": [
+      {
+        "platform": "Website",
+        "label": "Website",
+        "url": "https://www.phatmedia.co.uk/"
+      }
+    ]
+  },
+  {
+    "name": "Rave Preservation Project",
+    "kind": "History / reference",
+    "region": "US",
+    "styles": [
+      "Rave",
+      "Flyers",
+      "History"
+    ],
+    "description": "Independent historical rave preservation resource; history and reference, not a player.",
+    "links": [
+      {
+        "platform": "Website",
+        "label": "About",
+        "url": "https://www.ravepreservationproject.com/pages/about.php"
+      }
+    ]
+  },
+  {
+    "name": "June Chikuma · NTS",
+    "kind": "Radio archive",
+    "region": "Asia",
+    "styles": [
+      "Japan",
+      "Tokyo",
+      "Radio",
+      "Mixes"
+    ],
+    "description": "Official NTS show archive for June Chikuma.",
+    "links": [
+      {
+        "platform": "Website",
+        "label": "Website",
+        "url": "https://www.nts.live/shows/june-chikuma"
+      }
+    ]
+  },
+  {
+    "name": "NAAFI · NTS",
+    "kind": "Radio archive",
+    "region": "Latin America",
+    "styles": [
+      "Mexico City",
+      "Club music",
+      "Radio",
+      "Mixes"
+    ],
+    "description": "Official NTS series archive for NAAFI.",
+    "links": [
+      {
+        "platform": "Website",
+        "label": "Website",
+        "url": "https://www.nts.live/shows/naafi"
+      }
+    ]
+  }
+]
