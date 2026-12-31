@@ -16,8 +16,9 @@ const styles=["Jungle","Drum & bass","Rave","Old-school","Hardcore","Breaks","Te
 const serialized=JSON.stringify(rows).replace(/</g,"\\u003c");
 ---
 <section id="archiveDirectory" aria-labelledby="archiveTitle" class="archive-directory">
-  <div class="archive-heading"><div><p class="archive-kicker">DIG THE CRATES</p><h2 id="archiveTitle">Find a mix or station</h2></div></div>
-  <div id="archiveControls" hidden>
+  <div class="archive-heading"><div><p class="archive-kicker">DIG THE CRATES · DISCOVER</p><h2 id="archiveTitle">Discover mixes and stations</h2></div></div>
+  <div class="listen-here"><strong>Play on the Boombox</strong><p>Choose music you own or are authorized to play.</p><div><button type="button" data-play-mode="local">♪ Choose file</button><button type="button" data-play-mode="source">↗ Paste audio link</button></div></div>
+  <details id="discoverBrowse" class="unified-about" open><summary>Discover catalogue</summary><div id="archiveControls" hidden>
     <form id="stationScan" class="unified-search" role="search">
       <label for="archiveQuery" class="visually-hidden">Search stations, artists and mixes</label>
       <input id="archiveQuery" type="search" placeholder="Artist, station or mix…" autocomplete="off" />
@@ -31,8 +32,8 @@ const serialized=JSON.stringify(rows).replace(/</g,"\\u003c");
     <div id="archiveShuffle" class="unified-shuffle"><button type="button" id="archiveShuffleButton">↻ Shuffle</button><button type="button" id="archiveReset">Reset</button><p id="archiveCount" role="status" aria-live="polite">Search or tune a dial to explore.</p></div>
     <div id="archiveResults" class="unified-results" hidden></div>
     <button type="button" id="archiveMore" hidden>More results</button>
-    <p class="archive-notice">Discover opens the publisher. Your authorized sources play on the deck.</p><details class="unified-about"><summary>About results</summary><p class="archive-notice">Only your authorized sources or local files are marked ready on the deck. Year means a year stated in the title or source tags; region is the publisher's indexed region, not artist nationality.</p></details>
-  </div>
+    <p class="archive-notice">Discovery results aren’t cleared for in-deck playback. Open a publisher only if you choose to.</p><details class="unified-about"><summary>About results</summary><p class="archive-notice">Only your authorized sources or local files are marked ready on the deck. Year means a year stated in the title or source tags; region is the publisher's indexed region, not artist nationality.</p></details>
+  </div></details>
   <script type="application/json" id="archiveSearchData" set:html={serialized} />
   <noscript><p>Search and shuffle require JavaScript. Browse publisher directories instead:</p><ul>{archives.map(r=><li><a href={r.links[0].url} target="_blank" rel="noopener noreferrer">{r.name}</a></li>)}</ul></noscript>
 </section>

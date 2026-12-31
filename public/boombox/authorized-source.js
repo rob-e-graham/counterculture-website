@@ -3,12 +3,19 @@ const kinds=new Set(['audio','hls','mixcloud','soundcloud','youtube']);
 const labels={audio:'Direct audio',hls:'HLS stream',mixcloud:'Mixcloud',soundcloud:'SoundCloud',youtube:'YouTube video'};
 const isHost=(host,domain)=>host===domain||host.endsWith('.'+domain);
 const publicUrl=raw=>{try{const u=new URL(String(raw).trim());if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash||!/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(u.hostname)||/\.(local|localhost|internal|test|invalid|onion|lan|home)$/i.test(u.hostname)||u.hostname==='localhost')return null;return u}catch{return null}};
+export function detectAuthorizedKind(url){
+ const u=publicUrl(url);if(!u)return null;const host=u.hostname.toLowerCase();
+ if(['www.mixcloud.com','mixcloud.com'].includes(host))return 'mixcloud';
+ if(['www.soundcloud.com','soundcloud.com'].includes(host))return 'soundcloud';
+ if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(host))return 'youtube';
+ return /\.m3u8$/i.test(u.pathname)?'hls':'audio';
+}
 export function parseAuthorizedSource({kind,url,title,confirmed}){
  if(!confirmed)return {error:'Confirm that you own or have permission to play this exact source here.'};
- if(!kinds.has(kind))return {error:'Choose a supported source type.'};const u=publicUrl(url);if(!u)return {error:'Enter a public HTTPS source without credentials or fragments.'};const host=u.hostname.toLowerCase();const name=String(title||'').trim().slice(0,90)||labels[kind]+' source';
+ if(kind==='auto')kind=detectAuthorizedKind(url);if(!kind)return {error:'Enter a public HTTPS source without credentials or fragments.'};if(!kinds.has(kind))return {error:'Choose a supported source type.'};const u=publicUrl(url);if(!u)return {error:'Enter a public HTTPS source without credentials or fragments.'};const host=u.hostname.toLowerCase();const name=String(title||'').trim().slice(0,90)||labels[kind]+' source';
  if(kind==='mixcloud'){if(!['www.mixcloud.com','mixcloud.com'].includes(host)||u.search||!/^\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(u.pathname))return {error:'Use an exact public Mixcloud show URL (not a profile or live channel).'};return {kind,title:name,url:u.href,key:u.pathname.replace(/\/?$/,'/')}}
  if(kind==='soundcloud'){if(!['www.soundcloud.com','soundcloud.com'].includes(host)||u.search||!/^\/[A-Za-z0-9_.-]+\/(?:sets\/)?[A-Za-z0-9_.-]+\/?$/.test(u.pathname))return {error:'Use an exact public SoundCloud track or playlist URL.'};return {kind,title:name,url:u.href}}
- if(kind==='youtube'){let id='';if(['www.youtube.com','youtube.com','m.youtube.com'].includes(host)&&u.pathname==='/watch'&&u.searchParams.size===1)id=u.searchParams.get('v')||'';else if(host==='youtu.be'&&!u.search)id=u.pathname.slice(1);if(!/^[A-Za-z0-9_-]{11}$/.test(id))return {error:'Use a single public YouTube video URL. The official video and controls stay visible; no audio-only mode.'};return {kind,title:name,url:'https://www.youtube.com/watch?v='+id,id}}
+ if(kind==='youtube'){let id='';if(['www.youtube.com','youtube.com','m.youtube.com'].includes(host)&&u.pathname==='/watch'&&u.searchParams.getAll('v').length===1&&[...u.searchParams.keys()].every(k=>['v','si','feature','t'].includes(k)))id=u.searchParams.get('v')||'';else if(host==='youtu.be'&&[...u.searchParams.keys()].every(k=>['si','feature','t'].includes(k)))id=u.pathname.slice(1);if(!/^[A-Za-z0-9_-]{11}$/.test(id))return {error:'Use a single public YouTube video URL. The official video and controls stay visible; no audio-only mode.'};return {kind,title:name,url:'https://www.youtube.com/watch?v='+id,id}}
  if(['youtube.com','youtu.be','youtube-nocookie.com','googlevideo.com','soundcloud.com','sndcdn.com','mixcloud.com','mixcloudcdn.com'].some(d=>isHost(host,d)))return {error:'Use the official player type, not a provider media URL.'};
  if([...u.searchParams.keys()].some(k=>/token|key|auth|signature|password|secret|credential|session/i.test(k)))return {error:'Do not enter signed or private credential URLs.'};
  if(kind==='hls'&&!/\.m3u8$/i.test(u.pathname))return {error:'Use a direct authorized HTTPS .m3u8 manifest.'};
