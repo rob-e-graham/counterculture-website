@@ -2067,6 +2067,57 @@
       "displayTitle": "PRESSED X COUNTERCULTURE — Staple Tee",
       "displayOwnerName": "Pressed",
       "url": "https://counterculture-store.square.site/product/dj-pressed-x-counterculture-staple-tee/GZI4VBD4RYUIBW5C5Y3KUG43"
+    },
+    {
+      "id": "FEN75AHSQNL4T27CWDSCCGXU",
+      "title": "LSD - LUTRUWITA SOUND DESIGN x COUNTERCULTURE - Black Staple Tee",
+      "displayTitle": "LSD × Counterculture — Black Staple Tee",
+      "price": "69",
+      "owner": "counterculture",
+      "ownerName": "Counterculture",
+      "kind": "Artist collaboration",
+      "url": "https://counterculture-store.square.site/product/lsd-lutruwita-sound-design-x-counterculture-black-staple-tee/FEN75AHSQNL4T27CWDSCCGXU",
+      "verifiedPublicTitle": "LSD - LUTRUWITA SOUND DESIGN x COUNTERCULTURE - Black Staple Tee",
+      "images": [
+        {
+          "label": "Black / Front",
+          "path": "/assets/shop/ziggy-lsd-2026-12-31/black-front.png"
+        }
+      ],
+      "colourways": [
+        {
+          "colour": "Black",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        }
+      ],
+      "garment": "AS Colour 5001 Men’s Staple Tee",
+      "verifiedPhotoSource": "Current manufacturer garment photograph; full gallery at Square",
+      "optionsNote": "Black, S–3XL. Australia and New Zealand only. Current availability, postage and total are confirmed at Square.",
+      "verifiedOptionGroups": [
+        {
+          "label": "Size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL",
+            "3XL"
+          ]
+        }
+      ],
+      "verifiedVisiblePrice": [
+        "A$69.00",
+        "A$69.00"
+      ],
+      "description": "LSD (Lutruwita Sound Design) × Counterculture celebrates the Tasmanian underground. A small circular chest emblem and the original Lutruwita map and lettering on the back, finished in a printed dark-chrome colour gradient. Black AS Colour 5001, 100% combed cotton, 150 gsm midweight, regular fit, ribbed crew neck, side-seamed and pre-shrunk. This is a printed colour effect, not metallic foil. Made to order in Australia and New Zealand only. See all eight current garment views and select your size at Square."
     }
   ],
   "artists": [
@@ -2713,12 +2764,13 @@
         "TMO4FDBOYTFL6RFYWY2FUUHP",
         "KADYPMYOZEHZPDQU377K5AAJ",
         "CN43UKLXBLKZESYK5524NJH4",
-        "XJBJQHBEWX72QM274XNQWE65"
+        "XJBJQHBEWX72QM274XNQWE65",
+        "FEN75AHSQNL4T27CWDSCCGXU"
       ],
       "path": "/collections/counterculture/",
       "episodes": [],
       "profileType": "collection",
-      "bio": "Counterculture house-designed apparel and merchandise, including the state DnB collections. House products do not belong to an individual artist."
+      "bio": "Counterculture house-designed apparel, merchandise and artist collaborations, including the state DnB collections. House products do not belong to an individual artist."
     },
     {
       "slug": "anything-test-dead",
