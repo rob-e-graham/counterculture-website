@@ -504,38 +504,31 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
       ctx.drawImage(image, sx, sy, sw, sh, x, y, width, height);
     };
 
-    // Render the mark black-on-acid to match the site, from the supplied
-    // orange artwork whose ticks are transparent knockouts.
+
+    // Reuse the original transparent mark with a restrained silver diffraction
+    // finish, matching the website's dark chrome / CD-inspired visual system.
     const markCache = {};
-    const blackMark = (image, size) => {
+    const chromeMark = (image, size) => {
       if (markCache[size]) return markCache[size];
       const off = document.createElement("canvas");
       off.width = size;
       off.height = size;
       const octx = off.getContext("2d");
-      octx.beginPath();
-      octx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
-      octx.fillStyle = "#92ff00";
-      octx.fill();
-      const inner = document.createElement("canvas");
-      inner.width = size;
-      inner.height = size;
-      const ictx = inner.getContext("2d");
-      ictx.drawImage(image, 0, 0, size, size);
-      ictx.globalCompositeOperation = "source-in";
-      ictx.fillStyle = "#000000";
-      ictx.fillRect(0, 0, size, size);
-      octx.drawImage(inner, 0, 0);
+      octx.drawImage(image, 0, 0, size, size);
+      octx.globalCompositeOperation = "source-in";
+      const metal = octx.createLinearGradient(0, 0, size, size);
+      [[0,"#e6eaeb"],[.24,"#9da8b5"],[.39,"#e9e5dc"],[.48,"#b7cdd0"],[.60,"#f3f4f3"],[.78,"#949fab"],[1,"#dbdfe1"]].forEach(([p,c])=>metal.addColorStop(p,c));
+      octx.fillStyle = metal;
+      octx.fillRect(0, 0, size, size);
       markCache[size] = off;
       return off;
     };
 
-    // Shrink until it fits, so a long single word can never bleed off the edge
-    // the way wrapText alone allowed.
+    // Fit long names and date/time to the actual available width.
     const fitFont = (text, maxWidth, startPx, weight = 900) => {
       let px = startPx;
       ctx.font = `${weight} ${px}px Arial`;
-      while (px > 28 && ctx.measureText(text).width > maxWidth) {
+      while (px > 16 && ctx.measureText(text).width > maxWidth) {
         px -= 2;
         ctx.font = `${weight} ${px}px Arial`;
       }
@@ -544,169 +537,119 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
 
     const drawFlyer = () => {
       const data = getFormData(showForm);
-      const M = 64;
-      const W = 1080;
-      const CW = W - M * 2;
-
-      ctx.fillStyle = "#08090a";
-      ctx.fillRect(0, 0, 1080, 1350);
+      const M = 64, W = 1080, H = 1350, CW = W - 2*M;
+      const base = ctx.createLinearGradient(0, 0, W, H);
+      base.addColorStop(0,"#202527");
+      base.addColorStop(.40,"#0c0e10");
+      base.addColorStop(.70,"#15181a");
+      base.addColorStop(1,"#07090a");
+      ctx.fillStyle=base; ctx.fillRect(0,0,W,H);
 
       if (state.flyerImage && data.imageMode === "background") {
-        drawImageCover(state.flyerImage, 0, 0, 1080, 1350);
-        ctx.fillStyle = "rgba(0, 0, 0, 0.68)";
-        ctx.fillRect(0, 0, 1080, 1350);
+        drawImageCover(state.flyerImage,0,0,W,H);
+        ctx.fillStyle="rgba(5,7,8,.79)"; ctx.fillRect(0,0,W,H);
       } else {
-        for (let x = -1350; x < 1080 + 1350; x += 96) {
-          ctx.fillStyle = "rgba(29, 51, 17, 0.5)";
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x + 34, 0);
-          ctx.lineTo(x + 34 - 1350, 1350);
-          ctx.lineTo(x - 1350, 1350);
-          ctx.closePath();
-          ctx.fill();
-        }
+        const glow=ctx.createRadialGradient(758,746,34,758,746,520);
+        glow.addColorStop(0,"rgba(133,154,165,.13)");
+        glow.addColorStop(.55,"rgba(62,80,91,.06)");
+        glow.addColorStop(1,"rgba(0,0,0,0)");
+        ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
       }
+      // Fine brushed-metal edge only; uploaded artwork is never recoloured.
+      ctx.lineWidth=2;ctx.strokeStyle="#41484b";ctx.strokeRect(28,28,W-56,H-56);
+      ctx.lineWidth=1;ctx.strokeStyle="#202527";ctx.strokeRect(34,34,W-68,H-68);
+      const silver = (x,y,w,h) => {
+        const g=ctx.createLinearGradient(x,y,x+w,y+h);
+        [[0,"#f4f5f5"],[.16,"#b4c1ce"],[.31,"#f1ede1"],[.40,"#bdcfca"],[.51,"#dce0eb"],[.62,"#f4f5f1"],[.78,"#a8b3be"],[1,"#edf0ef"]].forEach(([p,c])=>g.addColorStop(p,c));return g;
+      };
+      const rule = (y) => {
+        ctx.strokeStyle=silver(M,y,CW,0);ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();
+      };
+      ctx.textBaseline="alphabetic";
+      ctx.textAlign="left";
+      ctx.font="900 47px Arial";ctx.fillStyle=silver(M,66,CW,58);
+      ctx.fillText("COUNTERCULTURE",M,111);
+      ctx.fillStyle="#b5c0c5";ctx.font="700 22px Arial";
+      ctx.fillText("KISS FM AUSTRALIA  ·  87.8FM / 87.6FM  ·  SATURDAYS",M,151);
+      rule(182);
 
-      const wash = ctx.createLinearGradient(0, 0, 1080, 1350);
-      wash.addColorStop(0, "rgba(146, 255, 0, 0.10)");
-      wash.addColorStop(0.6, "rgba(5, 5, 5, 0)");
-      wash.addColorStop(1, "rgba(255, 22, 136, 0.10)");
-      ctx.fillStyle = wash;
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      // Masthead is wordmark only — the mark already carries the centre panel,
-      // and two dials this close read as a duplicate.
-      ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "#f5f5f2";
-      ctx.font = "900 48px Arial";
-      ctx.fillText("COUNTERCULTURE", M, 116);
-      ctx.fillStyle = "#92ff00";
-      ctx.font = "900 20px Arial";
-      ctx.fillText("KISS FM AUSTRALIA  ·  87.8FM / 87.6FM  ·  SATURDAYS", M + 2, 146);
-
-      ctx.strokeStyle = "rgba(245,245,242,0.28)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(M, 196);
-      ctx.lineTo(W - M, 196);
-      ctx.stroke();
-
-      // hero: who is on
-      const acts = String(data.residents || "Residents TBA")
-        .toUpperCase()
-        .split(",")
-        .map((v) => v.trim())
-        .filter(Boolean);
-      let y = 330;
-      acts.slice(0, 3).forEach((act) => {
-        const px = fitFont(act, CW, 150);
-        ctx.font = `900 ${px}px Arial`;
-        ctx.fillStyle = "#f5f5f2";
-        ctx.fillText(act, M, y);
-        y += px * 0.96;
+      const acts = String(data.residents || "Residents TBA").toUpperCase().split(",").map(v=>v.trim()).filter(Boolean);
+      const head=acts.slice(0,3);
+      const headlinePx=head.length===1?137:head.length===2?106:84;
+      ctx.font="700 21px Arial";ctx.fillStyle="#aebcc0";
+      ctx.fillText("ON THE CONTROLS",M,226);
+      let y=245;
+      head.forEach(act=>{
+        const px=fitFont(act,CW,headlinePx);
+        y+=px+8;
+        ctx.font=`900 ${px}px Arial`;
+        ctx.fillStyle=silver(M,y-px,CW,px);
+        ctx.fillText(act,M,y);
       });
-
-      const support = [data.mcs, data.guests]
-        .filter(Boolean)
-        .join("  +  ")
-        .toUpperCase();
-      if (support) {
-        const px = fitFont(support, CW, 58);
-        ctx.font = `900 ${px}px Arial`;
-        ctx.fillStyle = "#92ff00";
-        y += 24;
-        ctx.fillText(support, M, y);
-        y += px;
+      const support=[data.mcs,data.guests].filter(Boolean).join("  +  ").toUpperCase();
+      if(support){
+        const px=fitFont(support,CW,42);
+        ctx.font=`700 ${px}px Arial`;ctx.fillStyle="#d2d9db";
+        y+=px+16;ctx.fillText(support,M,y);
+      }
+      const title=String(data.title||"").trim();
+      if(title && title.toLowerCase()!=="counterculture radio"){
+        const text=title.toUpperCase(),px=fitFont(text,CW,28,700);
+        ctx.font=`700 ${px}px Arial`;ctx.fillStyle="#b4c0c4";
+        y+=px+10;ctx.fillText(text,M,y);
       }
 
-      const title = String(data.title || "").trim();
-      if (title && title.toLowerCase() !== "counterculture radio") {
-        ctx.font = "900 32px Arial";
-        ctx.fillStyle = "#b4b4aa";
-        y += 20;
-        ctx.fillText(title.toUpperCase(), M, y);
-      }
-
-      // Centre panel: the artwork sits in the space between the line-up and the
-      // date band, which was otherwise dead.
-      const panelTop = Math.max(y + 40, 400);
-      const panelH = 1004 - 34 - panelTop;
-      if (panelH > 120) {
-        // Roll-call occupies a fixed left column; the artwork takes the rest.
-        // Both are centred on the same axis so the two halves balance.
-        const names = (Array.isArray(residentNames) ? residentNames : []).slice(0, 10);
-        const rollW = names.length ? 300 : 0;
-        const artX = M + rollW + (rollW ? 28 : 0);
-        const artW = CW - rollW - (rollW ? 28 : 0);
-
-        if (state.flyerImage && data.imageMode !== "background") {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(artX, panelTop, artW, panelH);
-          ctx.clip();
-          drawImageCover(state.flyerImage, artX, panelTop, artW, panelH);
-          ctx.restore();
-          ctx.strokeStyle = "rgba(245,245,242,0.22)";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(artX, panelTop, artW, panelH);
-        } else if (!state.flyerImage && state.counterweightLogo) {
-          const size = Math.min(artW * 0.92, panelH * 0.9);
-          ctx.drawImage(
-            blackMark(state.counterweightLogo, Math.round(size)),
-            artX + (artW - size) / 2,
-            panelTop + (panelH - size) / 2,
-            size,
-            size
-          );
+      // Two-column rotation keeps all ten residents visible, even with three
+      // headline acts plus support. Artwork remains in a generous right panel.
+      const panelTop=Math.max(416,y+30);
+      const bandY=1004;
+      const panelH=bandY-panelTop-30;
+      const names=(Array.isArray(residentNames)?residentNames:[]).slice(0,10);
+      const rollW=names.length?464:0;
+      const artX=M+rollW+(rollW?30:0), artW=CW-rollW-(rollW?30:0);
+      if(panelH>100){
+        ctx.strokeStyle="#495257";ctx.lineWidth=1;ctx.strokeRect(M,panelTop,CW,panelH);
+        if(names.length){
+          ctx.fillStyle="rgba(13,18,20,.70)";ctx.fillRect(M+1,panelTop+1,rollW-1,panelH-2);
+          ctx.beginPath();ctx.moveTo(M+rollW,panelTop);ctx.lineTo(M+rollW,panelTop+panelH);ctx.stroke();
+          ctx.font="700 20px Arial";ctx.fillStyle="#9fb7be";
+          const cols=2, rows=Math.ceil(names.length/cols);
+          const rowH=Math.min(45,Math.floor((panelH-100)/Math.max(1,rows)));
+          const blockH=38+rows*rowH;
+          const startY=panelTop+Math.max(35,(panelH-blockH)/2+17);
+          ctx.fillText("ON ROTATION",M+24,startY);
+          names.forEach((name,i)=>{
+            const col=Math.floor(i/rows),row=i%rows, x=M+24+col*218;
+            const text=name.toUpperCase(), px=fitFont(text,194,26,800);
+            ctx.fillStyle="#e9edef";ctx.font=`800 ${px}px Arial`;
+            ctx.fillText(text,x,startY+46+row*rowH);
+          });
+        }
+        if(state.flyerImage && data.imageMode!=="background"){
+          ctx.save();ctx.beginPath();ctx.rect(artX+8,panelTop+15,artW-23,panelH-30);ctx.clip();
+          drawImageCover(state.flyerImage,artX+8,panelTop+15,artW-23,panelH-30);ctx.restore();
+        } else if(!state.flyerImage && state.counterweightLogo){
+          const size=Math.min(artW*.92,panelH*.92);
+          ctx.drawImage(chromeMark(state.counterweightLogo,Math.round(size)),artX+(artW-size)/2,panelTop+(panelH-size)/2,size,size);
         }
       }
 
-      // Roll-call: aligned to the same left margin as the masthead, headline and
-      // copy, and centred vertically against the artwork rather than starting
-      // at the top of the panel.
-      if (panelH > 200 && Array.isArray(residentNames) && residentNames.length) {
-        const names = residentNames.slice(0, 10);
-        const lineH = 33;
-        const blockH = 26 + names.length * lineH;
-        let rollY = panelTop + (panelH - blockH) / 2 + 18;
+      // Polished silver date band: dark lettering and strong optical contrast.
+      ctx.fillStyle=silver(M,bandY,CW,118);ctx.fillRect(M,bandY,CW,118);
+      ctx.fillStyle="#182025";ctx.font="700 19px Arial";
+      ctx.fillText("LIVE TRANSMISSION",M+28,bandY+32);
+      const stamp=`${formatDate(data.date).toUpperCase()}   ${String(data.time||"").toUpperCase()}`;
+      const stampPx=fitFont(stamp,CW-56,46);
+      ctx.fillStyle="#101619";ctx.font=`900 ${stampPx}px Arial`;
+      ctx.fillText(stamp,M+28,bandY+82);
 
-        ctx.font = "900 18px Arial";
-        ctx.fillStyle = "#92ff00";
-        ctx.fillText("ON ROTATION", M, rollY);
-        rollY += 34;
-
-        ctx.font = "900 27px Arial";
-        ctx.fillStyle = "#f5f5f2";
-        names.forEach((n) => {
-          ctx.fillText(n.toUpperCase(), M, rollY);
-          rollY += lineH;
-        });
-      }
-
-      // date band, anchored to the lower third
-      const bandY = 1004;
-      ctx.fillStyle = "#92ff00";
-      ctx.fillRect(M, bandY, CW, 118);
-      ctx.fillStyle = "#08090a";
-      const stamp = `${formatDate(data.date).toUpperCase()}   ${String(data.time || "").toUpperCase()}`;
-      const stampPx = fitFont(stamp, CW - 64, 46);
-      ctx.font = `900 ${stampPx}px Arial`;
-      ctx.fillText(stamp, M + 32, bandY + 76);
-
-      // Show copy: four lines of room so the full blurb fits without clipping.
-      ctx.fillStyle = "#f5f5f2";
-      ctx.font = "900 25px Arial";
-      wrapText(data.notes || "", M, 1172, CW, 31, 4);
-
-      // footer
-      ctx.fillStyle = "#92ff00";
-      ctx.font = "900 30px Arial";
-      ctx.fillText("counterculture.vip", M, 1312);
-      ctx.fillStyle = "#b4b4aa";
-      ctx.font = "900 22px Arial";
-      const right = "kissfm.com.au";
-      ctx.fillText(right, W - M - ctx.measureText(right).width, 1312);
+      ctx.fillStyle="#e5e8e9";ctx.font="700 25px Arial";
+      wrapText(data.notes||"",M,1170,CW,31,4);
+      rule(1270);
+      ctx.fillStyle=silver(M,1283,330,31);ctx.font="900 30px Arial";ctx.fillText("counterculture.vip",M,1312);
+      ctx.fillStyle="#b5c0c4";ctx.font="700 22px Arial";
+      const right="kissfm.com.au";ctx.fillText(right,W-M-ctx.measureText(right).width,1312);
     };
 
     const localToday = melbourneToday;
