@@ -7,7 +7,8 @@ import { roster } from "../data/roster";
 import { siteSettings } from "../data/site";
 
 // Roster-only suggestions for confirmed residents whose profile pages are not published.
-const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyDjNames, "CTOAFN", "Switchstate"])];
+const radioRotationNames = [...new Set([...djs.filter((d) => d.active).map((d) => d.name), "Switchstate"])];
+const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyDjNames, "CTOAFN", ...radioRotationNames])];
 ---
 
 <BaseLayout title="DJ Tools" description="Counterculture Radio local crew workspace." noindex={true}>
@@ -306,7 +307,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
 
   </div>
 
-  <script define:vars={{ contactEmail: siteSettings.contactEmail, seedRoster: roster, residentNames: djs.filter((d) => d.active).map((d) => d.name), siteDjs: djs, episodeCount: Math.floor(episodes.length / 10) * 10 }}>
+  <script define:vars={{ contactEmail: siteSettings.contactEmail, seedRoster: roster, residentNames: radioRotationNames, siteDjs: djs, episodeCount: Math.floor(episodes.length / 10) * 10 }}>
     const showForm = document.querySelector("#show-form");
     const bioForm = document.querySelector("#bio-form");
     const flyerCanvas = document.querySelector("#flyer-canvas");
