@@ -16,8 +16,8 @@ const styles=["Jungle","Drum & bass","Rave","Old-school","Hardcore","Breaks","Te
 const serialized=JSON.stringify(rows).replace(/</g,"\\u003c");
 ---
 <section id="archiveDirectory" aria-labelledby="archiveTitle" class="archive-directory">
-  <div class="archive-heading"><div><p class="archive-kicker">DIG THE CRATES · DISCOVER</p><h2 id="archiveTitle">Discover mixes and stations</h2></div></div>
-  <details id="discoverBrowse" class="unified-about" open><summary>Discover catalogue</summary><div id="archiveControls" hidden>
+  <div class="archive-heading"><div><p class="archive-kicker">TUNE THE DECK · FIND MUSIC</p><h2 id="archiveTitle">Search music and stations</h2></div></div>
+  <details id="discoverBrowse" class="unified-about" open><summary>Tune by style, year or country</summary><div id="archiveControls" hidden>
     <form id="stationScan" class="unified-search" role="search">
       <label for="archiveQuery" class="visually-hidden">Search stations, artists and mixes</label>
       <input id="archiveQuery" type="search" placeholder="Artist, station or mix…" autocomplete="off" />
@@ -28,10 +28,10 @@ const serialized=JSON.stringify(rows).replace(/</g,"\\u003c");
       <label class="deck-dial"><span>Year</span><select id="archiveYear"><option value="">Any year</option>{years.map(y=><option value={y}>{y}</option>)}<option value="__unknown">Not specified</option></select></label>
       <label class="deck-dial"><span>Country</span><select id="archiveRegion" aria-label="Country or region"><option value="">Anywhere</option>{regions.map(r=><option value={r}>{r}</option>)}<option value="__unknown">Not specified</option></select></label>
     </div>
-    <div id="archiveShuffle" class="unified-shuffle"><button type="button" id="archiveShuffleButton">↻ Shuffle</button><button type="button" id="archiveReset">Reset</button><p id="archiveCount" role="status" aria-live="polite">Search or tune a dial to explore.</p></div>
+    <div id="archiveShuffle" class="unified-shuffle"><button type="button" id="archiveShuffleButton">↻ Play match</button><button type="button" id="discoverShuffle">Discover random</button><button type="button" id="archiveReset">Reset</button><p id="archiveCount" role="status" aria-live="polite">Search or tune a dial to explore.</p></div>
     <div id="archiveResults" class="unified-results" hidden></div>
     <button type="button" id="archiveMore" hidden>More results</button>
-    <p class="archive-notice">Discovery results aren’t cleared for in-deck playback. Open a publisher only if you choose to.</p><details class="unified-about"><summary>About results</summary><p class="archive-notice">Only your authorized sources or local files are marked ready on the deck. Year means a year stated in the title or source tags; region is the publisher's indexed region, not artist nationality.</p></details>
+    <p class="archive-notice">Ready sources play here. Discovery-only sources open the publisher; they are not cleared for in-deck playback.</p><details class="unified-about"><summary>About results</summary><p class="archive-notice">Only your authorized sources or local files are marked ready on the deck. Year means a year stated in the title or source tags; region is the publisher's indexed region, not artist nationality.</p></details>
   </div></details>
   <script type="application/json" id="archiveSearchData" set:html={serialized} />
   <noscript><p>Search and shuffle require JavaScript. Browse publisher directories instead:</p><ul>{archives.map(r=><li><a href={r.links[0].url} target="_blank" rel="noopener noreferrer">{r.name}</a></li>)}</ul></noscript>
