@@ -2081,15 +2081,19 @@
       "images": [
         {
           "label": "Black / Front",
-          "path": "/assets/shop/ziggy-lsd-2026-12-31/GWR6A6GVJ6IFSW2EZBNTFFDS.jpeg"
+          "path": "/assets/shop/ziggy-lsd-2026-12-31/front-native-transparent.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         },
         {
           "label": "Black / Back",
-          "path": "/assets/shop/ziggy-lsd-2026-12-31/G2H56RFWHDHJPNBPXKA5OGJD.jpeg"
+          "path": "/assets/shop/ziggy-lsd-2026-12-31/back-native-transparent.png",
+          "displayAlpha": true,
+          "displayHalo": "229,229,229"
         },
         {
           "label": "Black / Front + back mockup detail",
-          "path": "/assets/shop/ziggy-lsd-2026-12-31/paired-front-back-details.svg"
+          "path": "/assets/shop/ziggy-lsd-2026-12-31/paired-transparent-detail.svg"
         }
       ],
       "colourways": [
@@ -2106,7 +2110,7 @@
         }
       ],
       "garment": "AS Colour 5001 Men’s Staple Tee",
-      "verifiedPhotoSource": "Authentic native flat-garment front and back mockups, plus paired layout and print detail crops from those same photographs.",
+      "verifiedPhotoSource": "Exact native 2000 × 2000 transparent PNG Printful flat mockups, approved garment and artwork; paired layout and close-up crops use only those same files.",
       "optionsNote": "Black, S–3XL. Australia and New Zealand only. Current availability, postage and total are confirmed at Square.",
       "verifiedOptionGroups": [
         {

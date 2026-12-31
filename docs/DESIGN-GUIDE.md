@@ -1,5 +1,7 @@
 # Counterculture Apparel: design and store guide
 
+**Garment visual release rule (31 Dec 2026):** [Mandatory garment onboarding kit](GARMENT-ONBOARDING-KIT.md) governs all new and changed Counterculture garments; it supersedes older gallery instructions.
+
 Shared source of truth for Rob, Claude and Codex. Read this before touching artwork, Printful or Square.
 Last updated: 13 Oct 2026. Change log: `COPY-AND-PRICING-DRAFT.md`. Per-item copy: `PRODUCT-COPY-2026-10-12.md`.
 

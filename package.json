@@ -9,7 +9,9 @@
     "preview": "astro preview --host 0.0.0.0",
     "sync": "node tools/sync-roster.mjs",
     "sync:episodes": "node tools/sync-episodes.mjs",
-    "postbuild": "node tools/stage-owner-account.mjs"
+    "postbuild": "node tools/stage-owner-account.mjs",
+    "check:garments": "node tools/validate-garment-onboarding.mjs",
+    "prebuild": "npm run check:garments"
   },
   "dependencies": {
     "astro": "^4.16.18"
