@@ -1,34 +1,38 @@
 ---
 import archives from "../data/boombox-archives.json";
 import mixLinks from "../data/boombox-mix-links.json";
-const kinds=[...new Set([...archives,...mixLinks].map(r=>r.kind))].sort();
-const regions=[...new Set([...archives,...mixLinks].map(r=>r.region))].sort();
-const platforms=[...new Set(archives.flatMap(r=>r.links.map(l=>l.platform)))].sort();
+import stationData from "../../public/boombox/station-scan.json";
+import tapes from "../../public/boombox/tapes.json";
+const textYears=(title,styles=[])=>[...new Set([...title.matchAll(/\b(?:19[789]\d|20[012]\d)\b/g)].map(x=>x[0]).concat(styles.filter(s=>/^(?:19[789]\d|20[012]\d)$/.test(s))))];
+const rows=[
+ ...mixLinks.map(r=>({title:r.title,detail:r.publisher,region:r.region,styles:r.styles,years:textYears(r.title,r.styles),kind:"Mix",url:r.url})),
+ ...archives.flatMap(r=>r.links.map((link,i)=>({title:r.name+(i?" · "+link.platform:""),detail:r.description,region:r.region,styles:r.styles,years:[],kind:"Archive",url:link.url}))),
+ ...stationData.stations.map(r=>({title:r.name,detail:r.city+" · "+r.region,region:r.region,styles:r.styles,years:[],kind:"Station",url:r.officialURL})),
+ ...tapes.map(r=>({title:r.title,detail:r.artistName+" · "+r.source,region:"",styles:[],years:textYears(r.title),kind:"Mix",url:r.url})),
+];
+const regions=[...new Set(rows.map(r=>r.region).filter(Boolean))].sort();
+const years=[...new Set(rows.flatMap(r=>r.years))].sort();
+const styles=["Jungle","Drum & bass","Rave","Old-school","Hardcore","Breaks","Techno","Dubstep","Bass music","Acid","Community","Electronic"];
+const serialized=JSON.stringify(rows).replace(/</g,"\\u003c");
 ---
 <section id="archiveDirectory" aria-labelledby="archiveTitle" class="archive-directory">
-  <div class="archive-heading"><div><p class="archive-kicker">DIG THE CRATES · DISCOVERY</p><h2 id="archiveTitle">Rave tapes &amp; mixes</h2></div><span class="archive-badge">{archives.length} sources</span></div>
-  <p class="archive-intro">Rave tapes, jungle, drum &amp; bass and radio archives.</p>
-  <div id="archiveShuffle" class="archive-shuffle" hidden><div><h3>Shuffle the world</h3><p>Discover a mix at random. Direct-play permission for archive picks is not verified.</p></div><label>Region<select id="archiveRegion"><option value="">All regions</option>{regions.map(r=><option value={r}>{r}</option>)}</select></label><button type="button" id="archiveShuffleButton">↻ Shuffle</button><div id="archiveShuffleResult" role="status" aria-live="polite" hidden></div></div>
-  <details id="archiveBrowse" class="archive-browse"><summary>Browse all sources <span>{archives.length} sources · {mixLinks.length} mixes</span></summary>
-  <div id="archiveControls" class="archive-controls" hidden>
-    <label>Find a source<input id="archiveQuery" type="search" placeholder="Try: rave, jungle, Melbourne..." autocomplete="off" /></label>
-    <label>Collection type<select id="archiveKind"><option value="">All types</option>{kinds.map(k=><option value={k}>{k}</option>)}</select></label>
-    <label>Platform<select id="archivePlatform"><option value="">All platforms</option>{platforms.map(p=><option value={p}>{p}</option>)}</select></label>
-    <button type="button" id="archiveReset">Clear filters</button>
+  <div class="archive-heading"><div><p class="archive-kicker">DIG THE CRATES</p><h2 id="archiveTitle">Find a mix or station</h2></div></div>
+  <div id="archiveControls" hidden>
+    <form id="stationScan" class="unified-search" role="search">
+      <label for="archiveQuery" class="visually-hidden">Search stations, artists and mixes</label>
+      <input id="archiveQuery" type="search" placeholder="Artist, station or mix…" autocomplete="off" />
+      <button type="submit" id="archiveSearchButton">Search</button>
+    </form>
+    <div class="deck-dials" role="group" aria-label="Tune your search">
+      <label class="deck-dial"><span>Style</span><select id="archiveKind"><option value="">Any style</option>{styles.map(s=><option value={s}>{s}</option>)}<option value="__unknown">Not specified</option></select></label>
+      <label class="deck-dial"><span>Year</span><select id="archiveYear"><option value="">Any year</option>{years.map(y=><option value={y}>{y}</option>)}<option value="__unknown">Not specified</option></select></label>
+      <label class="deck-dial"><span>Country</span><select id="archiveRegion" aria-label="Country or region"><option value="">Anywhere</option>{regions.map(r=><option value={r}>{r}</option>)}<option value="__unknown">Not specified</option></select></label>
+    </div>
+    <div id="archiveShuffle" class="unified-shuffle"><button type="button" id="archiveShuffleButton">↻ Shuffle</button><button type="button" id="archiveReset">Reset</button><p id="archiveCount" role="status" aria-live="polite">Search or tune a dial to explore.</p></div>
+    <div id="archiveResults" class="unified-results" hidden></div>
+    <button type="button" id="archiveMore" hidden>More results</button>
+    <p class="archive-notice">Discover opens the publisher. Your authorized sources play on the deck.</p><details class="unified-about"><summary>About results</summary><p class="archive-notice">Only your authorized sources or local files are marked ready on the deck. Year means a year stated in the title or source tags; region is the publisher's indexed region, not artist nationality.</p></details>
   </div>
-  <div id="archiveMixTemplate" hidden aria-hidden="true">{mixLinks.map(r=><article class="archive-mix" data-kind={r.kind} data-region={r.region} data-platforms={r.platform} data-search={[r.title,r.publisher,r.kind,r.region,...r.styles,r.platform].join(" ")}><span data-field="title">{r.title}</span><span data-field="description">{r.publisher} · {r.region} · {r.styles.join(" / ")}</span><a href={r.url} target="_blank" rel="noopener noreferrer" class="archive-link">Open on {r.platform}<span aria-hidden="true">↗</span></a></article>)}</div>
-  <p id="archiveCount" class="archive-count" role="status" aria-live="polite">{archives.length} sources · {mixLinks.length} individual mix links</p>
-  <div id="archiveResults" class="archive-results">
-    {archives.map(r=><article class="archive-card" data-kind={r.kind} data-region={r.region} data-platforms={r.links.map(l=>l.platform).join("|")} data-search={[r.name,r.kind,r.region,...r.styles,r.description,...r.links.map(l=>l.platform)].join(" ")}>
-      <div class="archive-type"><span>{r.kind}</span><span>{r.region}</span></div>
-      <h3>{r.name}</h3>
-      <p>{r.description}</p>
-      <ul class="archive-styles" aria-label="Music styles">{r.styles.map(s=><li>{s}</li>)}</ul>
-      <div class="archive-links">{r.links.map(l=><a href={l.url} target="_blank" rel="noopener noreferrer" class="archive-link" aria-label={r.name+" – "+l.label+" (opens in new tab)"}>{l.label}<span aria-hidden="true">↗</span></a>)}</div>
-    </article>)}
-  </div>
-  <p id="archiveEmpty" class="archive-empty" hidden>No matching source directory. A matching individual mix may still be available in Shuffle the world.</p>
-  <noscript><p class="archive-count">Search filters require JavaScript. Every source is listed above.</p></noscript>
-  <p class="archive-notice">These archive links are discover-only until direct-play permission is verified. They open the original publisher if selected. For an exact source you own or are authorized to play here, choose SOURCE on the deck. No downloading, proxying or rehosting. Independent archives are not necessarily rights holders. Availability varies.</p>
-  </details>
+  <script type="application/json" id="archiveSearchData" set:html={serialized} />
+  <noscript><p>Search and shuffle require JavaScript. Browse publisher directories instead:</p><ul>{archives.map(r=><li><a href={r.links[0].url} target="_blank" rel="noopener noreferrer">{r.name}</a></li>)}</ul></noscript>
 </section>
