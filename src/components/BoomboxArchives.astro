@@ -28,11 +28,11 @@ const serialized=JSON.stringify(rows).replace(/</g,"\\u003c");
       <label class="deck-dial"><span>Year</span><select id="archiveYear"><option value="">Any year</option>{years.map(y=><option value={y}>{y}</option>)}<option value="__unknown">Not specified</option></select></label>
       <label class="deck-dial"><span>Country</span><select id="archiveRegion" aria-label="Country or region"><option value="">Anywhere</option>{regions.map(r=><option value={r}>{r}</option>)}<option value="__unknown">Not specified</option></select></label>
     </div>
-    <div id="archiveShuffle" class="unified-shuffle"><button type="button" id="archiveShuffleButton">↻ Play match</button><button type="button" id="discoverShuffle">Discover random</button><button type="button" id="archiveReset">Reset</button><p id="archiveCount" role="status" aria-live="polite">Search or tune a dial to explore.</p></div>
-    <div id="archiveResults" class="unified-results" hidden></div>
+    <div id="archiveShuffle" class="unified-shuffle"><button type="button" id="archiveShuffleButton">↻ Play match</button><button type="button" id="archiveReset">Reset</button><p id="archiveCount" role="status" aria-live="polite">Search or tune a dial to find playable sources.</p></div>
+    <label class="archive-include"><input type="checkbox" id="includeCatalogue"/> Show unavailable archive titles too (information only)</label><div id="archiveResults" class="unified-results" hidden></div>
     <button type="button" id="archiveMore" hidden>More results</button>
-    <p class="archive-notice">Ready sources play here. Discovery-only sources open the publisher; they are not cleared for in-deck playback.</p><details class="unified-about"><summary>About results</summary><p class="archive-notice">Only your authorized sources or local files are marked ready on the deck. Year means a year stated in the title or source tags; region is the publisher's indexed region, not artist nationality.</p></details>
+    <p class="archive-notice">Ready sources play here. Unavailable archive titles are information only; they do not open other pages.</p><details class="unified-about"><summary>About results</summary><p class="archive-notice">Only your authorized sources or local files are marked ready on the deck. Year means a year stated in the title or source tags; region is the publisher's indexed region, not artist nationality.</p></details>
   </div></details>
   <script type="application/json" id="archiveSearchData" set:html={serialized} />
-  <noscript><p>Search and shuffle require JavaScript. Browse publisher directories instead:</p><ul>{archives.map(r=><li><a href={r.links[0].url} target="_blank" rel="noopener noreferrer">{r.name}</a></li>)}</ul></noscript>
+  <noscript><p>Playback and search require JavaScript. Archive directory (information only):</p><ul>{archives.map(r=><li>{r.name}</li>)}</ul></noscript>
 </section>
