@@ -1,4 +1,4 @@
-import {resampleMono} from './audio-analysis.mjs';
+import {resampleMono} from './audio-analysis.mjs?v=tempo-noise-guard-20270101';
 const $=id=>document.getElementById(id);
 const status=t=>{$('micStatus').textContent=t};
 // Some engines expose no Permissions Policy API; actual browser permission is always requested explicitly.
@@ -59,7 +59,7 @@ export function setupMic({apply,identity,beforeCapture}){
    let raw=new Float32Array(s.frames),i=0;for(let c of s.chunks){raw.set(c,i);i+=c.length;c.fill(0)}s.chunks=[];
    try{
      let pcm=resampleMono([raw],rate,0,s.seconds,11025);raw.fill(0);raw=null;
-     let w=new Worker(new URL('./mic-analysis-worker.mjs',import.meta.url),{type:'module'});s.worker=w;
+     let w=new Worker(new URL('./mic-analysis-worker.mjs?v=tempo-noise-guard-20270101',import.meta.url),{type:'module'});s.worker=w;
      let result=await new Promise((ok,no)=>{s.reject=no;s.timer=setTimeout(()=>no(Error('Microphone analysis timed out; try a shorter sample.')),60000);w.onmessage=e=>e.data?.ok?ok(e.data.result):no(Error(e.data?.message||'Microphone analysis unavailable'));w.onerror=()=>no(Error('Local analysis worker unavailable'));w.postMessage({pcm:pcm.buffer,sampleRate:11025},[pcm.buffer])});
      if(active!==s||serial!==s.token||identity()!==s.identity)return;
      clearTimer(s);s.worker.terminate();s.worker=null;s.reject=null;s.frames=0;active=null;controls();showResult(result,s);status(result.tempo.bpm===null&&result.harmony.key===null?'Microphone off. Sample discarded. Not enough consistent evidence; retry near a clear section of the vinyl.':'Microphone off. Sample discarded. Compare the BPM/key candidates and apply only what you trust.');

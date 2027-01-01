@@ -38,10 +38,12 @@
 .cassette #widgetSlot{border-radius:4px;background:#080c0b;overflow:hidden;min-width:0}
 .cassette #widgetSlot iframe{display:block;width:100%;max-width:100%;border:0;margin:0}
 .cassette #sourceProviderNote{font-size:.62rem;line-height:1.4;color:#c6d3cc;margin:4px 0 0;text-align:center}
-@media(max-width:740px){.deck:has(#sourceStrip:not([hidden])) .hardware{grid-template-columns:minmax(0,1fr)}.deck:has(#sourceStrip:not([hidden])) .speaker{display:none}.cassette:has(#sourceStrip:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto;padding:7px}.cassette:has(#sourceStrip:not([hidden]))>.spool:first-child,.cassette:has(#sourceStrip:not([hidden]))>.spool:nth-of-type(3){grid-row:1}.cassette #sourceStrip{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.deck:has(#sourceStrip:not([hidden])) .hardware{grid-template-columns:minmax(0,1fr)}.deck:has(#sourceStrip:not([hidden])) .speaker{display:none}.cassette:has(#sourceStrip:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto;padding:7px}.cassette:has(#sourceStrip:not([hidden]))>.spool:first-child,.cassette:has(#sourceStrip:not([hidden]))>.spool:nth-of-type(3){grid-row:1}.cassette #sourceStrip{grid-column:1/-1;grid-row:2}}
 
 .archive-include{display:flex;align-items:center;gap:7px;font-size:.75rem;color:#b8c3c5;padding:8px 0;cursor:pointer}.archive-include input{width:18px;height:18px;accent-color:var(--mint);flex:0 0 auto}.unified-unavailable{flex:0 0 auto;border:1px solid #586269;border-radius:5px;padding:6px;color:#adb8ba;font-size:.66rem;background:#1b2124;white-space:nowrap}.unified-results .unified-row:has(.unified-unavailable){background:#191e21}
 
 .match-source-actions{padding:.8rem 0;display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.match-source-actions[hidden]{display:none}.match-source-actions p{flex:1 0 100%;margin:.25rem 0}.match-source-actions button{background:#20232a;color:#fff;border:1px solid #616774;border-radius:.65rem;padding:.65rem .85rem;font:inherit;cursor:pointer}.match-source-actions button:focus-visible{outline:2px solid #a7f4ff;outline-offset:3px}
 
 .result-subheading{margin:.75rem 0 .3rem;font-size:.92rem;letter-spacing:.025em;color:var(--muted,#b4bac7)}
+
+#archiveShuffleButton:disabled,#quickShuffle:disabled{opacity:.45;cursor:not-allowed}

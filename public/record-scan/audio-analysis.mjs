@@ -29,15 +29,18 @@ export function tempoEstimate(x,sr){
  let count=0,last=-100;for(let i=2;i<n-2;i++)if(env[i]>=env[i-1]&&env[i]>env[i+1]&&env[i]>Math.max(avg*2.2,peak*.15)&&i-last>fps*.09){count++;last=i}
  if(count<8)return {bpm:null,level:'unknown',score:0,alternatives:[],reason:'Too few clear beat transients.'};
  function score(lag){let n0=Math.floor(lag),f=lag-n0,dot=0,aa=0,bb=0;for(let i=n0+1;i<n;i++){let p=Math.max(0,env[i]-avg*.5),k=i-n0,q=Math.max(0,env[k]*(1-f)+env[k-1]*f-avg*.5);dot+=p*q;aa+=p*p;bb+=q*q}return aa*bb>1e-12?dot/Math.sqrt(aa*bb):0}
+ // Mean-centred correlation is an independent rhythm gate: positive random onset noise otherwise shares a DC floor.
+ function periodicity(lag){let n0=Math.floor(lag),f=lag-n0,dot=0,aa=0,bb=0,sa=0,sb=0,m=0;for(let i=n0+1;i<n;i++){let p=env[i],k=i-n0,q=env[k]*(1-f)+env[k-1]*f;dot+=p*q;aa+=p*p;bb+=q*q;sa+=p;sb+=q;m++}let a=aa-sa*sa/m,b=bb-sb*sb/m;return a*b>1e-12?(dot-sa*sb/m)/Math.sqrt(a*b):0}
  let minimum=60*fps/220,maximum=60*fps/50,raw=[];for(let l=minimum;l<=maximum;l+=.25)raw.push({lag:l,score:score(l)});
  let peaks=[];for(let i=1;i<raw.length-1;i++)if(raw[i].score>=raw[i-1].score&&raw[i].score>raw[i+1].score)peaks.push(raw[i]);
  peaks.sort((a,b)=>b.score-a.score);if(!peaks.length||peaks[0].score<.35)return {bpm:null,level:'unknown',score:round(peaks[0]?.score||0),alternatives:[],reason:'Beat pattern is ambiguous; enter tempo manually.'};
  // Prefer the fastest equally-supported pulse rather than the half-time duplicate.
  let max=peaks[0].score,near=peaks.filter(p=>p.score>=max*.90&&p.score>=.43).sort((a,b)=>a.lag-b.lag),chosen=near[0]||peaks[0];
+ let repeat=periodicity(chosen.lag);if(repeat<.28)return {bpm:null,level:'unknown',score:round(chosen.score),periodicity:round(repeat),alternatives:[],reason:'Onset variations do not repeat reliably; noise or irregular rhythm cannot establish tempo.'};
  let tempo=round(60*fps/chosen.lag,1),alternatives=[tempo/2,tempo*2].filter(v=>v>=30&&v<=300).map(v=>round(v,1));
  let unrelated=peaks.find(p=>Math.min(Math.abs(p.lag/chosen.lag-1),Math.abs(p.lag/chosen.lag-2),Math.abs(p.lag/chosen.lag-.5),Math.abs(p.lag/chosen.lag-3))>.08)?.score||0;
- let level=chosen.score>=.70&&chosen.score-unrelated>=.12?'strong':chosen.score>=.48?'moderate':'uncertain';
- return {bpm:tempo,level,score:round(chosen.score),alternatives,reason:'Half/double-time alternatives remain plausible; compare with the recording.'};
+ let level=chosen.score>=.70&&chosen.score-unrelated>=.12&&repeat>=.55?'strong':chosen.score>=.48&&repeat>=.38?'moderate':'uncertain';
+ return {bpm:tempo,level,score:round(chosen.score),periodicity:round(repeat),alternatives,reason:'Half/double-time alternatives remain plausible; compare with the recording.'};
 }
 export function keyEstimate(x,sr){
  const N=8192,hop=N>>2,real=new Float64Array(N),imag=new Float64Array(N),window=Float64Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1))),bins=N/2;

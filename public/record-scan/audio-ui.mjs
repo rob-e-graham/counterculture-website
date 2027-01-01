@@ -1,4 +1,4 @@
-import {resampleMono} from './audio-analysis.mjs';
+import {resampleMono} from './audio-analysis.mjs?v=tempo-noise-guard-20270101';
 const $=id=>document.getElementById(id);
 const status=(id,t)=>{$(id).textContent=t};
 let file=null,gen=0,worker=null,workerReject=null,identityToken='';
@@ -37,7 +37,7 @@ export function setupAudioAnalysis({apply,identity}){
    if(buffer.numberOfChannels<1||buffer.numberOfChannels>2||buffer.duration>601||buffer.sampleRate<8000||buffer.sampleRate>192000)throw Error('Choose a mono/stereo supported track under 10 minutes.');
    duration=Math.min(duration,buffer.duration-start);if(duration<8)throw Error('Choose a longer segment.');
    let samples=resampleMono(Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i)),buffer.sampleRate,start,duration,11025);buffer=null;if(token!==gen||identity()!==id)return;
-   status('audioStatus','Measuring beat and tonal evidence locally…');let own=new Worker(new URL('./audio-worker.mjs',import.meta.url),{type:'module'});worker=own;
+   status('audioStatus','Measuring beat and tonal evidence locally…');let own=new Worker(new URL('./audio-worker.mjs?v=tempo-noise-guard-20270101',import.meta.url),{type:'module'});worker=own;
    let result=await new Promise((ok,no)=>{workerReject=no;timer=setTimeout(()=>no(Error('Local analysis timed out; try a shorter segment.')),60000);own.onmessage=e=>{if(e.data?.ok)ok(e.data.result);else no(Error(e.data?.message||'Analysis unavailable'))};own.onerror=()=>no(Error('Local audio worker unavailable'));own.postMessage({pcm:samples.buffer,sampleRate:11025},[samples.buffer])});
    if(token!==gen||identity()!==id||!consent())return;status('audioStatus','Analysis complete. Review confidence and half/double-time candidates; no cue points inferred.');resultCard(result,start,token,apply);
   }catch(e){if(token===gen)status('audioStatus','Unable to analyze this segment: '+(e?.message?.length<160?e.message:'Try a shorter WAV or enter values manually.'))}

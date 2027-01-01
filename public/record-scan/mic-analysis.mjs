@@ -1,6 +1,6 @@
 // Conservative front end for noisy room microphone PCM. Reuses existing local analyzer.
 // Two separate halves must agree before suggesting a microphone-measured value.
-import {analyzeAudio,tempoEstimate,keyEstimate} from './audio-analysis.mjs';
+import {analyzeAudio,tempoEstimate,keyEstimate} from './audio-analysis.mjs?v=tempo-noise-guard-20270101';
 const sameTempo=(a,b)=>typeof a==='number'&&typeof b==='number'&&[b,b*2,b/2].some(x=>Math.abs(a-x)<=Math.max(1.4,a*.025));
 export function analyzeMicSample(x,sr){
  if(!(x instanceof Float32Array)||!Number.isFinite(sr)||sr<8000||sr>48000||x.length<sr*14.9||x.length>sr*30.1)throw Error('Choose a complete 15–30 second microphone sample.');

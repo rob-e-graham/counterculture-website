@@ -1,9 +1,9 @@
 import {KEY,UUID,clean,bpm,camelot,validBarcode,extractFields,parseRecordId,qrTarget,recordingID,decodeHistory,searchLinks,validRecord,loadRecords,saveRecord,removeRecord} from './logic.mjs';
 import qrcode from './vendor/qrcode.mjs';
-import {setupAudioAnalysis} from './audio-ui.mjs';
+import {setupAudioAnalysis} from './audio-ui.mjs?v=tempo-noise-guard-20270101';
 import {setupMatching} from './metadata-ui.mjs';
 import {setupDJ} from './dj-ui.mjs';
-import {setupMic} from './mic-ui.mjs';
+import {setupMic} from './mic-ui.mjs?v=tempo-noise-guard-20270101';
 import{setupDatabase}from'./database-ui.mjs';
 import{historyConsensus}from'./database-first.mjs';
 import{findLocalReleases}from'./release-index.mjs';
