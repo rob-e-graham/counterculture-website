@@ -20,7 +20,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
       <div class="crew-workspace-label">Local drafts · Owner review</div>
     </div>
     <p>
-      Plan your slot, make a flyer, update your bio and draft events. This unlisted workspace is intended for resident use, but is not yet access-protected. Drafts stay on this device; never enter private details. Export to Rob for review before publishing.
+      Plan your slot, make a flyer, update your bio and draft events. This unlisted workspace is intended for resident use, but is not yet access-protected. Drafts are saved in this browser on this website address, not your account or other devices. Never enter private details. Export to Rob for review before publishing.
     </p>
   </section>
 
@@ -35,7 +35,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
           <button class="button" type="button" id="publish-site">Export roster for owner</button>
           <button class="button" type="button" id="new-slot">New slot</button>
           <button class="button" type="button" id="export-csv">CSV</button>
-          <button class="button" type="button" id="export-calendar">Calendar</button>
+          <button class="button" type="button" id="export-calendar">Calendar</button><button class="button" type="button" id="backup-roster">Backup roster</button>
         </div>
       </div>
       <div class="cal">
@@ -52,7 +52,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
       </div>
       <div id="roster-board" class="roster-board" aria-live="polite"></div>
       <p id="publish-status" class="publish-status" role="status"></p>
-      <p>Publishing is owner-controlled. Export the roster file for review; this workspace has no website write access.</p>
+      <p>Publishing is owner-controlled. Saving a slot is not publishing. Keep a roster backup and use Export roster for owner before switching browsers or devices. This workspace has no website write access.</p>
     </article>
 
     <div class="tool-grid">
@@ -377,31 +377,50 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
       return out;
     };
 
+    // Re-read the canonical browser draft key immediately before edits. Seed rows
+    // remain visible, but an older window cannot overwrite unrelated newer rows.
+    const isSubstantiveSlot = slot => {
+      const val=k=>String(slot?.[k]??"").trim();
+      return ["residents","mcs","guests","ticketUrl"].some(k=>val(k)) ||
+        (val("notes") && val("notes")!==SHOW_COPY) ||
+        (val("status") && val("status")!=="Draft") ||
+        (val("title") && val("title")!=="Counterculture Radio") ||
+        (val("time") && val("time")!=="12:00-1:30PM") ||
+        (val("venue") && val("venue")!=="KISS FM Australia") ||
+        (val("imageMode") && val("imageMode")!=="panel");
+    };
+    const mergeRoster = saved => {
+      const all = new Map(seedSlots.filter(s => s.date).map(s => [s.date, s]));
+      for (const item of saved) {
+        if (typeof item.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(item.date)) continue;
+        if (!isSubstantiveSlot(item) && isSubstantiveSlot(all.get(item.date))) continue;
+        all.set(item.date, item);
+      }
+      for (const date of nextSaturdays(8)) if (!all.has(date)) all.set(date, {
+        id: `slot-${date}`, title: "Counterculture Radio", date,
+        time: "12:00-1:30PM", residents: "", mcs: "", guests: "", status: "Draft",
+        venue: "KISS FM Australia", ticketUrl: "", notes: SHOW_COPY
+      });
+      return [...all.values()].sort((a,b) => a.date.localeCompare(b.date));
+    };
+    const slotSignature = s => JSON.stringify(["date","time","title","residents","mcs","guests","status","venue","ticketUrl","notes","imageMode"].map(k=>String(s?.[k]??"")));
+    let formLoadedSlot = null;
+    let savePending = false;
+    let unpersistedRoster = false;
+    const currentRoster = () => {
+      // Never overwrite corrupt or inaccessible storage. A failed read can
+      // still save an in-tab draft for export, not a misleading persisted save.
+      const before = storageWarnings.length;
+      const saved = readDrafts(rosterKey);
+      return invalidStorage.has(rosterKey) || storageWarnings.length !== before ? null : mergeRoster(saved);
+    };
     const state = {
       eventImage: null,
       flyerImage: null,
       bioImage: null,
       counterweightLogo: null,
       kissLogo: null,
-      slots: (() => {
-        const saved = readDrafts(rosterKey);
-        const dates = nextSaturdays(8);
-        // Keep every draft and every published booking, not just eight Saturdays.
-        // A deliberate local edit takes precedence, including later repeats.
-        const all = new Map(seedSlots.filter(s => s.date).map(s => [s.date, s]));
-        for (const item of saved) {
-          if (typeof item.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(item.date)) continue;
-          // Previously seeded empty placeholders must not hide actual bookings.
-          if (!item.residents && all.get(item.date)?.residents) continue;
-          all.set(item.date, item);
-        }
-        for (const date of dates) if (!all.has(date)) all.set(date, {
-          id: `slot-${date}`, title: "Counterculture Radio", date,
-          time: "12:00-1:30PM", residents: "", mcs: "", guests: "", status: "Draft",
-          venue: "KISS FM Australia", ticketUrl: "", notes: SHOW_COPY
-        });
-        return [...all.values()].sort((a,b) => a.date.localeCompare(b.date));
-      })(),
+      slots: mergeRoster(readDrafts(rosterKey)),
       // Dedupe on load: earlier versions appended on every save, so existing
       // storage can hold the same artist several times. Newest entry wins.
       bios: (() => {
@@ -447,6 +466,8 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
     };
 
     const setForm = (slot) => {
+      if(savePending) return;
+      formLoadedSlot = { id:slot.id, date:slot.date, signature:slotSignature(slot) };
       state.flyerImage = null; flyerImageInput.value = "";
       showForm.elements.namedItem("repeat").value = "once";
       showForm.elements.namedItem("repeatCount").value = "6";
@@ -751,6 +772,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
     };
 
     rosterBoard.addEventListener("click", (event) => {
+      if(savePending) return;
       const target = event.target.closest("button");
       if (!target) return;
       const id = target.dataset.edit || target.dataset.flyer;
@@ -805,15 +827,26 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
       return d.toISOString().slice(0, 10);
     };
 
-    showForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const form = getFormData(showForm);
+    const saveBooking = (form, loaded, canPersist) => {
+      const current = currentRoster();
+      // If an earlier save was only in this tab, keep those drafts available
+      // for export rather than losing them on a later storage event or submit.
+      // Do not retry persistence from a potentially stale in-tab snapshot.
+      if(unpersistedRoster) canPersist=false;
+      else if(current) state.slots=current;
+
       const every = REPEAT_WEEKS[form.repeat] || 0;
       const times = every ? Math.max(1, Math.min(26, Number(form.repeatCount) || 1)) : 1;
 
       const targetDates = Array.from({length:times}, (_,i) => i===0 ? form.date : addWeeks(form.date,every*i));
-      const conflicts = state.slots.filter(slot => targetDates.includes(slot.date) && slot.id !== form.id && slot.residents);
-      if (conflicts.length && !confirm("Replace " + conflicts.length + " existing booked slot(s)? " + conflicts.map(x=>x.date).join(", "))) return;
+      const conflicts = state.slots.filter(slot => {
+        if (!isSubstantiveSlot(slot) || (!targetDates.includes(slot.date) && slot.id !== form.id)) return false;
+        return slot.id !== form.id || !loaded || loaded.id!==form.id || slotSignature(slot)!==loaded.signature;
+      });
+      if (conflicts.length && !confirm("Replace " + conflicts.length + " existing booking or draft slot(s)? " + conflicts.map(x=>x.date).join(", "))) {
+        publishStatus.textContent="Not saved — existing slots preserved. Review the current roster before editing.";
+        return;
+      }
       let added = 0;
       for (let i = 0; i < times; i++) {
         const date = i === 0 ? form.date : addWeeks(form.date, every * i);
@@ -824,7 +857,7 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
           // Only the first slot keeps the edited id, so a repeat never
           // overwrites the slot being edited.
           id: i === 0
-            ? (showForm.elements.namedItem("id").value || `slot-${Date.now()}`)
+            ? (form.id || `slot-${crypto.randomUUID?.() || Date.now()}`)
             : `slot-${Date.now()}-${i}`
         };
         delete data.repeat;
@@ -832,23 +865,46 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
         delete data.flyerImage;
 
         // One booking per date: a repeat replaces whatever sat on that date.
-        const sameDate = state.slots.findIndex((slot) => slot.date === date);
-        const byId = state.slots.findIndex((slot) => slot.id === data.id);
         state.slots = state.slots.filter(slot => slot.id !== data.id && slot.date !== date);
         state.slots.push(data);
         added++;
       }
 
       state.slots.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      const persisted = saveSlots();
+      const persisted = canPersist && saveSlots();
+      if(!persisted) unpersistedRoster=true;
+      const firstSaved = state.slots.find(s=>s.date===form.date);
+      if(firstSaved){showForm.elements.namedItem("id").value=firstSaved.id;formLoadedSlot={id:firstSaved.id,date:firstSaved.date,signature:slotSignature(firstSaved)};}
       renderRoster();
       renderCalendar();
       refreshDrafts();
-      drawFlyer();
       publishStatus.textContent =
-        !persisted ? "Drafts are in this tab only: browser storage unavailable. Export before closing." : added > 1
-          ? `Saved ${added} dates. Use "Export roster for owner" when the roster looks right.`
-          : `Saved. Use "Export roster for owner" when the roster looks right.`;
+        !persisted ? (!canPersist ? (!navigator.locks?.request ? "Not saved to browser storage: this browser lacks safe simultaneous-tab locking. Drafts exist in this tab only; use Backup roster before closing." : "Not saved to browser storage: earlier drafts are tab-only. Back up before reloading to avoid overwriting newer browser data.") : "Not saved to browser storage. Drafts exist in this tab only; use Backup roster before closing.") :
+          `Saved ${added} slot${added===1?"":"s"} locally on ${location.hostname}, starting ${formatDate(form.date)}. Not published or synced to other devices.`;
+    };
+    showForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if(savePending) return;
+      const form = Object.freeze({...getFormData(showForm)});
+      const loaded = formLoadedSlot ? Object.freeze({...formLoadedSlot}) : null;
+      savePending=true;showForm.setAttribute("aria-busy","true");
+      const controls=[...showForm.elements,document.querySelector("#new-slot"),document.querySelector("#clear-drafts")].map(el=>[el,el.disabled]);
+      controls.forEach(([el])=>{el.disabled=true;});
+      publishStatus.textContent="Saving…";
+      try {
+        // A localStorage read/write pair is not atomic across tabs. Do not
+        // claim persistence or overwrite storage without an exclusive lock.
+        if(navigator.locks?.request) await navigator.locks.request("cc-roster-slots-v1",()=>saveBooking(form,loaded,true));
+        else saveBooking(form,loaded,false);
+      } catch (_) { publishStatus.textContent="Could not save safely. Keep this tab open and use Backup roster."; }
+      finally {controls.forEach(([el,disabled])=>{el.disabled=disabled;});savePending=false;showForm.removeAttribute("aria-busy");drawFlyer();}
+    });
+    window.addEventListener("storage", event => {
+      if(event.key!==rosterKey || event.newValue===null) return;
+      if(unpersistedRoster){publishStatus.textContent="Another tab updated the roster. Your unsaved draft is still in this tab. Back up before reloading.";return;}
+      const current=currentRoster(); if(!current) return;
+      state.slots=current;renderRoster();renderCalendar();refreshDrafts();
+      if(!savePending) publishStatus.textContent="Roster updated from another tab in this browser. Any unsaved form edits remain; confirm replacements before saving.";
     });
 
     bioForm.addEventListener("submit", (event) => {
@@ -914,9 +970,12 @@ const rosterResidentNames = [...new Set([...djs.map((dj) => dj.name), ...legacyD
 
     document.querySelector("#download-flyer").addEventListener("click", downloadFlyer);
 
-    document.querySelector("#export-json").addEventListener("click", () => {
+    const backupRoster = () => {
       downloadText("counterculture-show-roster.json", JSON.stringify(state.slots, null, 2), "application/json");
-    });
+      publishStatus.textContent="Roster backup downloaded from this tab. This is not a website publication.";
+    };
+    document.querySelector("#export-json").addEventListener("click", backupRoster);
+    document.querySelector("#backup-roster").addEventListener("click", backupRoster);
 
     document.querySelector("#export-csv").addEventListener("click", () => {
       const header = "date,time,title,residents,mcs,guests,status,venue,ticketUrl,notes";
@@ -1045,10 +1104,13 @@ ${merged.map(entry).join(",\n")}
       location.href = `mailto:${contactEmail}?subject=${encodeURIComponent("Counterculture crew bio")}&body=${encodeURIComponent(body)}`;
     });
 
-    document.querySelector("#clear-drafts").addEventListener("click", () => {
-      if (!confirm("Clear saved local drafts on this device?")) return;
-      try { localStorage.removeItem(rosterKey); localStorage.removeItem(biosKey); } catch (_) { publishStatus.textContent = "Browser storage unavailable."; return; }
-      location.reload();
+    document.querySelector("#clear-drafts").addEventListener("click", async () => {
+      if(savePending) return;
+      if(!navigator.locks?.request){publishStatus.textContent="Cannot clear drafts safely in this browser. Use a supported browser; nothing was removed.";return;}
+      try { await navigator.locks.request("cc-roster-slots-v1",()=>{
+        if (!confirm("Clear saved local drafts on this device?")) return;
+        localStorage.removeItem(rosterKey);localStorage.removeItem(biosKey);location.reload();
+      }); } catch (_) { publishStatus.textContent="Could not clear drafts safely."; }
     });
 
     const loadCanvasLogo = (key, src) => {
@@ -1206,6 +1268,7 @@ ${entries}
     document.querySelector("#cal-next").addEventListener("click", () => shiftMonth(1));
 
     document.querySelector("#cal-grid").addEventListener("click", (event) => {
+      if(savePending) return;
       const cell = event.target.closest("[data-cal-date]");
       if (!cell) return;
       const date = cell.getAttribute("data-cal-date");
