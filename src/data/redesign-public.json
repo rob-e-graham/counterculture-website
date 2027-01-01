@@ -2451,7 +2451,16 @@
           "label": "Bandcamp – Ill-Literate",
           "url": "https://dyzlexic.bandcamp.com/album/ill-literate"
         }
-      ]
+      ],
+      "bio": "Dyzlexic brings a hip-hop foundation to Australia's bass-music scene, moving between the microphone at live events and recorded collaborations. IN:DEEP Music's release notes for Viper with Uttersounds document his longstanding hosting work for Twisted Audio, Dark Riddims and Snakepit Sound. That release pairs the original with a remix by Glÿph. His artist catalogue also features ill-literate, including work with TK Bassdread and Lickweed. The recordings offer two routes into his work: his own writing and collaborations in club-focused production. Browse the original label and artist catalogues through the sources below, alongside his Counterculture merchandise.",
+      "bioSources": [
+        "https://indeepmusic.bandcamp.com/album/viper",
+        "https://dyzlexic.bandcamp.com/album/ill-literate"
+      ],
+      "bioSourceLabels": {
+        "https://indeepmusic.bandcamp.com/album/viper": "IN:DEEP Music · Viper",
+        "https://dyzlexic.bandcamp.com/album/ill-literate": "Artist catalogue · ill-literate"
+      }
     },
     {
       "slug": "gutterhype",
@@ -2468,7 +2477,16 @@
           "label": "SoundCloud · Gutterhype / SpinFX",
           "url": "https://soundcloud.com/gutterhype"
         }
-      ]
+      ],
+      "bio": "Gutterhype is part of Melbourne's independent record-shop history. Rob Graham, known as SpinFX, built a specialist vinyl business around bass-heavy underground music. A Substance Sounds event notice from August 2013 documents him running Gutterhype Records, and Broadsheet's later coverage traces its Collingwood and Brunswick history into Special Request in Coburg North. The shop catered to a broad selection of dance music, from jungle and drum & bass to dubstep, techno and house. The Gutterhype camo tee celebrates that record-digging chapter; this is a historical collection rather than an announcement that the original shop is still trading.",
+      "bioSources": [
+        "https://substancesounds.net/2013/08/",
+        "https://www.broadsheet.com.au/melbourne/coburg-north/shops/special-request-vinyl"
+      ],
+      "bioSourceLabels": {
+        "https://substancesounds.net/2013/08/": "Substance Sounds · August 2013 archive",
+        "https://www.broadsheet.com.au/melbourne/coburg-north/shops/special-request-vinyl": "Broadsheet · Special Request Vinyl"
+      }
     },
     {
       "slug": "jungle-mania",
@@ -2732,7 +2750,16 @@
           "label": "KISS FM · Kiss HiJacked",
           "url": "https://kissfm.com.au/show/kiss-hijacked"
         }
-      ]
+      ],
+      "bio": "Originally from the UK and now based in Melbourne, Hijack's selections connect underground dance music with hip-hop, R&B and soundsystem culture. His booking biography describes an early encounter with Southampton's acid-house scene, followed by hardcore, jungle, drum & bass and UK garage, including the Rewind nights associated with The Artful Dodger. His career has since taken in a broad palette of reggae, dancehall and house. His Kiss HiJacked radio programme on Kiss FM offers an ongoing record of those varied selections. Follow the artist's own links and the official station archive to explore his broadcasts and work.",
+      "bioSources": [
+        "https://kissfm.com.au/show/kiss-hijacked",
+        "https://entertainers.sifaevents.com.au/dj-for-hire/deejayhijack"
+      ],
+      "bioSourceLabels": {
+        "https://kissfm.com.au/show/kiss-hijacked": "Kiss FM · Kiss HiJacked",
+        "https://entertainers.sifaevents.com.au/dj-for-hire/deejayhijack": "SIFA Events · Dee Jay Hijack bio"
+      }
     },
     {
       "slug": "ageusic",
@@ -2852,7 +2879,18 @@
           "label": "KISS FM · Counterculture host archive",
           "url": "https://kissfm.com.au/show/counter-culture"
         }
-      ]
+      ],
+      "bio": "Tea Money is a Melbourne jungle selector and a host on Counterculture Radio. Kiss FM's official archive documents broadcasts with SpinFX and PaceNotes. The published July 2024 playlist with SpinFX spans hardcore, jungle, drum & bass and newer bass music, reflecting a connection between rave history and today's underground sounds. Tea Money also introduces guests and brings the scene's sound-system culture into the studio. In May 2025, a station announcement records him hosting Dub Koala and Dub Dahlia of Dub Divination ahead of their Collingwood event. Explore his work through the station's archive and the existing Counterculture tee collection.",
+      "bioSources": [
+        "https://kissfm.com.au/show/counter-culture",
+        "https://kissfm.com.au/playlist/counterculture-e-p-50-w-dj-spinfx-tea-money-06-07-24",
+        "https://kissfm.com.au/kiss-fm-news/dubdivination-interview-guest-mix-counterculture-sat-12pm"
+      ],
+      "bioSourceLabels": {
+        "https://kissfm.com.au/show/counter-culture": "Kiss FM · Counterculture archive",
+        "https://kissfm.com.au/playlist/counterculture-e-p-50-w-dj-spinfx-tea-money-06-07-24": "Kiss FM · 6 July 2024 programme",
+        "https://kissfm.com.au/kiss-fm-news/dubdivination-interview-guest-mix-counterculture-sat-12pm": "Kiss FM · Dub Divination guest session"
+      }
     },
     {
       "slug": "jungle-ting",
@@ -3063,7 +3101,16 @@
           "label": "Discogs record shop",
           "url": "https://www.discogs.com/seller/zjnrbush/profile"
         }
-      ]
+      ],
+      "bio": "JNR Stax is a Sydney/Eora DJ and vinyl-focused record project, connecting the trade in 12-inch releases with the culture of collecting and playing underground music. Saint Cloche's official May 2024 Sunset Sessions programme identifies JNRSTAX as one half of Double Glaze, a project exploring the more downtempo side of his collection. The Paddington gallery invited him to curate music for its live music week. The project brings together the different roles of the record collector, shopkeeper and selector. The existing Counterculture collaboration is a tote for those who share that affinity for records. Browse his Discogs shop and artist links for more.",
+      "bioSources": [
+        "https://saintcloche.com/blogs/news/paddocollective-live-music-week",
+        "https://www.discogs.com/seller/zjnrbush/profile"
+      ],
+      "bioSourceLabels": {
+        "https://saintcloche.com/blogs/news/paddocollective-live-music-week": "Saint Cloche · Sunset Sessions",
+        "https://www.discogs.com/seller/zjnrbush/profile": "JNR Stax · Discogs record shop"
+      }
     },
     {
       "slug": "jangala",
