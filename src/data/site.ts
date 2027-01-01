@@ -22,7 +22,7 @@ export const crew = [
   "Erney D",
   "Subz",
   "Manaki",
-  "Wasp",
+  "MC Wasp",
   "Zero1",
   "Jangala",
   "Pacenotes",
