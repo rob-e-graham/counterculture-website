@@ -9,3 +9,6 @@ dist
 # Optimised clips that the site actually uses live in public/assets/.
 Steven McFarlane Free Samples/
 *.mov
+
+# Display-only derivative cache, generated from the existing approved catalogue at build.
+public/assets/shop/preview-v1/

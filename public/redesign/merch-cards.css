@@ -16,3 +16,6 @@
 /* Unaltered model-worn concept photographs in the existing dark gallery frame. */
 [data-concept-photo="true"] .merch-card-link,[data-concept-photo="true"].merch-stage,[data-concept-photo="true"].profile-banner{background:radial-gradient(ellipse at center,#424448,#222529);box-shadow:inset 0 0 0 1px #44484b;padding:clamp(5px,1.1vw,13px)}
 [data-concept-photo="true"] .merch-card-link img,[data-concept-photo="true"].merch-stage .gallery-view,[data-concept-photo="true"].profile-banner img{object-fit:contain;max-width:100%;background:#303236;border-radius:2px}
+
+/* More legible neutral edge illumination on approved transparent garment previews; no artwork edits. */
+.merch-card-stage img[data-merch-alpha=true]{filter:drop-shadow(0 0 10px rgba(var(--merch-halo,185,185,185),.31))}.merch-side-toggle::before{background:rgba(31,33,34,.88)}@media(max-width:760px){.merch-card-stage img[data-merch-alpha=true]{filter:drop-shadow(0 0 7px rgba(var(--merch-halo,185,185,185),.31))}}
