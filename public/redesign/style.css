@@ -211,3 +211,17 @@ header .navwrap .cc-site-account:not(:has(button))>a{border-radius:999px}
 
 /* Matched homepage actions: shared grid rows, equal sizing, no CTA-specific top margin. */
 .home-support .home-browse-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:9px;flex:0 1 400px;min-width:0}.home-support .home-browse-actions>.button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0;max-width:none;min-height:48px;margin:0;padding:10px 12px;line-height:1.2;font-size:14px;white-space:normal;overflow-wrap:normal}.home-support .home-browse-actions>.home-shop-cta{margin:0}@media(max-width:760px){.home-support .home-browse-actions{width:100%;margin-top:12px}.home-support .home-browse-actions>.button{min-height:48px;padding:9px 8px;font-size:14px}}@media(max-width:360px){.home-support .home-browse-actions>.button{padding:8px 6px;font-size:13px}}
+
+/* Mobile product buying priority: complete un-cropped hero, choices before secondary thumbnails. */
+@media(max-width:760px){
+  main[data-route^='product/'] .product-buy-layout{gap:12px}
+  main[data-route^='product/'] .product-buy-layout .merch-stage{height:clamp(200px,60vw,300px)}
+  main[data-route^='product/'] .product-buy-layout .gallery-view{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+  main[data-route^='product/'] .product-buy-layout .detail>.thumbs{margin:14px 0 4px}
+  main[data-route^='product/'] .product-buy-layout #buyOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  main[data-route^='product/'] .product-buy-layout #buyOptions>*{grid-column:1/-1;min-width:0}
+  main[data-route^='product/'] .product-buy-layout #buyOptions>.choice{grid-column:auto;margin:0 0 5px}
+  main[data-route^='product/'] .product-buy-layout #buyOptions>.choice select{min-height:44px;max-width:100%}
+  main[data-route^='product/'] .product-buy-layout #buyOptions>h2{margin:0 0 3px}
+}
+main[data-route^='product/'] .product-buy-layout .gallery-nav{min-width:44px;min-height:44px}
