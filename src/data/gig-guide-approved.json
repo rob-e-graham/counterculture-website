@@ -907,6 +907,32 @@
     "status": "listed"
   },
   {
+    "id": "e36497abb45966cf32ce",
+    "reviewStatus": "approved",
+    "title": "Bass Jump",
+    "date": "2027-01-16",
+    "endDate": null,
+    "timezone": "Australia/Brisbane",
+    "city": "Smithfield, Cairns",
+    "venue": "Skypark Cairns · 1–61 McGregor Rd",
+    "region": "QLD",
+    "genres": [
+      "Drum & bass",
+      "UK garage",
+      "Dubstep / 140"
+    ],
+    "lineup": [],
+    "startLocal": "2027-01-16T14:00:00+10:00",
+    "endLocal": "2027-01-16T21:00:00+10:00",
+    "sourceName": "events.humanitix.com",
+    "sourceUrl": "https://events.humanitix.com/shockwave-events-cairns",
+    "sourceType": "official-ticket",
+    "ticketUrl": "https://events.humanitix.com/shockwave-events-cairns",
+    "ticketVerified": true,
+    "checkedAt": "2027-01-02",
+    "status": "listed"
+  },
+  {
     "id": "e17222d17aeba33082ab",
     "reviewStatus": "approved",
     "title": "Forward Ever: O.B.F. (France)",
